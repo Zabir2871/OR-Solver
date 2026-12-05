@@ -830,7 +830,7 @@ function maxflow(n,E,s,t){const to=[],res=[],adj=Array.from({length:n},()=>[]);
 const NW=S.nw=S.nw||{sub:"mst",n:5,edges:[{a:0,b:1,w:"0",d:0},{a:1,b:2,w:"0",d:0},{a:2,b:3,w:"0",d:0},{a:3,b:4,w:"0",d:0}],src:0,snk:4,ex:{mst:0,sp:0,mf:0}};
 NW.ex=NW.ex||{mst:0,sp:0,mf:0};
 const NWR={};let nwStep=0,nwTimer=0;
-const nl=k=>(NW.nn&&NW.nn[k])||nlDef(k),nwE=()=>NW.edges.map(e=>({a:e.a,b:e.b,w:num(e.w),d:!!e.d})),el_=(E,i)=>nl(E[i].a)+(E[i].d?"→":"–")+nl(E[i].b);
+const nl=k=>(NW.nn&&NW.nn[k])||nlDef(k),nwE=()=>NW.edges.map(e=>({a:e.a,b:e.b,w:num(e.w),d:!!e.d,g:gainOf(e.wa,e.cv)})),el_=(E,i)=>nl(E[i].a)+(E[i].d?"→":"–")+nl(E[i].b);
 const NWEX={mst:[7,[[0,1,7],[0,3,5],[1,2,8],[1,3,9],[1,4,7],[2,4,5],[3,4,15],[3,5,6],[4,5,8],[4,6,9],[5,6,11]],0,6,"Classic 7-node MST"],
   sp:[6,[[0,1,7],[0,2,9],[0,5,14],[1,2,10],[1,3,15],[2,3,11],[2,5,2],[3,4,6],[4,5,9]],0,4,"Shortest path A→E"],
   mf:[6,[[0,1,16,1],[0,2,13,1],[1,2,10,1],[2,1,4,1],[1,3,12,1],[3,2,9,1],[2,4,14,1],[4,3,7,1],[3,5,20,1],[4,5,4,1]],0,5,"Max flow A→F"]};
@@ -847,11 +847,11 @@ function nwRender(){
     <div class="scroll"><div class="coefs"><div class="cell"><label>node A</label><select class="sl" data-nsel="a" data-ai="${i}">${opt(e.a)}</select></div>
     <div class="cell"><label>type</label><button class="op" data-ta="edir" data-ai="${i}">${e.d?"→":"—"}</button></div>
     <div class="cell"><label>node B</label><select class="sl" data-nsel="b" data-ai="${i}">${opt(e.b)}</select></div>
-    <div class="cell"><label>${wl}</label>${inp(5000+i,0,e.w,"w")}</div></div></div></div>`).join("")}
+    <div class="cell"><label>${wl}</label>${inp(5000+i,0,e.w,"w")}</div>${sub==="mf"?`<div class="cell"><label>wastage %</label>${inp(20000+i,0,e.wa||"0","w")}</div><div class="cell"><label>conversion</label>${inp(30000+i,0,e.cv||"1","w")}</div>`:""}</div></div></div>`).join("")}
    <button class="btn" data-ta="eadd">+ Add edge</button>
    ${sub!=="mst"?`<h2>${sub==="sp"?"Route":"Flow"}</h2><div class="card"><div class="row"><div class="cell"><label>${sub==="sp"?"source":"source (s)"}</label><select class="sl" data-nsel="src">${opt(NW.src)}</select></div><span style="padding-top:16px;font-weight:700">→</span><div class="cell"><label>${sub==="sp"?"target":"sink (t)"}</label><select class="sl" data-nsel="snk">${opt(NW.snk)}</select></div></div></div>`:""}
    ${natBoxHTML("nw")}${exBoxHTML("nw")}<div id="nwRes">${NWR[sub]?NWR[sub].html:""}</div>`;save();nwRedraw(true)}
-function nwSet(el){const i=+el.dataset.r-5000;if(NW.edges[i])NW.edges[i].w=el.value;save();delete NWR[NW.sub];const e=$("#nwRes");if(e)e.innerHTML=""}
+function nwSet(el){const r=+el.dataset.r;let i,f="w";if(r>=30000){i=r-30000;f="cv"}else if(r>=20000){i=r-20000;f="wa"}else i=r-5000;if(NW.edges[i])NW.edges[i][f]=el.value;save();delete NWR[NW.sub];const e=$("#nwRes");if(e)e.innerHTML=""}
 const nwKill=()=>{delete NWR.mst;delete NWR.sp;delete NWR.mf};
 const tbl=(h,rows)=>`<div class="scroll"><table><tr>${h.map((x,i)=>`<th class="${i?"r":"t"}">${x}</th>`).join("")}</tr>${rows.map(r=>`<tr class="${r.cls||""}">${r.c.map((x,i)=>`<td class="${i?"r":"t"}">${x}</td>`).join("")}</tr>`).join("")}</table></div>`;
 const cvCard=mx=>`<h2>Network</h2><div class="card" style="padding:8px"><div class="chips noprint">${VGLAY.map(l=>`<button type="button" class="chip${(NW.lay||"circle")===l[0]?" on":""}" data-nwlay="${l[0]}">${l[1]}</button>`).join("")}</div><canvas id="nwcv" style="width:100%;display:block"></canvas><div class="isorow" style="grid-template-columns:auto 1fr 84px"><button class="btn sm" id="nwPlay">▶ Step through</button><input type="range" id="nwStep" min="0" max="${mx}" value="${mx}" aria-label="Algorithm step"><output id="nwStepL" class="valbox" style="width:84px"></output></div><div class="row noprint" style="margin-top:6px"><button class="btn sm" data-savepic="nwcv">Save picture</button></div></div>`;
@@ -1218,10 +1218,10 @@ function migItems(){const v=($(".v.on")||{}).id,out=[],add=(t,d,f)=>out.push({t,
   else if(v==="v-nw"){
     if(NW.sub==="mst")add("Not available","A spanning tree has no compact LP form",()=>{});
     else add(NW.sub==="sp"?"Shortest path → LP":"Max flow → LP","One flow variable per arc (undirected edges give two arcs)",()=>{
-      const E=nwE(),arcs=[];E.forEach(e=>{if(e.a===e.b)return;arcs.push({f:e.a,t:e.b,w:e.w});if(!e.d)arcs.push({f:e.b,t:e.a,w:e.w})});if(!arcs.length)return toast("Add an edge first");
-      const vn=arcs.map(a=>nl(a.f)+"→"+nl(a.t)),bal=k=>arcs.map(a=>(a.f===k?1:0)-(a.t===k?1:0)),s=NW.src,t=NW.snk;
+      const E=nwE(),arcs=[];E.forEach(e=>{if(e.a===e.b)return;arcs.push({f:e.a,t:e.b,w:e.w,g:e.g});if(!e.d)arcs.push({f:e.b,t:e.a,w:e.w,g:e.g})});if(!arcs.length)return toast("Add an edge first");
+      const vn=arcs.map(a=>nl(a.f)+"→"+nl(a.t)),bal=k=>arcs.map(a=>(a.f===k?1:0)-(a.t===k?(NW.sub==="mf"?a.g:1):0)),s=NW.src,t=NW.snk;
       if(NW.sub==="sp")setModel({goal:"min",obj:arcs.map(a=>a.w),vn,cons:[...Array(NW.n)].map((_,k)=>({a:bal(k),op:"==",b:k===s?1:k===t?-1:0,nm:"Balance "+nl(k)})).concat(nwXcons()),vt:nwXcons().length?arcs.map(()=>"b"):undefined},"Shortest-path LP loaded");
-      else setModel({goal:"max",obj:arcs.map(a=>(a.f===s?1:0)-(a.t===s?1:0)),vn,cons:[...[...Array(NW.n)].map((_,k)=>k).filter(k=>k!==s&&k!==t).map(k=>({a:bal(k),op:"==",b:0,nm:"Balance "+nl(k)})),...arcs.map((a,i)=>({a:arcs.map((_,k)=>+(k===i)),op:"<=",b:a.w,nm:"Capacity "+vn[i]})),...nwXcons()]},"Max-flow LP loaded")})}
+      else setModel({goal:"max",obj:arcs.map(a=>(a.t===t?a.g:0)-(a.f===t?1:0)),vn,cons:[...[...Array(NW.n)].map((_,k)=>k).filter(k=>k!==s&&k!==t).map(k=>({a:bal(k),op:"==",b:0,nm:"Balance "+nl(k)})),...arcs.map((a,i)=>({a:arcs.map((_,k)=>+(k===i)),op:"<=",b:a.w,nm:"Capacity "+vn[i]})),...nwXcons()]},"Max-flow LP loaded")})}
   else if(v==="v-pj")add("Project → LP","Minimise finish time T subject to precedence: start(j) ≥ start(i) + duration(i)",()=>{
     const pert=PJ.mode==="pert",L=PJ.acts.map(x=>({id:x.id.trim(),pred:pjParse(x.pred),d:pert?(num(x.a)+4*num(x.m)+num(x.b))/6:num(x.d)})),r=cpm(L);if(r.err)return toast(r.err);
     const n=L.length,idx={};L.forEach((x,i)=>idx[x.id]=i);const row=(p,q)=>[...Array(n+1)].map((_,k)=>(k===p?-1:0)+(k===q?1:0)),cons=[];
@@ -2180,11 +2180,14 @@ function lpSolve(P){const n=P.obj.length,M={optimize:"z",opType:P.goal==="max"?"
 function exParse(text,V){const rows=[],errs=[],ids=V.ids,n=V.n,sug=()=>V.list.slice(0,4).map(x=>x.name).join(", ");
   const side=(str,li)=>{const vec={};let k=0,i=0;const s=str.replace(/[−–]/g,"-").replace(/\s+/g," ").trim();if(!s)return{err:"empty side"};
     const re=/\s*([+-]?)\s*((?:\d+\.?\d*|\.\d+)(?:\/\d+)?)?\s*\*?\s*([\p{L}_][\p{L}\p{N}_.]*)?/uy;
-    let first=true;while(i<s.length){re.lastIndex=i;const m=re.exec(s);if(!m||m[0].length===0)return{err:"cannot read \""+s.slice(i,i+12)+"\""};
+    let first=true;while(i<s.length){
+      const W=/\s*([+-]?)\s*([\p{L}\p{N}_.]+)/uy;W.lastIndex=i;const wm=W.exec(s);
+      if(wm&&ids[wm[2].toLowerCase()]){if(!first&&wm[1]==="")return{err:"put + or - between terms near \""+s.slice(i,i+10)+"\""};first=false;i=W.lastIndex;const v0=ids[wm[2].toLowerCase()],sg0=wm[1]==="-"?-1:1;Object.keys(v0).forEach(j=>{vec[j]=(vec[j]||0)+sg0*v0[j]});continue}
+      re.lastIndex=i;const m=re.exec(s);if(!m||m[0].length===0)return{err:"cannot read \""+s.slice(i,i+12)+"\""};
       if(m[2]==null&&m[3]==null)return{err:"cannot read \""+s.slice(i,i+12)+"\""};if(!first&&m[1]==="")return{err:"put + or - between terms near \""+s.slice(i,i+10)+"\""};first=false;i=re.lastIndex;
       const sg=m[1]==="-"?-1:1,cf=m[2]==null?1:num(m[2]);
-      if(m[3]==null){k+=sg*cf;continue}
-      const key=m[3].toLowerCase(),v=ids[key];if(!v)return{err:"unknown name \""+m[3]+"\" (examples: "+sug()+")"};
+      if(m[3]==null){if(m[2]!=null&&m[0].includes("*")){const W2=/([\p{L}\p{N}_.]+)/uy;W2.lastIndex=i;const w2=W2.exec(s);if(w2&&ids[w2[1].toLowerCase()]){i=W2.lastIndex;const v2=ids[w2[1].toLowerCase()];Object.keys(v2).forEach(j=>{vec[j]=(vec[j]||0)+sg*cf*v2[j]});continue}}k+=sg*cf;continue}
+      const key=m[3].toLowerCase(),v=ids[key];if(!v)return{err:"unknown name \""+(wm&&wm[2]&&wm[2].toLowerCase()!==key?wm[2]:m[3])+"\" (examples: "+sug()+")"};
       Object.keys(v).forEach(j=>{vec[j]=(vec[j]||0)+sg*cf*v[j]})}
     return{vec,k}};
   String(text||"").split(/\n|;/).forEach((raw,li)=>{const t=raw.replace(/#.*$/,"").trim();if(!t)return;
@@ -2197,7 +2200,7 @@ function exParse(text,V){const rows=[],errs=[],ids=V.ids,n=V.n,sug=()=>V.list.sl
   return{rows,errs}}
 /* helper for building a name -> vector alias table */
 function exSan(s){return String(s||"").trim().replace(/[^\p{L}\p{N}]+/gu,"_").replace(/^_+|_+$/g,"")}
-function exAddAlias(ids,alias,vec){const k=String(alias).toLowerCase();if(k&&/^[\p{L}_]/u.test(k)&&!(k in ids))ids[k]=vec}
+function exAddAlias(ids,alias,vec){const k=String(alias).toLowerCase();if(k&&/^[\p{L}\p{N}_]/u.test(k)&&!(k in ids))ids[k]=vec}
 /* ---- reusable boxes: natural text and additional constraints ---- */
 const NATS={},EXS={};
 function natBoxHTML(key){const N=NATS[key];if(!N)return"";return`<details class="card natbox" data-natkey="${key}"><summary style="font-weight:700">Natural text input</summary><div class="preview" style="font-family:inherit;font-size:12.5px">${N.help}</div>
@@ -2225,11 +2228,11 @@ function nwFreeze(){if(NW.lay==="free")return;const p=vgLayout(NW.lay||"circle",
 function nwSyncLists(){const b=$("#nwBody");if(!b)return;
   b.querySelectorAll("input.hn[data-nm^='nwn:']").forEach(el=>{const k=+el.dataset.nm.split(":")[1];if(document.activeElement!==el)el.value=(NW.nn&&NW.nn[k])||""});
   b.querySelectorAll("select").forEach(sl=>{[...sl.options].forEach((o,i)=>o.textContent=nl(i));if(sl.dataset.nsel==="src")sl.value=NW.src;else if(sl.dataset.nsel==="snk")sl.value=NW.snk;else if(sl.dataset.nsel&&sl.dataset.ai!=null&&NW.edges[+sl.dataset.ai])sl.value=NW.edges[+sl.dataset.ai][sl.dataset.nsel]});
-  b.querySelectorAll("input.n[data-r]").forEach(el=>{const r=+el.dataset.r;if(r>=5000&&r<6000&&NW.edges[r-5000]&&document.activeElement!==el)el.value=NW.edges[r-5000].w});
+  b.querySelectorAll("input.n[data-r]").forEach(el=>{const r=+el.dataset.r;if(document.activeElement===el)return;if(r>=30000){const e=NW.edges[r-30000];if(e)el.value=e.cv||"1"}else if(r>=20000){const e=NW.edges[r-20000];if(e)el.value=e.wa||"0"}else if(r>=5000&&r<6000&&NW.edges[r-5000])el.value=NW.edges[r-5000].w});
   b.querySelectorAll("[data-ta='edir']").forEach(el=>{const e=NW.edges[+el.dataset.ai];if(e)el.textContent=e.d?"→":"—"})}
 VGA.nw={title:"Visual editor: draw nodes and arcs",kinds:[["node","Node"]],layouts:VGLAY,
   nodes(){const sp=NW.sub!=="mst";return Array.from({length:NW.n},(_,k)=>({label:nl(k),c:"pri",fill:sp&&(k===NW.src||k===NW.snk),ring:sp&&k===NW.src?"source":sp&&k===NW.snk?"sink":null}))},
-  edges(){return NW.edges.map(e=>({a:e.a,b:e.b,dir:!!e.d,label:fmt(num(e.w))}))},
+  edges(){return NW.edges.map(e=>({a:e.a,b:e.b,dir:!!e.d,label:fmt(num(e.w))+(NW.sub==="mf"?gTag(e.wa,e.cv):"")}))},
   layout(){return NW.lay||"circle"},stored(){return NW.pos},root(){return NW.sub!=="mst"?NW.src:0},
   setLayout(l){if(l==="free")nwFreeze();NW.lay=l;save()},freeze(){nwFreeze()},setPos(k,x,y){NW.pos[k]=[x,y]},
   addNode(x,y){nwFreeze();NW.n++;NW.pos[NW.n-1]=[x,y];return NW.n-1},
@@ -2239,8 +2242,8 @@ VGA.nw={title:"Visual editor: draw nodes and arcs",kinds:[["node","Node"]],layou
   delEdge(i){NW.edges.splice(i,1)},
   nodeFields(k){const f=[{k:"name",label:"Name",type:"text",val:nl(k)}];if(NW.sub!=="mst")f.push({k:"src",label:"Source",type:"check",val:NW.src===k},{k:"snk",label:"Sink",type:"check",val:NW.snk===k});return{title:"Node "+nl(k),fields:f}},
   setNode(k,f,v){if(f==="name"){NW.nn=NW.nn||[];NW.nn[k]=String(v).trim()}else if(f==="src"&&v)NW.src=k;else if(f==="snk"&&v)NW.snk=k},
-  edgeFields(i){const e=NW.edges[i];if(!e)return null;const wl=NW.sub==="mst"?"Length":NW.sub==="sp"?"Distance":"Capacity";return{title:nl(e.a)+(e.d?" → ":" – ")+nl(e.b),fields:[{k:"w",label:wl,type:"num",val:e.w},{k:"d",label:"One-way (directed)",type:"check",val:!!e.d}],note:NW.sub==="mst"?"Spanning trees ignore directions.":""}},
-  setEdge(i,f,v){const e=NW.edges[i];if(!e)return;if(f==="w")e.w=String(v).trim();else if(f==="d")e.d=v?1:0},
+  edgeFields(i){const e=NW.edges[i];if(!e)return null;const wl=NW.sub==="mst"?"Length":NW.sub==="sp"?"Distance":"Capacity";return{title:nl(e.a)+(e.d?" → ":" – ")+nl(e.b),fields:[{k:"w",label:wl,type:"num",val:e.w},{k:"d",label:"One-way (directed)",type:"check",val:!!e.d},...(NW.sub==="mf"?[{k:"wa",label:"Wastage %",type:"num",val:e.wa||"0"},{k:"cv",label:"Conversion",type:"num",val:e.cv||"1"}]:[])],note:NW.sub==="mst"?"Spanning trees ignore directions.":""}},
+  setEdge(i,f,v){const e=NW.edges[i];if(!e)return;if(f==="w")e.w=String(v).trim();else if(f==="d")e.d=v?1:0;else if(f==="wa"||f==="cv")e[f]=String(v).trim()||(f==="cv"?"1":"0")},
   changed(kind,f){if(kind==="struct"){nwKill();const r=$("#nwRes");nwRender();save();return}
     if(kind==="moved"){save();nwRedraw(true);return}
     nwKill();const r=$("#nwRes");if(r)r.innerHTML="";nwSyncLists();if(f==="name")nameSync("nwn");save()}};
@@ -2260,7 +2263,7 @@ function nwDirTok(t){t=String(t==null?"":t).trim().toLowerCase();if(!t)return nu
   if(/^(u|und|undirected|both|bi|bidirectional|two|twoway|two-way|2way|2|<->|↔|-|—|–)$/.test(t))return false;
   if(t==="1")return NW.natDir==="d";if(t==="0")return NW.natDir!=="d";return undefined}
 NATS.nw={ph:"A, B, 10, 1\nA, C, 4, 1\nB, D, 7, 0\nsource: A\nsink: D",get:()=>NW.nat||"",set:v=>{NW.nat=v;save()},
-  help:"One arc per line: <b>from, to, value, type</b>, for example <b>A,B,10,1</b>. The value is the length, distance or capacity. The <b>4th number is optional</b>; choose below what <b>1</b> means (words work too: <b>u</b>/<b>undirected</b>, <b>d</b>/<b>directed</b>). Without it, max flow arcs are one-way and the others two-way. Add <b>source: A</b> and <b>sink: D</b> for shortest path or max flow. Lines starting with # are ignored.",
+  help:"One arc per line: <b>from, to, value, type</b>, for example <b>A,B,10,1</b>. The value is the length, distance or capacity. The <b>4th number is optional</b>; choose below what <b>1</b> means (words work too: <b>u</b>/<b>undirected</b>, <b>d</b>/<b>directed</b>). Without it, max flow arcs are one-way and the others two-way. Add <b>source: A</b> and <b>sink: D</b> for shortest path or max flow. For max flow you may add <b>wastage %</b> and <b>conversion</b> after the type, e.g. <b>A,B,10,0,5,2</b> (or <b>waste=5</b>, <b>conv=2</b>). Lines starting with # are ignored.",
   extra:()=>`<div class="chips"><span class="mut" style="font-size:12.5px;align-self:center">The 4th number:</span><button type="button" class="chip${NW.natDir!=="d"?" on":""}" data-natdir="u">1 = undirected (two-way)</button><button type="button" class="chip${NW.natDir==="d"?" on":""}" data-natdir="d">1 = directed (one-way)</button></div>`,
   apply(text){const errs=[],names=[],ix=nm=>{let i=names.indexOf(nm);if(i<0){names.push(nm);i=names.length-1}return i},edges=[];let src=null,snk=null;
     String(text||"").split(/\n/).forEach((raw,li)=>{const t=raw.replace(/#.*$/,"").trim();if(!t)return;const L="Line "+(li+1)+": ";
@@ -2268,31 +2271,32 @@ NATS.nw={ph:"A, B, 10, 1\nA, C, 4, 1\nB, D, 7, 0\nsource: A\nsink: D",get:()=>NW
       const tk=(t.includes(",")?t.split(","):t.split(/\s+/)).map(x=>x.trim()).filter((x,i)=>x!==""||i<3);
       if(tk.length<3){errs.push(L+"need  from, to, value  (for example A,B,10,1)");return}
       if(!nwNum(tk[2])){errs.push(L+"the value \""+tk[2]+"\" is not a number");return}
-      let d=NW.sub==="mf";if(tk[3]!=null&&tk[3]!==""){const r=nwDirTok(tk[3]);if(r===undefined){errs.push(L+"the type \""+tk[3]+"\" is not understood (use 1, 0, u or d)");return}if(r!==null)d=r}
-      edges.push({a:ix(tk[0]),b:ix(tk[1]),w:String(tk[2]).trim(),d:d?1:0})});
+      let d=NW.sub==="mf";const hasType=tk[3]!=null&&tk[3]!==""&&!/=/.test(tk[3]);if(hasType){const r=nwDirTok(tk[3]);if(r===undefined){errs.push(L+"the type \""+tk[3]+"\" is not understood (use 1, 0, u or d)");return}if(r!==null)d=r}
+      const gx=trGainTok(tk.slice(hasType?4:3),["w","k"],errs,L);if(gx===null)return;
+      edges.push({a:ix(tk[0]),b:ix(tk[1]),w:String(tk[2]).trim(),d:d?1:0,wa:gx.w!=null?gx.w:"0",cv:gx.k!=null?gx.k:"1"})});
     if(!edges.length)return{ok:false,errs:errs.length?errs:["No arcs found. Write one per line, like A,B,10,1"]};
     if(names.length<2)return{ok:false,errs:["Need at least two different nodes"]};
     const si=src!=null?names.indexOf(src):0,ti=snk!=null?names.indexOf(snk):names.length-1;if(src!=null&&si<0)errs.push("source \""+src+"\" is not one of the nodes");if(snk!=null&&ti<0)errs.push("sink \""+snk+"\" is not one of the nodes");
     NW.n=names.length;NW.nn=names.slice();NW.edges=edges;NW.src=si>=0?si:0;NW.snk=ti>=0?ti:names.length-1;NW.pos=[];if(NW.lay==="free")NW.lay="circle";nwKill();nwRender();
     return{ok:true,errs,msg:names.length+" nodes, "+edges.length+" arcs."}},
-  toText(){const u=NW.natDir==="d"?"0":"1",d=NW.natDir==="d"?"1":"0",L=NW.edges.map(e=>`${nl(e.a)}, ${nl(e.b)}, ${String(e.w).trim()||0}, ${e.d?d:u}`);if(NW.sub!=="mst"){L.push("source: "+nl(NW.src));L.push("sink: "+nl(NW.snk))}return L.join("\n")}};
+  toText(){const u=NW.natDir==="d"?"0":"1",d=NW.natDir==="d"?"1":"0",L=NW.edges.map(e=>{const w=num(e.wa||0),kk=String(e.cv||"1").trim()===""?1:num(e.cv||1);return`${nl(e.a)}, ${nl(e.b)}, ${String(e.w).trim()||0}, ${e.d?d:u}${kk!==1?", "+w+", "+kk:w>0?", "+w:""}`});if(NW.sub!=="mst"){L.push("source: "+nl(NW.src));L.push("sink: "+nl(NW.snk))}return L.join("\n")}};
 /* ---- additional constraints ---- */
 function nwVars(){const sub=NW.sub,E=nwE(),ids={},list=[],arcs=[];
   if(sub==="mst"){const ix=[];E.forEach((e,i)=>{if(e.a===e.b)return;const j=ix.length;ix.push(i);const a=exSan(nl(e.a)),b=exSan(nl(e.b)),vec={[j]:1};exAddAlias(ids,a+"_"+b,vec);exAddAlias(ids,b+"_"+a,vec);exAddAlias(ids,"E"+(i+1),vec);list.push({name:a+"_"+b,tip:"1 if the edge "+nl(e.a)+"–"+nl(e.b)+" is in the tree, else 0"})});return{n:ix.length,ids,list,ix,arcs:null}}
-  E.forEach((e,i)=>{if(e.a===e.b)return;arcs.push({e:i,a:e.a,b:e.b,w:e.w,rev:false});if(!e.d)arcs.push({e:i,a:e.b,b:e.a,w:e.w,rev:true})});
+  E.forEach((e,i)=>{if(e.a===e.b)return;arcs.push({e:i,a:e.a,b:e.b,w:e.w,g:e.g,rev:false});if(!e.d)arcs.push({e:i,a:e.b,b:e.a,w:e.w,g:e.g,rev:true})});
   arcs.forEach((q,j)=>{const nm=exSan(nl(q.a))+"_"+exSan(nl(q.b));exAddAlias(ids,nm,{[j]:1});exAddAlias(ids,"E"+(q.e+1)+(q.rev?"r":""),{[j]:1});list.push({name:nm,tip:(sub==="sp"?"1 if the route uses ":"flow on ")+nl(q.a)+" → "+nl(q.b)})});
   for(let k=0;k<NW.n;k++){const o={},i2={};arcs.forEach((q,j)=>{if(q.a===k)o[j]=1;if(q.b===k)i2[j]=1});exAddAlias(ids,"out_"+exSan(nl(k)),o);exAddAlias(ids,"in_"+exSan(nl(k)),i2)}
-  if(sub==="sp"){const v={};arcs.forEach((q,j)=>v[j]=q.w);exAddAlias(ids,"dist",v);exAddAlias(ids,"length",v)}else{const v={};arcs.forEach((q,j)=>{if(q.a===NW.src)v[j]=(v[j]||0)+1;if(q.b===NW.src)v[j]=(v[j]||0)-1});exAddAlias(ids,"flow",v)}
+  if(sub==="sp"){const v={};arcs.forEach((q,j)=>v[j]=q.w);exAddAlias(ids,"dist",v);exAddAlias(ids,"length",v)}else{const v={};arcs.forEach((q,j)=>{if(q.b===NW.snk)v[j]=(v[j]||0)+q.g;if(q.a===NW.snk)v[j]=(v[j]||0)-1});exAddAlias(ids,"flow",v)}
   return{n:arcs.length,ids,list,arcs}}
 EXS.nw={ph:()=>NW.sub==="mst"?"A_B == 1":"A_B == 0",get:()=>NW.exs[NW.sub]||"",set:v=>{NW.exs[NW.sub]=v;save()},vars:nwVars,kill:()=>{nwKill();const e=$("#nwRes");if(e)e.innerHTML=""},
   help:"One condition per line. Use the arc names below (tap one to insert it): <b>A_B == 0</b> forbids that arc or edge, <b>A_B == 1</b> forces it in, <b>A_B + A_C &lt;= 1</b> allows at most one of them. Also <b>out_A</b> / <b>in_A</b> (everything leaving or entering A), and <b>dist</b> (shortest path) or <b>flow</b> (max flow) for the total. With conditions, the problem is solved as a linear or binary program instead of the classroom algorithm."};
 function nwXcons(){try{const X=(NW.exs[NW.sub]||"").trim();if(!X||NW.sub==="mst")return[];const r=exParse(X,nwVars());return r.errs.length?[]:r.rows.map(q=>({a:q.a,op:q.op,b:q.b,nm:q.nm}))}catch(e){return[]}}
-function nwSolveX(E){const X=(NW.exs[NW.sub]||"").trim();if(!X)return false;const sub=NW.sub,n=NW.n,s=NW.src,t=NW.snk,V=nwVars(),pr=exParse(X,V);
+function nwSolveX(E){const X=(NW.exs[NW.sub]||"").trim(),gains=NW.sub==="mf"&&E.some(e=>Math.abs(e.g-1)>1e-12);if(!X&&!gains)return false;const sub=NW.sub,n=NW.n,s=NW.src,t=NW.snk,V=nwVars(),pr=X?exParse(X,V):{rows:[],errs:[]};
   const show=(html,r,mx)=>{NWR[sub]={r,html,mx};$("#nwRes").innerHTML=html;buzz();nwStep=mx;nwRedraw(true);const q=$("#nwRes");if(q.scrollIntoView)q.scrollIntoView({behavior:"smooth",block:"start"})};
   if(pr.errs.length){show(errCard("Fix the additional constraints first:<br>"+pr.errs.map(esc).join("<br>")),null,0);return true}
-  if(!pr.rows.length)return false;
+  if(!pr.rows.length&&!gains)return false;
   const narr=L=>`<h2>What this means</h2><div class="card narr"><ul class="how">${L.map(l=>`<li>${l}</li>`).join("")}</ul></div>`,
-    banner=`<div class="card note" style="margin-top:10px">Solved as a ${sub==="mf"?"linear":"binary"} program with <b>${pr.rows.length}</b> additional constraint${pr.rows.length===1?"":"s"}:<br><small>${pr.rows.map(q=>esc(q.txt)).join(" · ")}</small></div>`,
+    banner=(pr.rows.length?`<div class="card note" style="margin-top:10px">Solved as a ${sub==="mf"?"linear":"binary"} program with <b>${pr.rows.length}</b> additional constraint${pr.rows.length===1?"":"s"}:<br><small>${pr.rows.map(q=>esc(q.txt)).join(" · ")}</small></div>`:"")+(gains?`<div class="card note" style="margin-top:10px">Wastage / unit conversion is set on some arcs, so this is solved as a <b>generalized max flow</b>. What arrives on an arc is <i>sent × (1 − wastage) × conversion</i>; the flow value is measured where it arrives at the sink.</div>`:""),
     bad=why=>show(errCard(why==="unbounded"?"The additional constraints leave the problem unbounded.":"No solution satisfies the additional constraints. Relax or remove one of them."),null,0);
   if(sub==="mst"){const m=V.n,ix=V.ix,w=ix.map(i=>E[i].w),par=[...Array(n).keys()],f=x=>par[x]===x?x:(par[x]=f(par[x]));E.forEach(e=>{par[f(e.a)]=f(e.b)});const comps=new Set([...Array(n).keys()].map(f)).size;
     const rows=[...pr.rows,{a:Array(m).fill(1),op:"==",b:n-comps,nm:"tree size"}];let res=null;
@@ -2313,10 +2317,10 @@ function nwSolveX(E){const X=(NW.exs[NW.sub]||"").trim();if(!X)return false;cons
     show(banner+box("Shortest distance "+nl(s)+" → "+nl(t)+" with the extra conditions: "+fmt(res.z),`<div style="font-weight:700;font-size:16px;margin-bottom:8px">${path.map(nl).join(" → ")}</div>`+tbl(["Edge on path","Distance"],[...pe.map(i=>({c:[el_(E,i),fmt(E[i].w)]})),{cls:"hl",c:["Total",fmt(res.z)]}]))+cvCard(0)+
       narr([`The best route that obeys your conditions is <b>${path.map(nl).join(" → ")}</b>, distance <b>${fmt(res.z)}</b>.`,!base.neg&&base.dist<Infinity?(Math.abs(res.z-base.dist)<1e-9?`That is also the unconstrained shortest route (${fmt(base.dist)}).`:`The unconstrained shortest route is ${fmt(base.dist)}, so the conditions add <b>${fmt(res.z-base.dist)}</b>.`):""].filter(Boolean)),r,0);return true}
   if(s===t){toast("Pick different source and sink");return true}if(!V.n){show(errCard("Add at least one edge."),null,0);return true}
-  const arcs=V.arcs,cons=[...Array(n)].map((_,k)=>k).filter(k=>k!==s&&k!==t).map(k=>({a:arcs.map(q=>(q.a===k?1:0)-(q.b===k?1:0)),op:"==",b:0})).concat(arcs.map((q,j)=>({a:arcs.map((_,i)=>+(i===j)),op:"<=",b:q.w}))).concat(pr.rows),
-    res=lpSolve({goal:"max",obj:arcs.map(q=>(q.a===s?1:0)-(q.b===s?1:0)),cons});if(!res.ok)return bad(res.why),true;
-  const net=E.map(()=>0);arcs.forEach((q,j)=>{net[q.e]+=(q.rev?-1:1)*res.x[j]});const base=maxflow(n,E,s,t),r={E,flow:res.z,steps:[{net,arcs:[]}],net,cut:[],cutCap:res.z,S:[]};
-  show(banner+box("Maximum flow "+nl(s)+" → "+nl(t)+" with the extra conditions: "+fmt(res.z),tbl(["Edge","Flow / capacity"],E.map((e,i)=>({c:[el_(E,i),fmt(Math.abs(net[i]))+(net[i]<-1e-9?" (reverse)":"")+" / "+fmt(e.w)]}))))+cvCard(1)+
+  const arcs=V.arcs,cons=[...Array(n)].map((_,k)=>k).filter(k=>k!==s&&k!==t).map(k=>({a:arcs.map(q=>(q.a===k?1:0)-(q.b===k?q.g:0)),op:"==",b:0})).concat(arcs.map((q,j)=>({a:arcs.map((_,i)=>+(i===j)),op:"<=",b:q.w}))).concat(pr.rows),
+    res=lpSolve({goal:"max",obj:arcs.map(q=>(q.b===t?q.g:0)-(q.a===t?1:0)),cons});if(!res.ok)return bad(res.why),true;
+  const net=E.map(()=>0),arr=E.map(()=>0);arcs.forEach((q,j)=>{net[q.e]+=(q.rev?-1:1)*res.x[j];arr[q.e]+=res.x[j]*q.g});const base=maxflow(n,E,s,t),r={E,flow:res.z,steps:[{net,arcs:[]}],net,cut:[],cutCap:res.z,S:[]};
+  show(banner+box("Maximum flow "+nl(s)+" → "+nl(t)+(pr.rows.length?" with the extra conditions: ":" with wastage / conversion: ")+fmt(res.z),tbl(["Edge","Sent / capacity","Arrives"],E.map((e,i)=>({c:[el_(E,i),fmt(Math.abs(net[i]))+(net[i]<-1e-9?" (reverse)":"")+" / "+fmt(e.w),fmt(arr[i])]}))))+cvCard(1)+
     narr([`With your conditions the network can carry at most <b>${fmt(res.z)}</b> from ${nl(s)} to ${nl(t)}.`,Math.abs(res.z-base.flow)<1e-9?`That equals the unconstrained maximum (${fmt(base.flow)}).`:`Without them it is ${fmt(base.flow)}, so they reduce the flow by <b>${fmt(base.flow-res.z)}</b>.`]),r,1);return true}
 
 /* ---------- Phase 23: PERT/CPM: visual editor, network diagram, natural text, extra constraints ---------- */
@@ -2407,23 +2411,34 @@ function pjSolveX(L,r,pert){const n=L.length,V=pjVars(L),pr=exParse(PJ.ex,V);if(
 const BLK=v=>/^\s*(m|inf|infinity|∞|x|na|n\/a|blocked|none|-|—|–)\s*$/i.test(String(v));
 const cellV=(v,g)=>BLK(v)?(g==="max"?-BIGM:BIGM):num(v);
 const TFLOW={},TLAST={};
+function gainOf(w,k){const wa=Math.min(100,Math.max(0,num(String(w==null||w===""?0:w)))),kk=(k==null||String(k).trim()==="")?1:num(String(k));return Math.max(0,(1-wa/100)*kk)}
+function gTag(w,k){const a=num(String(w==null?0:w)),b=k==null||String(k).trim()===""?1:num(String(k));return(a>0?" −"+fmt(a)+"%":"")+(Math.abs(b-1)>1e-9?" 1:"+fmt(b):"")}
+function trGainTok(list,order,errs,L){const out={},used=new Set(),map={waste:"w",wastage:"w",loss:"w",w:"w",conv:"k",convert:"k",conversion:"k",factor:"k",k:"k",cap:"u",capacity:"u",u:"u"};let pi=0;
+  for(const t of list){if(t===""||t==null)continue;const m=String(t).match(/^([a-z]+)\s*=\s*(.+)$/i);let key,val;
+    if(m){key=map[m[1].toLowerCase()];val=m[2].trim().replace(/%$/,"");if(!key){errs.push(L+"unknown option \""+m[1]+"\" (use waste=, conv= or cap=)");return null}}
+    else{while(pi<order.length&&used.has(order[pi]))pi++;key=order[pi++];val=String(t).trim().replace(/%$/,"");if(!key){errs.push(L+"too many values: \""+t+"\"");return null}}
+    if(!nwNum(val)){errs.push(L+"\""+t+"\" is not a number");return null}used.add(key);out[key]=val}
+  return out}
 function tMigrate(){const p=T.tp,a=T.as,t=T.ts;p.goal=p.goal||"min";
   if(a.m==null)a.m=a.n;a.s=a.s&&a.s.length?a.s:Array(a.m).fill("1");a.d=a.d&&a.d.length?a.d:Array(a.n).fill("1");a.goal=a.goal||"min";
   t.nodes.forEach(x=>{if(x.b!==undefined){const b=num(x.b);x.s=String(Math.max(b,0));x.d=String(Math.max(-b,0));delete x.b}if(x.s===undefined)x.s="0";if(x.d===undefined)x.d="0";if(x.ts===undefined)x.ts=true});t.goal=t.goal||"min";
+  [p,a].forEach(q=>{if(!q.w)q.w=q.c.map(r=>r.map(()=>"0"));if(!q.k)q.k=q.c.map(r=>r.map(()=>"1"))});t.arcs.forEach(x=>{if(x.w===undefined)x.w="0";if(x.k===undefined)x.k="1"});
   T.lay=T.lay||{};T.lay.tp=T.lay.tp||"bip";T.lay.as=T.lay.as||"bip";T.lay.ts=T.lay.ts||"circle";
   T.pos=T.pos||{};["tp","as"].forEach(k=>{const q=T.pos[k];if(!q||!Array.isArray(q.s)||!Array.isArray(q.d))T.pos[k]={s:[],d:[]}});if(!Array.isArray(T.pos.ts))T.pos.ts=[];
   T.nat=T.nat||{tp:"",as:"",ts:""};T.exs=T.exs||{tp:"",as:"",ts:""}}
 tMigrate();
 function tFit(){[T.tp,T.as].forEach(q=>{const m=q.m,n=q.n,dv=q===T.as?"1":"0";q.c.length=m;for(let i=0;i<m;i++){q.c[i]=q.c[i]||[];while(q.c[i].length<n)q.c[i].push("0");q.c[i].length=n}
+  ["w","k"].forEach(f=>{const d2=f==="w"?"0":"1";q[f]=q[f]||[];q[f].length=m;for(let i=0;i<m;i++){q[f][i]=q[f][i]||[];while(q[f][i].length<n)q[f][i].push(d2);q[f][i].length=n}});
   while(q.s.length<m)q.s.push(dv);q.s.length=m;while(q.d.length<n)q.d.push(dv);q.d.length=n})}
 const nodeType=(s,d,ts)=>s>0&&d>0?(ts?"Supply + demand + transship":"Supply + demand"):s>0?(ts?"Supply + transship":"Supply"):d>0?(ts?"Demand + transship":"Demand"):(ts?"Transship":"Unused");
 const tsTagColor=(s,d)=>s>0&&d>0?"b-warn":s>0?"b-ok":d>0?"b-warn":"b-mut";
 /* ---- matrix problems (transportation and assignment) ---- */
 function tpData(k){k=k||T.sub;const p=k==="as"?T.as:T.tp,goal=p.goal||"min",c=p.c.map(r=>r.map(v=>cellV(v,goal))),blk=p.c.map(r=>r.map(BLK)),s=p.s.map(num),d=p.d.map(num),S_=sum(s),D=sum(d),
   rl=s.map((_,i)=>(p.rn&&p.rn[i])||(k==="as"?"W":"S")+(i+1)),cl=d.map((_,j)=>(p.cn&&p.cn[j])||(k==="as"?"J":"D")+(j+1));let dummy=null;const m=s.length,n=d.length;
-  if(S_>D+1e-9){dummy="col";c.forEach(r=>r.push(0));blk.forEach(r=>r.push(false));d.push(S_-D);cl.push("Dummy")}else if(D>S_+1e-9){dummy="row";c.push(Array(d.length).fill(0));blk.push(Array(d.length).fill(false));s.push(D-S_);rl.push("Dummy")}
-  return{c,blk,s,d,rl,cl,dummy,S:S_,D,m,n,goal,k}}
-function balHtml(k){const q=tpData(k),ok=!q.dummy;return`Total ${k==="as"?"capacity":"supply"} <b>${fmt(q.S)}</b> · Total ${k==="as"?"requirement":"demand"} <b>${fmt(q.D)}</b> → `+(ok?'<span class="badge b-ok">Balanced</span>':`<span class="badge b-warn">Unbalanced</span> a <b>dummy ${q.dummy==="col"?(k==="as"?"job":"destination"):(k==="as"?"worker":"source")}</b> with ${fmt(Math.abs(q.S-q.D))} and zero ${T[k==="as"?"as":"tp"].goal==="max"?"profit":"cost"} is added automatically.`)}
+  const g=p.c.map((r,i)=>r.map((_,j)=>gainOf(p.w&&p.w[i]&&p.w[i][j],p.k&&p.k[i]&&p.k[i][j]))),hasG=g.some((r,i)=>r.some((v,j)=>!blk[i][j]&&Math.abs(v-1)>1e-12));
+  if(hasG){}else if(S_>D+1e-9){dummy="col";c.forEach(r=>r.push(0));blk.forEach(r=>r.push(false));d.push(S_-D);cl.push("Dummy")}else if(D>S_+1e-9){dummy="row";c.push(Array(d.length).fill(0));blk.push(Array(d.length).fill(false));s.push(D-S_);rl.push("Dummy")}
+  return{c,blk,s,d,rl,cl,dummy,S:S_,D,m,n,goal,k,g,hasG}}
+function balHtml(k){const q=tpData(k),ok=!q.dummy;if(q.hasG)return`Total ${k==="as"?"capacity":"supply"} <b>${fmt(q.S)}</b> · total ${k==="as"?"requirement":"demand"} <b>${fmt(q.D)}</b> · <span class="badge b-warn">wastage / conversion in use</span> each route delivers <i>sent × (1 − wastage) × conversion</i>; supply may be left over, but every demand must be met after the losses.`;return`Total ${k==="as"?"capacity":"supply"} <b>${fmt(q.S)}</b> · Total ${k==="as"?"requirement":"demand"} <b>${fmt(q.D)}</b> → `+(ok?'<span class="badge b-ok">Balanced</span>':`<span class="badge b-warn">Unbalanced</span> a <b>dummy ${q.dummy==="col"?(k==="as"?"job":"destination"):(k==="as"?"worker":"source")}</b> with ${fmt(Math.abs(q.S-q.D))} and zero ${T[k==="as"?"as":"tp"].goal==="max"?"profit":"cost"} is added automatically.`)}
 function trVarsMat(k){const q=tpData(k),mE=q.s.length,nE=q.d.length,ids={},list=[],at=(i,j)=>i*nE+j,san=exSan;
   for(let i=0;i<q.m;i++)for(let j=0;j<q.n;j++){const vec={[at(i,j)]:1},nm=san(q.rl[i])+"_"+san(q.cl[j]);exAddAlias(ids,nm,vec);exAddAlias(ids,"x"+(i+1)+"_"+(j+1),vec);if(q.m<10&&q.n<10){exAddAlias(ids,"x"+(i+1)+(j+1),vec);exAddAlias(ids,"a"+(i+1)+(j+1),vec)}exAddAlias(ids,san(q.rl[i])+san(q.cl[j]),vec);
     list.push({name:nm,tip:q.rl[i]+" → "+q.cl[j]+(q.blk[i][j]?" (not allowed)":"")})}
@@ -2433,8 +2448,8 @@ function trVarsMat(k){const q=tpData(k),mE=q.s.length,nE=q.d.length,ids={},list=
 function trXMat(k){const X=(T.exs[k]||"").trim();if(!X)return{rows:[],errs:[],on:false};const V=trVarsMat(k),r=exParse(X,V);return{rows:r.rows,errs:r.errs,on:true,V}}
 function tpModel(k,withX){const q=tpData(k),mE=q.s.length,nE=q.d.length,N=mE*nE,Z=()=>Array(N).fill(0),cons=[],vn=[],obj=Z();
   for(let i=0;i<mE;i++)for(let j=0;j<nE;j++){const b=i<q.m&&j<q.n&&q.blk[i][j];obj[i*nE+j]=b?0:q.c[i][j];vn[i*nE+j]=q.rl[i]+"→"+q.cl[j]}
-  q.s.forEach((v,i)=>{const a=Z();for(let j=0;j<nE;j++)a[i*nE+j]=1;cons.push({a,op:"==",b:v,nm:"Supply "+q.rl[i]})});
-  q.d.forEach((v,j)=>{const a=Z();for(let i=0;i<mE;i++)a[i*nE+j]=1;cons.push({a,op:"==",b:v,nm:"Demand "+q.cl[j]})});
+  q.s.forEach((v,i)=>{const a=Z();for(let j=0;j<nE;j++)a[i*nE+j]=1;cons.push({a,op:q.hasG?"<=":"==",b:v,nm:"Supply "+q.rl[i]})});
+  q.d.forEach((v,j)=>{const a=Z();for(let i=0;i<mE;i++)a[i*nE+j]=q.hasG?q.g[i][j]:1;cons.push({a,op:"==",b:v,nm:"Demand "+q.cl[j]+(q.hasG?" (after wastage / conversion)":"")})});
   for(let i=0;i<q.m;i++)for(let j=0;j<q.n;j++)if(q.blk[i][j]){const a=Z();a[i*nE+j]=1;cons.push({a,op:"==",b:0,nm:"Not allowed "+q.rl[i]+"→"+q.cl[j]})}
   let nx=0;if(withX){const x=trXMat(k);x.rows.forEach(r=>{cons.push({a:r.a,op:r.op,b:r.b,nm:r.nm});nx++})}
   const ints=k==="as"||nx>0,intData=q.s.concat(q.d).every(v=>Math.abs(v-Math.round(v))<1e-9);
@@ -2443,7 +2458,7 @@ function tpOptX(k,withX){const P=tpModel(k,withX),r=lpSolve(P);if(!r.ok)return{o
   const A=Array.from({length:P.mE},(_,i)=>Array.from({length:P.nE},(_,j)=>{const v=r.x[i*P.nE+j];return v>1e-9?v:null}));return{ok:true,A,z:P.obj.reduce((t,c,i)=>t+c*r.x[i],0),P}}
 const costOf=(A,c)=>A.reduce((t,r,i)=>t+r.reduce((u,v,j)=>u+(v||0)*c[i][j],0),0);
 const cshow=(q,i,j)=>i<q.m&&j<q.n&&q.blk[i][j]?"M":fmt(q.c[i][j]);
-const allocTbl=(A,q)=>`<div class="scroll"><table><tr><th></th>${q.cl.map(x=>`<th class="r">${esc(x)}</th>`).join("")}</tr>${A.map((r,i)=>`<tr><td class="t"><b>${esc(q.rl[i])}</b></td>${r.map((v,j)=>`<td class="r ${v!==null?"hl":""}">${v!==null?fmt(v)+" ":""}<small style="color:var(--mut);font-weight:400">${v!==null?"×":""}${cshow(q,i,j)}</small></td>`).join("")}</tr>`).join("")}</table></div>`;
+const allocTbl=(A,q)=>`<div class="scroll"><table><tr><th></th>${q.cl.map(x=>`<th class="r">${esc(x)}</th>`).join("")}</tr>${A.map((r,i)=>`<tr><td class="t"><b>${esc(q.rl[i])}</b></td>${r.map((v,j)=>`<td class="r ${v!==null?"hl":""}">${v!==null?fmt(v)+" ":""}<small style="color:var(--mut);font-weight:400">${v!==null?"×":""}${cshow(q,i,j)}${v!==null&&q.hasG&&i<q.m&&j<q.n&&Math.abs(q.g[i][j]-1)>1e-12?" → "+fmt(v*q.g[i][j])+" arrive":""}</small></td>`).join("")}</tr>`).join("")}</table></div>`;
 function stepTbl(M,o){o=o||{};return`<div class="scroll"><table><tr><th></th>${M[0].map((_,j)=>`<th class="r">${esc(an("cn",j))}</th>`).join("")}</tr>${M.map((r,i)=>`<tr><td class="t"><b>${esc(an("rn",i))}</b></td>${r.map((v,j)=>{const z=Math.abs(v)<1e-9,pick=o.match&&o.match[i]===j,rc=o.rowsC&&o.rowsC[i],cc=o.colsC&&o.colsC[j];
     return`<td class="r ${pick?"hl":rc||cc?"cv":""}" style="${z?"font-weight:800":""}${rc&&cc?";text-decoration:underline double":""}">${fmt(v)}${pick?" ✓":""}</td>`}).join("")}</tr>`).join("")}</table></div>`}
 function xBanner(rows){return`<div class="card note" style="margin-top:10px">Solved as a ${rows.int?"whole-number":"linear"} program with <b>${rows.n}</b> additional constraint${rows.n===1?"":"s"}:<br><small>${rows.txt.map(esc).join(" · ")}</small></div>`}
@@ -2451,7 +2466,7 @@ function transRun(k){tMigrate();const q=tpData(k),X=trXMat(k),as=k==="as",mx=q.g
   if(q.S+q.D===0){toast("Enter "+(as?"capacities and requirements":"supplies and demands")+" first, or press Example");return""}
   if(X.errs.length)return errCard("Fix the additional constraints first:<br>"+X.errs.map(esc).join("<br>"));
   const O=tpOptX(k,true);let O0=null;if(X.rows.length)O0=tpOptX(k,false);
-  const word=mx?"profit":"cost",fail=()=>`<div class="card" style="border-color:var(--bad);margin-top:10px"><span class="badge b-bad">${O.why==="unbounded"?"UNBOUNDED":"INFEASIBLE"}</span><div style="margin-top:8px;font-size:13px">${X.rows.length?"No plan satisfies the supply, demand, blocked routes and your additional constraints. Relax one of them.":"Blocked routes (M) leave no feasible plan. Allow more routes or change supplies and demands."}</div></div>`;
+  const word=mx?"profit":"cost",fail=()=>`<div class="card" style="border-color:var(--bad);margin-top:10px"><span class="badge b-bad">${O.why==="unbounded"?"UNBOUNDED":"INFEASIBLE"}</span><div style="margin-top:8px;font-size:13px">${X.rows.length?"No plan satisfies the supply, demand, blocked routes and your additional constraints. Relax one of them.":"Blocked routes (M) leave no feasible plan. Allow more routes or change supplies and demands."}${q.hasG?" With wastage or conversion you may need more supply than the demand."  :""}</div></div>`;
   const banner=X.rows.length?xBanner({n:X.rows.length,txt:X.rows.map(r=>r.txt),int:as||O.P&&O.P.vt}):"";
   const dummyNote=q.dummy?`<div class="card note" style="margin-top:10px">${balHtml(k)}</div>`:"";
   if(!O.ok){TLAST[k]=null;TFLOW[k]=null;return dummyNote+fail()}
@@ -2461,8 +2476,12 @@ function transRun(k){tMigrate();const q=tpData(k),X=trXMat(k),as=k==="as",mx=q.g
   const optBox=box("Optimal (simplex"+(O.P.vt?" + whole numbers":"")+") · "+(mx?"profit ":"cost ")+fmtZ(O.z),allocTbl(O.A,q)+dummyTxt);
   const diffNote=O0&&O0.ok?`<div class="card note" style="margin-top:10px">Without the additional constraints the best ${word} would be <b>${fmtZ(O0.z)}</b>. The constraints ${Math.abs(O.z-O0.z)<1e-9?"cost nothing extra":`change it by <b>${fmtZ(O.z-O0.z)}</b>`}.</div>`:"";
   const pic=trPictureHTML(k);
+  const sentQ=sum(O.A.map(r=>sum(r.map(v=>v||0)))),delivQ=sum(O.A.map((r,i)=>sum(r.map((v,j)=>(v||0)*(i<q.m&&j<q.n?q.g[i][j]:1))))),
+    gainBox=q.hasG?`<div class="card note" style="margin-top:10px">Wastage / unit conversion applied: <b>${fmt(sentQ)}</b> units are sent and <b>${fmt(delivQ)}</b> arrive.</div>`:"";
+  if(q.hasG&&!as){TLAST[k]={q,mx,z:O.z,A:O.A,z0:O0&&O0.ok?O0.z:null,nx:X.rows.length,sent:sentQ,deliv:delivQ};
+    return banner+gainBox+diffNote+pic+optBox+'<div class="preview">Northwest Corner and Vogel work on plain unit shipments, so with wastage or conversion only the optimal plan is shown.</div>'}
   /* classic Hungarian steps when the assignment is the textbook square one */
-  if(as){const classic=q.m===q.n&&q.s.every(v=>v===1)&&q.d.every(v=>v===1)&&!X.rows.length&&!q.dummy;
+  if(as){const classic=q.m===q.n&&q.s.every(v=>v===1)&&q.d.every(v=>v===1)&&!X.rows.length&&!q.dummy&&!q.hasG;
     if(classic){const C=T.as.c.map(r=>r.map(v=>cellV(v,q.goal))),h=hung(C,mx),usesBlk=h.match.some((j,i)=>q.blk[i][j]);
       if(usesBlk){TLAST[k]=null;TFLOW[k]=null;return errCard("Every complete assignment needs a route that is not allowed (M). Allow at least one more pair.")}
       TFLOW[k]=Array.from({length:q.m},(_,i)=>Array.from({length:q.n},(_,j)=>h.match[i]===j?1:0));
@@ -2472,7 +2491,7 @@ function transRun(k){tMigrate();const q=tpData(k),X=trXMat(k),as=k==="as",mx=q.g
         `<h2>Hungarian steps</h2>`+h.steps.map(st=>`<div class="card"><div style="font-weight:700;margin-bottom:6px;font-size:13px">${st.t}</div>${stepTbl(st.M,st)}${st.dl!=null?`<div class="preview">Smallest uncovered value δ = ${fmt(st.dl)}: subtract it from uncovered cells, add it where two lines cross.</div>`:""}</div>`).join("")}
     const rows=[];O.A.forEach((r,i)=>r.forEach((v,j)=>{if(v&&i<q.m&&j<q.n)rows.push(`<tr><td class="t">${esc(q.rl[i])} → ${esc(q.cl[j])}</td><td class="r">${fmt(v)}</td><td class="r">${cshow(q,i,j)}</td><td class="r">${fmt(v*q.c[i][j])}</td></tr>`)}));
     TLAST[k]={q,mx,z:O.z,A:O.A,z0:O0&&O0.ok?O0.z:null,nx:X.rows.length};
-    return dummyNote+banner+box((mx?"Maximum profit: ":"Minimum cost: ")+fmtZ(O.z),`<table><tr><th class="t">Assignment</th><th class="r">Units</th><th class="r">${mx?"Profit":"Cost"} each</th><th class="r">Total</th></tr>${rows.join("")||'<tr><td colspan="4">No assignment.</td></tr>'}<tr class="hl"><td class="t" colspan="3">Total</td><td class="r">${fmtZ(O.z)}</td></tr></table>`+dummyTxt)+diffNote+pic+optBox}
+    return dummyNote+banner+gainBox+box((mx?"Maximum profit: ":"Minimum cost: ")+fmtZ(O.z),`<table><tr><th class="t">Assignment</th><th class="r">Units</th><th class="r">${mx?"Profit":"Cost"} each</th><th class="r">Total</th></tr>${rows.join("")||'<tr><td colspan="4">No assignment.</td></tr>'}<tr class="hl"><td class="t" colspan="3">Total</td><td class="r">${fmtZ(O.z)}</td></tr></table>`+dummyTxt)+diffNote+pic+optBox}
   /* transportation: NWC, VAM, optimal */
   const mxv=mx?Math.max(...q.c.flat().filter(v=>v>-BIGM/2),0):0,ch=mx?q.c.map(r=>r.map(v=>v<=-BIGM/2?BIGM:mxv-v)):q.c;
   const A1=nwc(q.c,q.s,q.d),V=vam(ch,q.s,q.d),zc=A=>costOf(A,q.c.map((r,i)=>r.map((v,j)=>i<q.m&&j<q.n&&q.blk[i][j]?0:v))),z1=zc(A1),z2=zc(V.A),zo=O.z,
@@ -2486,7 +2505,7 @@ function transRun(k){tMigrate();const q=tpData(k),X=trXMat(k),as=k==="as",mx=q.g
 const tpRun=()=>transRun("tp"),asRun=()=>transRun("as");
 /* ---- transshipment: five node kinds, min or max, extra constraints ---- */
 const tsNm=k=>(T.ts.nodes[k]&&T.ts.nodes[k].nm)||"N"+(k+1);
-function tsModel(){const N=T.ts.nodes,n=N.length,s=N.map(x=>num(x.s)),d=N.map(x=>num(x.d)),arcs=[];T.ts.arcs.forEach((a,i)=>{if(a.f!==a.t&&a.f<n&&a.t<n)arcs.push({i,f:a.f,t:a.t,c:num(a.c),u:num(a.u)})});return{N,n,s,d,arcs,goal:T.ts.goal||"min"}}
+function tsModel(){const N=T.ts.nodes,n=N.length,s=N.map(x=>num(x.s)),d=N.map(x=>num(x.d)),arcs=[];T.ts.arcs.forEach((a,i)=>{if(a.f!==a.t&&a.f<n&&a.t<n)arcs.push({i,f:a.f,t:a.t,c:num(a.c),u:num(a.u),g:gainOf(a.w,a.k)})});return{N,n,s,d,arcs,goal:T.ts.goal||"min"}}
 function tsVars(){const M=tsModel(),ids={},list=[],used={},san=exSan;
   M.arcs.forEach((a,j)=>{let nm=san(tsNm(a.f))+"_"+san(tsNm(a.t)),b=nm,c=2;while(used[nm.toLowerCase()])nm=b+"_"+(c++);used[nm.toLowerCase()]=1;exAddAlias(ids,nm,{[j]:1});exAddAlias(ids,"R"+(a.i+1),{[j]:1});list.push({name:nm,tip:"flow on "+tsNm(a.f)+" → "+tsNm(a.t)})});
   for(let k=0;k<M.n;k++){const o={},i2={};M.arcs.forEach((a,j)=>{if(a.f===k)o[j]=1;if(a.t===k)i2[j]=1});exAddAlias(ids,"out_"+san(tsNm(k)),o);exAddAlias(ids,"in_"+san(tsNm(k)),i2)}
@@ -2494,10 +2513,10 @@ function tsVars(){const M=tsModel(),ids={},list=[],used={},san=exSan;
 function tsBuild(withX){const M=tsModel(),{n,s,d,arcs,goal,N}=M,A=arcs.length,un={},mt={};let nv=A;for(let k=0;k<n;k++)if(s[k]>0)un[k]=nv++;for(let k=0;k<n;k++)if(d[k]>0)mt[k]=nv++;
   const Z=()=>Array(nv).fill(0),obj=Z(),vn=[],cons=[],nm=tsNm;arcs.forEach((a,j)=>{obj[j]=a.c;vn[j]=nm(a.f)+"→"+nm(a.t)});
   Object.keys(un).forEach(k=>vn[un[k]]="Unused "+nm(+k));Object.keys(mt).forEach(k=>{obj[mt[k]]=goal==="max"?-BIGM:BIGM;vn[mt[k]]="Unmet "+nm(+k)});
-  for(let k=0;k<n;k++){const r=Z();arcs.forEach((a,j)=>{if(a.f===k)r[j]+=1;if(a.t===k)r[j]-=1});if(un[k]!=null)r[un[k]]=1;if(mt[k]!=null)r[mt[k]]=-1;cons.push({a:r,op:"==",b:s[k]-d[k],nm:"Balance "+nm(k)})}
+  for(let k=0;k<n;k++){const r=Z();arcs.forEach((a,j)=>{if(a.f===k)r[j]+=1;if(a.t===k)r[j]-=a.g});if(un[k]!=null)r[un[k]]=1;if(mt[k]!=null)r[mt[k]]=-1;cons.push({a:r,op:"==",b:s[k]-d[k],nm:"Balance "+nm(k)})}
   Object.keys(un).forEach(k=>{const r=Z();r[un[k]]=1;cons.push({a:r,op:"<=",b:s[k],nm:"Supply limit "+nm(+k)})});Object.keys(mt).forEach(k=>{const r=Z();r[mt[k]]=1;cons.push({a:r,op:"<=",b:d[k],nm:"Demand limit "+nm(+k)})});
   arcs.forEach((a,j)=>{if(a.u>0){const r=Z();r[j]=1;cons.push({a:r,op:"<=",b:a.u,nm:"Capacity "+vn[j]})}});
-  for(let k=0;k<n;k++)if(!N[k].ts){const o=Z(),i2=Z();arcs.forEach((a,j)=>{if(a.f===k)o[j]=1;if(a.t===k)i2[j]=1});cons.push({a:o,op:"<=",b:Math.max(s[k],0),nm:"No transshipment: out of "+nm(k)});cons.push({a:i2,op:"<=",b:Math.max(d[k],0),nm:"No transshipment: into "+nm(k)})}
+  for(let k=0;k<n;k++)if(!N[k].ts){const o=Z(),i2=Z();arcs.forEach((a,j)=>{if(a.f===k)o[j]=1;if(a.t===k)i2[j]=a.g});cons.push({a:o,op:"<=",b:Math.max(s[k],0),nm:"No transshipment: out of "+nm(k)});cons.push({a:i2,op:"<=",b:Math.max(d[k],0),nm:"No transshipment: into "+nm(k)})}
   let nx=0;if(withX){const X=(T.exs.ts||"").trim();if(X){const r=exParse(X,tsVars());if(!r.errs.length)r.rows.forEach(q=>{const a=Z();q.a.forEach((v,j)=>{a[j]=v});cons.push({a,op:q.op,b:q.b,nm:q.nm});nx++})}}
   return{goal,obj,cons,vn,M,un,mt,A,nx,nv}}
 function tsRun(){tMigrate();const M=tsModel(),{n,s,d,arcs,goal,N}=M,mx=goal==="max",X=(T.exs.ts||"").trim(),word=mx?"profit":"cost";
@@ -2507,30 +2526,33 @@ function tsRun(){tMigrate();const M=tsModel(),{n,s,d,arcs,goal,N}=M,mx=goal==="m
   const B=tsBuild(true),res=lpSolve(B);let B0=null,res0=null;if(B.nx){B0=tsBuild(false);res0=lpSolve(B0)}
   if(!res.ok){TFLOW.ts=null;TLAST.ts=null;return`<div class="card" style="border-color:var(--bad);margin-top:10px"><span class="badge b-bad">${res.why==="unbounded"?"UNBOUNDED":"INFEASIBLE"}</span><div style="margin-top:8px;font-size:13px">${res.why==="unbounded"?"A loop of routes earns profit without limit. Add capacities or remove the profit loop.":"The routes, capacities, node rules"+(B.nx?" and additional constraints":"")+" cannot move the required goods. Add routes, raise capacities (0 = unlimited), allow transshipment at a node, or relax a constraint."}</div></div>`}
   const fl=arcs.map((a,j)=>res.x[j]),flow=Array(T.ts.arcs.length).fill(0);arcs.forEach((a,j)=>{flow[a.i]=fl[j]});TFLOW.ts=flow;
-  const cost=arcs.reduce((t,a,j)=>t+a.c*fl[j],0),unused=n=>B.un[n]!=null?res.x[B.un[n]]:0,unmet=n=>B.mt[n]!=null?res.x[B.mt[n]]:0,net=[...Array(n)].map((_,k)=>sum(arcs.map((a,j)=>(a.f===k?fl[j]:0)-(a.t===k?fl[j]:0)))),inn=[...Array(n)].map((_,k)=>sum(arcs.map((a,j)=>a.t===k?fl[j]:0))),out=[...Array(n)].map((_,k)=>sum(arcs.map((a,j)=>a.f===k?fl[j]:0)));
+  const cost=arcs.reduce((t,a,j)=>t+a.c*fl[j],0),unused=n=>B.un[n]!=null?res.x[B.un[n]]:0,unmet=n=>B.mt[n]!=null?res.x[B.mt[n]]:0,net=[...Array(n)].map((_,k)=>sum(arcs.map((a,j)=>(a.f===k?fl[j]:0)-(a.t===k?fl[j]*a.g:0)))),inn=[...Array(n)].map((_,k)=>sum(arcs.map((a,j)=>a.t===k?fl[j]*a.g:0))),out=[...Array(n)].map((_,k)=>sum(arcs.map((a,j)=>a.f===k?fl[j]:0)));
   const Sx=sum(s),Dx=sum(d),shortage=sum([...Array(n)].map((_,k)=>unmet(k))),leftover=sum([...Array(n)].map((_,k)=>unused(k)));
-  const rows=arcs.map((a,j)=>fl[j]>1e-9?`<tr><td class="t">${esc(tsNm(a.f))} → ${esc(tsNm(a.t))}</td><td class="r">${fmt(fl[j])}</td><td class="r">${fmt(a.c)}</td><td class="r">${fmt(fl[j]*a.c)}</td><td class="r">${a.u>0?(fl[j]>=a.u-1e-9?'<span class="badge b-warn">full</span> ':"")+fmt(fl[j])+"/"+fmt(a.u):"∞"}</td></tr>`:"").join("");
+  const rows=arcs.map((a,j)=>fl[j]>1e-9?`<tr><td class="t">${esc(tsNm(a.f))} → ${esc(tsNm(a.t))}</td><td class="r">${fmt(fl[j])}</td><td class="r">${fmt(fl[j]*a.g)}${Math.abs(a.g-1)>1e-12?` <small style="color:var(--mut)">${gTag(T.ts.arcs[a.i].w,T.ts.arcs[a.i].k).trim()}</small>`:""}</td><td class="r">${fmt(a.c)}</td><td class="r">${fmt(fl[j]*a.c)}</td><td class="r">${a.u>0?(fl[j]>=a.u-1e-9?'<span class="badge b-warn">full</span> ':"")+fmt(fl[j])+"/"+fmt(a.u):"∞"}</td></tr>`:"").join("");
+  const anyG=arcs.some(a=>Math.abs(a.g-1)>1e-12),sentT=sum(fl.filter((_,j)=>fl[j]>0)),rcvT=sum(arcs.map((a,j)=>fl[j]*a.g)),
+    gainNote=anyG?`<div class="card note" style="margin-top:10px">Wastage / unit conversion applied: <b>${fmt(sentT)}</b> units sent in total, <b>${fmt(rcvT)}</b> arrive. What arrives on a route is <i>sent × (1 − wastage) × conversion</i>.</div>`:"";
   TLAST.ts={cost,arcs,fl,N,s,d,Sx,Dx,shortage,leftover,mx,z0:res0&&res0.ok?res0.z:null,nx:B.nx,net,inn,res};
   const note=(Sx>Dx+1e-9&&Math.abs(Sx-Dx)>1e-9?`${fmt(Sx)} supplied vs ${fmt(Dx)} demanded: ${fmt(leftover)} unit${leftover===1?"":"s"} of supply stay unshipped.`:Dx>Sx+1e-9?`${fmt(Dx)} demanded but only ${fmt(Sx)} supplied: ${fmt(shortage)} unit${shortage===1?"":"s"} of demand stay unmet.`:""),
     shortNote=shortage>1e-9&&Sx>=Dx-1e-9?`<div class="card" style="border-color:var(--bad);margin-top:10px"><span class="badge b-bad">PARTLY UNMET</span> The network cannot deliver ${fmt(shortage)} units of demand with these routes, capacities and node rules.</div>`:"";
-  return(note?`<div class="card note" style="margin-top:10px">${note}</div>`:"")+shortNote+(B.nx?xBanner({n:B.nx,txt:exParse(X,tsVars()).rows.map(r=>r.txt),int:false}):"")+
-   box((mx?"Maximum total profit: ":"Minimum total cost: ")+fmtZ(cost),`<table><tr><th class="t">Route</th><th class="r">Flow</th><th class="r">Unit</th><th class="r">${mx?"Profit":"Cost"}</th><th class="r">Flow/cap</th></tr>${rows||'<tr><td colspan="5">No flow.</td></tr>'}</table>`)+
+  return(note&&!anyG?`<div class="card note" style="margin-top:10px">${note}</div>`:"")+gainNote+shortNote+(B.nx?xBanner({n:B.nx,txt:exParse(X,tsVars()).rows.map(r=>r.txt),int:false}):"")+
+   box((mx?"Maximum total profit: ":"Minimum total cost: ")+fmtZ(cost),`<table><tr><th class="t">Route</th><th class="r">Sent</th><th class="r">Arrives</th><th class="r">Unit</th><th class="r">${mx?"Profit":"Cost"}</th><th class="r">Flow/cap</th></tr>${rows||'<tr><td colspan="6">No flow.</td></tr>'}</table>`)+
    (B.nx&&res0&&res0.ok?`<div class="card note" style="margin-top:10px">Without the additional constraints the best ${word} would be <b>${fmtZ(res0.z)}</b>. They ${Math.abs(cost-res0.z)<1e-9?"cost nothing extra":`change it by <b>${fmtZ(cost-res0.z)}</b>`}.</div>`:"")+trPictureHTML("ts")+
    box("Node balance",`<div class="scroll"><table><tr><th class="t">Node</th><th class="t">Kind</th><th class="r">Supply</th><th class="r">Demand</th><th class="r">Shipped out</th><th class="r">Received</th><th class="r">Passes through</th></tr>${N.map((x,k)=>`<tr><td class="t">${esc(tsNm(k))}</td><td class="t">${nodeType(s[k],d[k],x.ts)}</td><td class="r">${s[k]?fmt(s[k]):"—"}${unused(k)>1e-9?` <small style="color:var(--mut)">(${fmt(unused(k))} unused)</small>`:""}</td><td class="r">${d[k]?fmt(d[k]):"—"}${unmet(k)>1e-9?` <small style="color:var(--bad)">(${fmt(unmet(k))} unmet)</small>`:""}</td><td class="r">${fmt(out[k])}</td><td class="r">${fmt(inn[k])}</td><td class="r">${x.ts?fmt(Math.max(0,Math.min(out[k]-(s[k]-unused(k)),inn[k]-(d[k]-unmet(k))))):"—"}</td></tr>`).join("")}</table></div>`)}
 /* ---- plain-language reading of each result ---- */
 function interpTp(){const R=TLAST.tp;if(!R)return{tiles:[],lines:[]};const{q,mx,z,z1,z2,A}=R,f=fmt,w=mx?"profit":"cost",L=[`The ${mx?"most profitable":"cheapest"} plan ${mx?"earns":"meets all demand at"} a total ${w} of <b>${fmtZ(z)}</b>.`];
   A.forEach((r,i)=>r.forEach((v,j)=>{if(v!==null&&v>1e-9){const dm=q.rl[i]==="Dummy"||q.cl[j]==="Dummy";L.push(dm?`${esc(q.rl[i])} → ${esc(q.cl[j])}: ${f(v)} units (${q.rl[i]==="Dummy"?"demand that cannot be met":"supply left unshipped"}).`:`${esc(q.rl[i])} → ${esc(q.cl[j])}: ${f(v)} units at ${cshow(q,i,j)} each = ${f(v*q.c[i][j])}.`)}}));
-  L.push(`Northwest Corner starts at ${fmtZ(z1)} (${Math.abs(z1-z)<1e-9?"already optimal":fmtZ(Math.abs(z1-z))+(mx?" below":" above")+" the optimum"}); Vogel's method starts at ${fmtZ(z2)} (${Math.abs(z2-z)<1e-9?"already optimal":fmtZ(Math.abs(z2-z))+(mx?" below":" above")+" the optimum"}).`);
+  if(z1!=null)L.push(`Northwest Corner starts at ${fmtZ(z1)} (${Math.abs(z1-z)<1e-9?"already optimal":fmtZ(Math.abs(z1-z))+(mx?" below":" above")+" the optimum"}); Vogel's method starts at ${fmtZ(z2)} (${Math.abs(z2-z)<1e-9?"already optimal":fmtZ(Math.abs(z2-z))+(mx?" below":" above")+" the optimum"}).`);
   if(q.dummy)L.push(`Supply and demand were unbalanced, so a dummy ${q.dummy==="col"?"destination":"source"} took up ${f(Math.abs(q.S-q.D))} units at zero ${w}.`);
   if(R.z0!=null&&R.nx)L.push(Math.abs(R.z0-z)<1e-9?"Your additional constraints did not change the best result.":`Your additional constraints change the best ${w} from ${fmtZ(R.z0)} to ${fmtZ(z)}.`);
-  return{tiles:[[mx?"Optimal profit":"Optimal cost",fmtZ(z)],["Northwest Corner",fmtZ(z1)],["Vogel (VAM)",fmtZ(z2)]],lines:L}}
+  if(R.sent!=null)L.push(`With wastage and unit conversion, ${f(R.sent)} units are sent so that ${f(R.deliv)} arrive.`);
+  return{tiles:z1!=null?[[mx?"Optimal profit":"Optimal cost",fmtZ(z)],["Northwest Corner",fmtZ(z1)],["Vogel (VAM)",fmtZ(z2)]]:[[mx?"Optimal profit":"Optimal cost",fmtZ(z)]],lines:L}}
 function interpAs(){const R=TLAST.as;if(!R)return{tiles:[],lines:[]};const{q,mx,z,A}=R,f=fmt,w=mx?"profit":"cost",L=[];
   A.forEach((r,i)=>r.forEach((v,j)=>{if(v&&v>1e-9&&i<q.m&&j<q.n)L.push(`${esc(q.rl[i])} is assigned to ${esc(q.cl[j])}${v>1+1e-9?" ("+f(v)+" times)":""} (${w} ${cshow(q,i,j)}).`)}));
   L.push(`Total ${w}: <b>${fmtZ(z)}</b>. ${R.classic?"Every worker gets exactly one job and every job exactly one worker.":"Each worker stays within their capacity and each job gets the workers it needs (a dummy takes up any imbalance)."}`);
   if(R.z0!=null&&R.nx)L.push(Math.abs(R.z0-z)<1e-9?"Your additional constraints did not change the best result.":`Your additional constraints change the best ${w} from ${fmtZ(R.z0)} to ${fmtZ(z)}.`);
   return{tiles:[[mx?"Max profit":"Min cost",fmtZ(z)],["Assignments",A.flat().filter(v=>v&&v>1e-9).length]],lines:L}}
 function interpTs(){const R=TLAST.ts;if(!R)return{tiles:[],lines:[]};const f=fmt,w=R.mx?"profit":"cost",L=[`The ${R.mx?"most profitable":"cheapest"} way to move the goods gives a total ${w} of <b>${fmtZ(R.cost)}</b>.`];
-  R.arcs.forEach((a,j)=>{if(R.fl[j]>1e-9)L.push(`${esc(tsNm(a.f))} → ${esc(tsNm(a.t))} carries ${f(R.fl[j])} units at ${f(a.c)} each${a.u>0&&R.fl[j]>=a.u-1e-9?" (this route is at full capacity)":""}.`)});
+  R.arcs.forEach((a,j)=>{if(R.fl[j]>1e-9)L.push(`${esc(tsNm(a.f))} → ${esc(tsNm(a.t))} carries ${f(R.fl[j])} units at ${f(a.c)} each${a.u>0&&R.fl[j]>=a.u-1e-9?" (this route is at full capacity)":""}${Math.abs(a.g-1)>1e-12?"; "+f(R.fl[j]*a.g)+" arrive after wastage / conversion":""}.`)});
   R.N.forEach((x,k)=>{if(x.ts){if(R.inn[k]>1e-9&&R.s[k]===0&&R.d[k]===0)L.push(`Transshipment node ${esc(tsNm(k))} passes on ${f(R.inn[k])} units.`);else if(R.inn[k]>1e-9&&(R.s[k]>0||R.d[k]>0)&&x.ts&&R.inn[k]-R.d[k]>1e-9)L.push(`${esc(tsNm(k))} receives ${f(R.inn[k])} units and forwards part of them (it is allowed to transship).`)}});
   if(R.leftover>1e-9)L.push(`${f(R.leftover)} units of supply stay unshipped.`);if(R.shortage>1e-9)L.push(`${f(R.shortage)} units of demand stay unmet.`);
   if(R.z0!=null&&R.nx)L.push(Math.abs(R.z0-R.cost)<1e-9?"Your additional constraints did not change the best result.":`Your additional constraints change the best ${w} from ${fmtZ(R.z0)} to ${fmtZ(R.cost)}.`);
@@ -2544,19 +2566,22 @@ function matIn(k){const as=k==="as",p=as?T.as:T.tp,{m,n}=p,base=as?3000:2000,pre
   ${tacts(as?"Solve ▶":"Solve: NWC · VAM · Optimal ▶")}<div class="vgslot" data-vg="${k}"></div>
   <h2>${as?"Costs (workers × jobs), capacity at right, requirement at bottom":"Unit costs, supply (right) and demand (bottom)"}</h2><div class="card scroll"><table class="tt"><tr><th></th>${p.d.map((_,j)=>`<th class="r">${hin(pre+"c",j,(as?"J":"D")+(j+1),p.cn&&p.cn[j])}</th>`).join("")}<th class="r">${lab[0]}</th></tr>
   ${p.c.map((r,i)=>`<tr><td class="t">${hin(pre+"r",i,(as?"W":"S")+(i+1),p.rn&&p.rn[i])}</td>${r.map((v,j)=>`<td>${inp(base+i,j,v,"t")}</td>`).join("")}<td>${inp(base+i,n,p.s[i],"t")}</td></tr>`).join("")}
-  <tr><td class="t"><b>${lab[1]}</b></td>${p.d.map((v,j)=>`<td>${inp(base+m,j,v,"t")}</td>`).join("")}<td></td></tr></table></div>`}
+  <tr><td class="t"><b>${lab[1]}</b></td>${p.d.map((v,j)=>`<td>${inp(base+m,j,v,"t")}</td>`).join("")}<td></td></tr></table></div>${gainIn(k)}`}
+function gainIn(k){const as=k==="as",p=as?T.as:T.tp,bw=as?7400:7000,bk=as?7600:7200;
+  const tab=(base,f)=>`<div class="scroll"><table class="tt"><tr><th></th>${p.d.map((_,j)=>`<th class="r">${esc((p.cn&&p.cn[j])||(as?"J":"D")+(j+1))}</th>`).join("")}</tr>${p.c.map((r,i)=>`<tr><td class="t">${esc((p.rn&&p.rn[i])||(as?"W":"S")+(i+1))}</td>${r.map((_,j)=>`<td>${inp(base+i,j,p[f][i][j],"t")}</td>`).join("")}</tr>`).join("")}</table></div>`;
+  return`<details class="card"><summary style="font-weight:700">Wastage and unit conversion (optional)</summary><div class="preview" style="font-family:inherit;font-size:12.5px">Leave these as they are for an ordinary problem. <b>Wastage %</b> is the share lost on a route (spoilage, breakage); <b>conversion</b> is how many units arrive per unit sent (1 = no change; 1000 = tons sent, kg received). What arrives is <i>sent × (1 − wastage) × conversion</i>, and the demand must be met by what arrives. Northwest Corner and Vogel are skipped when these are used.</div><h2>Wastage % on each route</h2>${tab(bw,"w")}<h2>Conversion on each route</h2>${tab(bk,"k")}</details>`}
 function tsIn(){const N=T.ts.nodes,opts=sel=>N.map((x,k)=>`<option value="${k}" ${k===sel?"selected":""}>${esc(tsNm(k))}</option>`).join("");
-  return`<div class="card">${goalSeg(T.ts.goal,"Minimize cost","Maximize profit")}<div class="row" style="flex-wrap:wrap;gap:14px">${stp("Nodes","tsn",N.length)}</div><div class="preview" style="font-family:inherit;font-size:13px">Each node can have a <b>supply</b>, a <b>demand</b> or both, and can be allowed to <b>transship</b> (goods may pass through it). That gives five kinds: <b>supply</b>, <b>demand</b>, <b>transshipment</b>, <b>supply + transshipment</b>, <b>demand + transshipment</b>. Totals do not need to match.</div></div>
+  return`<div class="card">${goalSeg(T.ts.goal,"Minimize cost","Maximize profit")}<div class="row" style="flex-wrap:wrap;gap:14px">${stp("Nodes","tsn",N.length)}</div><div class="preview" style="font-family:inherit;font-size:13px">Each node can have a <b>supply</b>, a <b>demand</b> or both, and can be allowed to <b>transship</b> (goods may pass through it). That gives five kinds: <b>supply</b>, <b>demand</b>, <b>transshipment</b>, <b>supply + transshipment</b>, <b>demand + transshipment</b>. Totals do not need to match. On each route you can also set a <b>wastage %</b> (the share lost on the way) and a <b>unit conversion</b> (units received per unit sent, e.g. tons → kg = 1000, or 1 for no change).</div></div>
   ${tacts("Solve ▶")}<div class="vgslot" data-vg="ts"></div><h2>Nodes</h2>${N.map((x,k)=>`<div class="card"><div class="row" style="flex-wrap:wrap;gap:10px;align-items:flex-end"><div class="cell"><label>Name</label><input class="tx" data-tsn="${k}" value="${esc(x.nm)}" maxlength="10" aria-label="Node name" style="width:86px"></div><div class="cell"><label>Supply</label>${inp(4500+k,0,x.s,"t")}</div><div class="cell"><label>Demand</label>${inp(4500+k,1,x.d,"t")}</div><label class="vgck"><input type="checkbox" data-tsck="${k}" ${x.ts?"checked":""}> can transship</label><span class="badge ${tsTagColor(num(x.s),num(x.d))}" id="nt${k}">${nodeType(num(x.s),num(x.d),x.ts)}</span></div></div>`).join("")}
   <h2>Routes (arcs)</h2>${T.ts.arcs.map((a,i)=>`<div class="card"><div class="row" style="margin-bottom:8px"><span class="tag">R${i+1}</span><span class="sp"></span><button class="btn sm bad" data-ta="arcdel" data-ai="${i}">✕</button></div>
    <div class="scroll"><div class="coefs"><div class="cell"><label>from</label><select class="sl" data-sel="f" data-ai="${i}">${opts(a.f)}</select></div><div class="cell"><label>to</label><select class="sl" data-sel="t" data-ai="${i}">${opts(a.t)}</select></div>
-   <div class="cell"><label>unit ${T.ts.goal==="max"?"profit":"cost"}</label>${inp(4000+i,0,a.c,"t")}</div><div class="cell"><label>cap (0 = ∞)</label>${inp(4000+i,1,a.u,"t")}</div></div></div></div>`).join("")}
+   <div class="cell"><label>unit ${T.ts.goal==="max"?"profit":"cost"}</label>${inp(4000+i,0,a.c,"t")}</div><div class="cell"><label>cap (0 = ∞)</label>${inp(4000+i,1,a.u,"t")}</div><div class="cell"><label>wastage %</label>${inp(4000+i,2,a.w,"t")}</div><div class="cell"><label>conversion</label>${inp(4000+i,3,a.k,"t")}</div></div></div></div>`).join("")}
   <button class="btn" data-ta="arc+">+ Add route</button>`}
 function trRender(){tMigrate();const k=T.sub;$$("#trSeg button").forEach(b=>b.classList.toggle("on",b.dataset.tr===k));tFit();
   $("#trBody").innerHTML=(typeof modbarHTML==="function"?modbarHTML("tr"):"")+(k==="ts"?tsIn():matIn(k))+natBoxHTML(k)+exBoxHTML(k)+`<div id="trRes">${TRES[k]||""}</div>`;trDrawPicture();save()}
 /* ---- keeping inputs, results and pictures in step with the data ---- */
 function trKill(k){k=k||T.sub;delete TRES[k];TFLOW[k]=null;TLAST[k]=null;const e=$("#trRes");if(e)e.innerHTML=""}
-function tGet(r,c){if(r>=4500){const x=T.ts.nodes[r-4500];return x?(c===0?x.s:x.d):""}if(r>=4000){const a=T.ts.arcs[r-4000];return a?(c?a.u:a.c):""}
+function tGet(r,c){if(r>=7000&&r<7800){const g=Math.floor((r-7000)/200),i=(r-7000)%200,p=g<2?T.tp:T.as,f=g%2?"k":"w";return p[f]&&p[f][i]?p[f][i][c]:""}if(r>=4500){const x=T.ts.nodes[r-4500];return x?(c===0?x.s:x.d):""}if(r>=4000){const a=T.ts.arcs[r-4000];return a?(c===3?a.k:c===2?a.w:c===1?a.u:a.c):""}
   const as=r>=3000,p=as?T.as:T.tp,i=r-(as?3000:2000);if(i<p.m)return c<p.n?p.c[i][c]:p.s[i];return p.d[c]}
 function tsTag(k){const x=T.ts.nodes[k],e=$("#nt"+k);if(!x||!e)return;const s=num(x.s),d=num(x.d);e.textContent=nodeType(s,d,x.ts);e.className="badge "+tsTagColor(s,d)}
 function trSync(){const b=$("#trBody");if(!b)return;b.querySelectorAll("input.n[data-r]").forEach(el=>{if(document.activeElement===el)return;const v=tGet(+el.dataset.r,+el.dataset.c);if(v!==undefined)el.value=v});
@@ -2566,8 +2591,9 @@ function trSync(){const b=$("#trBody");if(!b)return;b.querySelectorAll("input.n[
   b.querySelectorAll("select[data-sel]").forEach(sl=>{[...sl.options].forEach((o,i)=>o.textContent=tsNm(i));const a=T.ts.arcs[+sl.dataset.ai];if(a)sl.value=a[sl.dataset.sel]});
   const bl=$("#trBal");if(bl&&T.sub!=="ts")bl.innerHTML=balHtml(T.sub)}
 function tSet(el){const r=+el.dataset.r,c=+el.dataset.c,v=el.value;
-  if(r>=4500){const x=T.ts.nodes[r-4500];if(x){if(c===0)x.s=v;else x.d=v;tsTag(r-4500)}}
-  else if(r>=4000){const a=T.ts.arcs[r-4000];if(a){if(c)a.u=v;else a.c=v}}
+  if(r>=7000&&r<7800){const g=Math.floor((r-7000)/200),i=(r-7000)%200,k=g<2?"tp":"as",p=T[k],f=g%2?"k":"w";if(p[f]&&p[f][i])p[f][i][c]=v;const b=$("#trBal");if(b)b.innerHTML=balHtml(k)}
+  else if(r>=4500){const x=T.ts.nodes[r-4500];if(x){if(c===0)x.s=v;else x.d=v;tsTag(r-4500)}}
+  else if(r>=4000){const a=T.ts.arcs[r-4000];if(a){if(c===3)a.k=v;else if(c===2)a.w=v;else if(c===1)a.u=v;else a.c=v}}
   else if(r>=3000){const i=r-3000,a=T.as;if(i<a.m){if(c<a.n)a.c[i][c]=v;else a.s[i]=v}else a.d[c]=v;const b=$("#trBal");if(b)b.innerHTML=balHtml("as")}
   else{const i=r-2000,p=T.tp;if(i<p.m){if(c<p.n)p.c[i][c]=v;else p.s[i]=v}else p.d[c]=v;const b=$("#trBal");if(b)b.innerHTML=balHtml("tp")}
   save();trKill();vgRefresh()}
@@ -2575,10 +2601,10 @@ function tSet(el){const r=+el.dataset.r,c=+el.dataset.c,v=el.value;
 const TLAYS={tp:[["bip","Columns"],["free","Free"],["circle","Circle"]],as:[["bip","Columns"],["free","Free"],["circle","Circle"]],ts:VGLAY};
 function trGraph(k){const fl=TFLOW[k];
   if(k==="ts"){const N=T.ts.nodes,nodes=N.map((x,i)=>{const s=num(x.s),d=num(x.d);return{label:tsNm(i),c:s>0&&d>0?"gold":s>0?"ok":d>0?"warn":"mut",fill:s>0||d>0,sub:(s>0?"+"+fmt(s):"")+(s>0&&d>0?" ":"")+(d>0?"−"+fmt(d):""),tag:x.ts?"TS":""}}),
-    edges=T.ts.arcs.map((a,i)=>{const f=fl?fl[i]||0:0,u=num(a.u);return{a:a.f,b:a.t,dir:true,label:f>1e-9?fmt(f)+"×"+fmt(num(a.c)):fmt(num(a.c))+(u>0?" ≤"+fmt(u):""),style:f>1e-9?{c:"ok",w:3.5}:fl?{c:"mut",w:1.2,dash:true}:{}}});return{nodes,edges,left:[],cells:null}}
+    edges=T.ts.arcs.map((a,i)=>{const f=fl?fl[i]||0:0,u=num(a.u);return{a:a.f,b:a.t,dir:true,label:(f>1e-9?fmt(f)+"×"+fmt(num(a.c)):fmt(num(a.c))+(u>0?" ≤"+fmt(u):""))+gTag(a.w,a.k),style:f>1e-9?{c:"ok",w:3.5}:fl?{c:"mut",w:1.2,dash:true}:{}}});return{nodes,edges,left:[],cells:null}}
   const p=T[k],m=p.m,n=p.n,sn=i=>(p.rn&&p.rn[i])||(k==="as"?"W":"S")+(i+1),dn=j=>(p.cn&&p.cn[j])||(k==="as"?"J":"D")+(j+1),nodes=[],edges=[],cells=[];
   for(let i=0;i<m;i++)nodes.push({label:sn(i),c:"ok",fill:true,sub:"+"+fmt(num(p.s[i]))});for(let j=0;j<n;j++)nodes.push({label:dn(j),c:"warn",fill:true,sub:"−"+fmt(num(p.d[j]))});
-  for(let i=0;i<m;i++)for(let j=0;j<n;j++){const v=p.c[i][j];if(BLK(v))continue;cells.push([i,j]);const f=fl&&fl[i]?fl[i][j]||0:0;edges.push({a:i,b:m+j,dir:true,label:f>1e-9?fmt(f)+"×"+fmt(num(v)):fmt(num(v)),style:f>1e-9?{c:"ok",w:3.5}:fl?{c:"mut",w:1.2,dash:true}:{}})}
+  for(let i=0;i<m;i++)for(let j=0;j<n;j++){const v=p.c[i][j];if(BLK(v))continue;cells.push([i,j]);const f=fl&&fl[i]?fl[i][j]||0:0;edges.push({a:i,b:m+j,dir:true,label:(f>1e-9?fmt(f)+"×"+fmt(num(v)):fmt(num(v)))+gTag(p.w&&p.w[i][j],p.k&&p.k[i][j]),style:f>1e-9?{c:"ok",w:3.5}:fl?{c:"mut",w:1.2,dash:true}:{}})}
   return{nodes,edges,left:[...Array(m).keys()],cells}}
 function trStored(k){if(k==="ts")return T.pos.ts;const p=T[k],q=T.pos[k];return[...Array(p.m).keys()].map(i=>q.s[i]).concat([...Array(p.n).keys()].map(j=>q.d[j]))}
 function trSetPos(k,id,x,y){if(k==="ts"){T.pos.ts[id]=[x,y];return}const p=T[k];if(id<p.m)T.pos[k].s[id]=[x,y];else T.pos[k].d[id-p.m]=[x,y]}
@@ -2590,18 +2616,18 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 function trMatAdapter(k){const as=k==="as";return{title:"Visual editor: "+(as?"workers and jobs":"sources and destinations"),kinds:[["src",as?"Worker":"Source"],["dst",as?"Job":"Destination"]],layouts:TLAYS[k],
   nodes(){return trGraph(k).nodes},edges(){return trGraph(k).edges},layout(){return T.lay[k]},stored(){return trStored(k)},left(){return trGraph(k).left},
   setLayout(l){if(l==="free")trFreeze(k);T.lay[k]=l;save()},freeze(){trFreeze(k)},setPos(id,x,y){trSetPos(k,id,x,y)},
-  addNode(x,y,kind){const p=T[k];if(kind==="src"){if(T.lay[k]==="free")T.pos[k].s[p.m]=[x,y];p.m++;p.c.push(Array(p.n).fill("M"));p.s.push(as?"1":"10");return p.m-1}
-    if(T.lay[k]==="free")T.pos[k].d[p.n]=[x,y];p.n++;p.c.forEach(r=>r.push("M"));p.d.push(as?"1":"10");return p.m+p.n-1},
-  delNode(id){const p=T[k];if(id<p.m){if(p.m<=1){toast("Keep at least one "+(as?"worker":"source"));return}p.c.splice(id,1);p.s.splice(id,1);if(p.rn)p.rn.splice(id,1);T.pos[k].s.splice(id,1);p.m--}
-    else{const j=id-p.m;if(p.n<=1){toast("Keep at least one "+(as?"job":"destination"));return}p.c.forEach(r=>r.splice(j,1));p.d.splice(j,1);if(p.cn)p.cn.splice(j,1);T.pos[k].d.splice(j,1);p.n--}},
+  addNode(x,y,kind){const p=T[k];if(kind==="src"){if(T.lay[k]==="free")T.pos[k].s[p.m]=[x,y];p.m++;p.c.push(Array(p.n).fill("M"));p.w.push(Array(p.n).fill("0"));p.k.push(Array(p.n).fill("1"));p.s.push(as?"1":"10");return p.m-1}
+    if(T.lay[k]==="free")T.pos[k].d[p.n]=[x,y];p.n++;p.c.forEach(r=>r.push("M"));p.w.forEach(r=>r.push("0"));p.k.forEach(r=>r.push("1"));p.d.push(as?"1":"10");return p.m+p.n-1},
+  delNode(id){const p=T[k];if(id<p.m){if(p.m<=1){toast("Keep at least one "+(as?"worker":"source"));return}p.c.splice(id,1);p.w.splice(id,1);p.k.splice(id,1);p.s.splice(id,1);if(p.rn)p.rn.splice(id,1);T.pos[k].s.splice(id,1);p.m--}
+    else{const j=id-p.m;if(p.n<=1){toast("Keep at least one "+(as?"job":"destination"));return}p.c.forEach(r=>r.splice(j,1));p.w.forEach(r=>r.splice(j,1));p.k.forEach(r=>r.splice(j,1));p.d.splice(j,1);if(p.cn)p.cn.splice(j,1);T.pos[k].d.splice(j,1);p.n--}},
   addEdge(a,b){const p=T[k],m=p.m;let i,j;if(a<m&&b>=m){i=a;j=b-m}else if(b<m&&a>=m){i=b;j=a-m}else{toast("Connect a "+(as?"worker to a job":"source to a destination"));return false}
     if(BLK(p.c[i][j]))p.c[i][j]="1";const cells=trGraph(k).cells;return{k:"e",id:cells.findIndex(c=>c[0]===i&&c[1]===j)}},
   delEdge(id){const c=trGraph(k).cells[id];if(c)T[k].c[c[0]][c[1]]="M"},
   nodeFields(id){const p=T[k],m=p.m;if(id<m)return{title:(as?"Worker ":"Source ")+((p.rn&&p.rn[id])||(as?"W":"S")+(id+1)),fields:[{k:"name",label:"Name",type:"text",val:(p.rn&&p.rn[id])||""},{k:"v",label:as?"Capacity (jobs)":"Supply",type:"num",val:p.s[id]}]};
     const j=id-m;return{title:(as?"Job ":"Destination ")+((p.cn&&p.cn[j])||(as?"J":"D")+(j+1)),fields:[{k:"name",label:"Name",type:"text",val:(p.cn&&p.cn[j])||""},{k:"v",label:as?"Required (workers)":"Demand",type:"num",val:p.d[j]}]}},
   setNode(id,f,v){const p=T[k],m=p.m;if(id<m){if(f==="name"){p.rn=p.rn||[];p.rn[id]=String(v).trim()}else p.s[id]=String(v)}else{const j=id-m;if(f==="name"){p.cn=p.cn||[];p.cn[j]=String(v).trim()}else p.d[j]=String(v)}},
-  edgeFields(id){const c=trGraph(k).cells[id];if(!c)return null;const p=T[k],g=trGraph(k);return{title:g.nodes[c[0]].label+" → "+g.nodes[p.m+c[1]].label,fields:[{k:"c",label:p.goal==="max"?"Profit per unit":"Cost per unit",type:"num",val:p.c[c[0]][c[1]]},{k:"blk",label:"Route not allowed",type:"check",val:false}]}},
-  setEdge(id,f,v){const c=trGraph(k).cells[id];if(!c)return;const p=T[k];if(f==="c")p.c[c[0]][c[1]]=String(v).trim()||"0";else if(f==="blk"&&v)p.c[c[0]][c[1]]="M"},
+  edgeFields(id){const c=trGraph(k).cells[id];if(!c)return null;const p=T[k],g=trGraph(k);return{title:g.nodes[c[0]].label+" → "+g.nodes[p.m+c[1]].label,fields:[{k:"c",label:p.goal==="max"?"Profit per unit":"Cost per unit",type:"num",val:p.c[c[0]][c[1]]},{k:"w",label:"Wastage %",type:"num",val:p.w[c[0]][c[1]]},{k:"k",label:"Conversion",type:"num",val:p.k[c[0]][c[1]]},{k:"blk",label:"Route not allowed",type:"check",val:false}]}},
+  setEdge(id,f,v){const c=trGraph(k).cells[id];if(!c)return;const p=T[k];if(f==="c")p.c[c[0]][c[1]]=String(v).trim()||"0";else if(f==="blk"&&v)p.c[c[0]][c[1]]="M";else if(f==="w"||f==="k")p[f][c[0]][c[1]]=String(v).trim()||(f==="k"?"1":"0")},
   changed(kind){if(kind==="struct"){trKill(k);trRender();save();return}if(kind==="moved"){save();trDrawPicture();return}trKill(k);trSync();save()}}}
 const TSKINDS={sup:["S","10","0",false,"Supply"],dem:["D","0","10",false,"Demand"],ts:["T","0","0",true,"Transshipment"],sts:["ST","10","0",true,"Supply + transshipment"],dts:["DT","0","10",true,"Demand + transshipment"]};
 VGA.tp=trMatAdapter("tp");VGA.as=trMatAdapter("as");
@@ -2610,11 +2636,11 @@ VGA.ts={title:"Visual editor: nodes and routes",kinds:[["sup","Supply"],["dem","
   setLayout(l){if(l==="free")trFreeze("ts");T.lay.ts=l;save()},freeze(){trFreeze("ts")},setPos(id,x,y){T.pos.ts[id]=[x,y]},
   addNode(x,y,kind){const K=TSKINDS[kind]||TSKINDS.ts,N=T.ts.nodes,used=new Set(N.map(z=>z.nm));let c=1;while(used.has(K[0]+c))c++;if(T.lay.ts==="free")T.pos.ts[N.length]=[x,y];N.push({nm:K[0]+c,s:K[1],d:K[2],ts:K[3]});return N.length-1},
   delNode(k){const N=T.ts.nodes;if(N.length<=2){toast("Keep at least 2 nodes");return}N.splice(k,1);T.pos.ts.splice(k,1);T.ts.arcs=T.ts.arcs.filter(a=>a.f!==k&&a.t!==k).map(a=>({...a,f:a.f>k?a.f-1:a.f,t:a.t>k?a.t-1:a.t}))},
-  addEdge(a,b){if(a===b){toast("A route needs two different nodes");return false}T.ts.arcs.push({f:a,t:b,c:"1",u:"0"});return{k:"e",id:T.ts.arcs.length-1}},delEdge(i){T.ts.arcs.splice(i,1)},
+  addEdge(a,b){if(a===b){toast("A route needs two different nodes");return false}T.ts.arcs.push({f:a,t:b,c:"1",u:"0",w:"0",k:"1"});return{k:"e",id:T.ts.arcs.length-1}},delEdge(i){T.ts.arcs.splice(i,1)},
   nodeFields(k){const x=T.ts.nodes[k];return{title:nodeType(num(x.s),num(x.d),x.ts)+" node "+tsNm(k),fields:[{k:"nm",label:"Name",type:"text",val:x.nm},{k:"s",label:"Supply",type:"num",val:x.s},{k:"d",label:"Demand",type:"num",val:x.d},{k:"ts",label:"Can transship",type:"check",val:x.ts}]}},
   setNode(k,f,v){const x=T.ts.nodes[k];if(f==="ts")x.ts=!!v;else x[f]=String(v).trim()},
-  edgeFields(i){const a=T.ts.arcs[i];if(!a)return null;return{title:tsNm(a.f)+" → "+tsNm(a.t),fields:[{k:"c",label:T.ts.goal==="max"?"Unit profit":"Unit cost",type:"num",val:a.c},{k:"u",label:"Capacity (0 = no limit)",type:"num",val:a.u}]}},
-  setEdge(i,f,v){const a=T.ts.arcs[i];if(a)a[f]=String(v).trim()||"0"},
+  edgeFields(i){const a=T.ts.arcs[i];if(!a)return null;return{title:tsNm(a.f)+" → "+tsNm(a.t),fields:[{k:"c",label:T.ts.goal==="max"?"Unit profit":"Unit cost",type:"num",val:a.c},{k:"u",label:"Capacity (0 = no limit)",type:"num",val:a.u},{k:"w",label:"Wastage %",type:"num",val:a.w},{k:"k",label:"Conversion",type:"num",val:a.k}]}},
+  setEdge(i,f,v){const a=T.ts.arcs[i];if(a)a[f]=String(v).trim()||(f==="k"?"1":"0")},
   changed(kind){if(kind==="struct"){trKill("ts");trRender();save();return}if(kind==="moved"){save();trDrawPicture();return}trKill("ts");trSync();save()}};
 /* ---- natural text ---- */
 const trTok=t=>(t.includes(",")?t.split(","):t.split(/\s+/)).map(x=>x.trim()).filter((x,i,a)=>x!==""||i<3&&a.length>1);
@@ -2625,31 +2651,31 @@ function trNatMatApply(k,text){const as=k==="as",P=as?T.as:T.tp,src=[],dst=[],su
     if(/^(supply|sup|capacity|cap)$/.test(kw)){if(tk.length<3||!nwNum(tk[2])){errs.push(L+"write  supply, name, number");return}ix(src,tk[1]);sup[tk[1]]=String(tk[2]);return}
     if(/^(demand|dem|need|required|req)$/.test(kw)){if(tk.length<3||!nwNum(tk[2])){errs.push(L+"write  demand, name, number");return}ix(dst,tk[1]);dem[tk[1]]=String(tk[2]);return}
     if(tk.length<3){errs.push(L+"need  from, to, cost  (for example S1,D1,8)");return}if(!(nwNum(tk[2])||BLK(tk[2]))){errs.push(L+"the cost \""+tk[2]+"\" is not a number (use M for not allowed)");return}
-    cost.push([tk[0],tk[1],BLK(tk[2])?"M":String(tk[2])])});
+    const gx=trGainTok(tk.slice(3),["w","k"],errs,L);if(gx===null)return;cost.push([tk[0],tk[1],BLK(tk[2])?"M":String(tk[2]),gx])});
   cost.forEach(c=>{if(!src.includes(c[0])){src.push(c[0]);warn.push(c[0])}if(!dst.includes(c[1])){dst.push(c[1]);warn.push(c[1])}});
   if(!src.length||!dst.length)return{ok:false,errs:errs.length?errs:["Nothing found. Write  supply, S1, 60  and  demand, D1, 30  and costs like  S1, D1, 8"]};
-  P.m=src.length;P.n=dst.length;P.c=src.map(()=>dst.map(()=>"M"));cost.forEach(c=>{P.c[src.indexOf(c[0])][dst.indexOf(c[1])]=c[2]});P.s=src.map(s=>sup[s]!=null?sup[s]:(as?"1":"0"));P.d=dst.map(d=>dem[d]!=null?dem[d]:(as?"1":"0"));P.rn=src.slice();P.cn=dst.slice();P.goal=goal;T.pos[k]={s:[],d:[]};if(T.lay[k]==="free")T.lay[k]="bip";
+  P.m=src.length;P.n=dst.length;P.c=src.map(()=>dst.map(()=>"M"));P.w=src.map(()=>dst.map(()=>"0"));P.k=src.map(()=>dst.map(()=>"1"));cost.forEach(c=>{const i=src.indexOf(c[0]),j=dst.indexOf(c[1]);P.c[i][j]=c[2];if(c[3].w!=null)P.w[i][j]=c[3].w;if(c[3].k!=null)P.k[i][j]=c[3].k});P.s=src.map(s=>sup[s]!=null?sup[s]:(as?"1":"0"));P.d=dst.map(d=>dem[d]!=null?dem[d]:(as?"1":"0"));P.rn=src.slice();P.cn=dst.slice();P.goal=goal;T.pos[k]={s:[],d:[]};if(T.lay[k]==="free")T.lay[k]="bip";
   if(warn.length)errs.push("Not declared with supply/demand lines, so their "+(as?"capacity/requirement is 1":"supply/demand is 0")+(as?"":" until you set it")+": "+[...new Set(warn)].join(", "));
   const miss=src.length*dst.length-cost.length;if(miss>0)errs.push(miss+" pair"+(miss===1?"":"s")+" had no cost line and "+(miss===1?"is":"are")+" treated as not allowed (M).");
   trKill(k);trRender();return{ok:true,errs,msg:src.length+" "+(as?"workers":"sources")+", "+dst.length+" "+(as?"jobs":"destinations")+"."}}
 function trNatMatText(k){const P=k==="as"?T.as:T.tp,L=[];if(P.goal==="max")L.push("goal: max");const sn=i=>(P.rn&&P.rn[i])||(k==="as"?"W":"S")+(i+1),dn=j=>(P.cn&&P.cn[j])||(k==="as"?"J":"D")+(j+1);
-  P.s.forEach((v,i)=>L.push(`supply, ${sn(i)}, ${num(v)}`));P.d.forEach((v,j)=>L.push(`demand, ${dn(j)}, ${num(v)}`));P.c.forEach((r,i)=>r.forEach((v,j)=>{if(!BLK(v))L.push(`${sn(i)}, ${dn(j)}, ${String(v).trim()||0}`)}));return L.join("\n")}
+  P.s.forEach((v,i)=>L.push(`supply, ${sn(i)}, ${num(v)}`));P.d.forEach((v,j)=>L.push(`demand, ${dn(j)}, ${num(v)}`));P.c.forEach((r,i)=>r.forEach((v,j)=>{if(!BLK(v)){const w=num(P.w[i][j]),kk=P.k[i][j],kv=String(kk).trim()===""?1:num(kk);L.push(`${sn(i)}, ${dn(j)}, ${String(v).trim()||0}${kv!==1?", "+w+", "+kv:w>0?", "+w:""}`)}}));return L.join("\n")}
 function trNatTsApply(text){const names=[],nodes={},arcs=[],errs=[];let goal=T.ts.goal||"min";const ix=nm=>{let i=names.indexOf(nm);if(i<0){names.push(nm);i=names.length-1;nodes[nm]={s:"0",d:"0",ts:true,auto:true}}return i};
   const yes=t=>!/^(0|no|n|false|f|off)$/i.test(String(t).trim());
   String(text||"").split(/\n/).forEach((raw,li)=>{const t=raw.replace(/#.*$/,"").trim();if(!t)return;const L="Line "+(li+1)+": ",g=trGoalLine(t);if(g){goal=g;return}let tk=trTok(t);const kw=(tk[0]||"").toLowerCase();
     if(kw==="node"){if(tk.length<2){errs.push(L+"write  node, name, supply, demand, transship(1/0)");return}const nm=tk[1];ix(nm);const s=tk[2]!=null&&tk[2]!==""?tk[2]:"0",d=tk[3]!=null&&tk[3]!==""?tk[3]:"0";if(!nwNum(s)||!nwNum(d)){errs.push(L+"supply and demand must be numbers");return}nodes[nm]={s:String(s),d:String(d),ts:tk[4]!=null&&tk[4]!==""?yes(tk[4]):true,auto:false};return}
-    if(kw==="arc"||kw==="route")tk=tk.slice(1);if(tk.length<3){errs.push(L+"need  from, to, cost[, capacity]  (for example A,B,4,30)");return}if(!nwNum(tk[2])){errs.push(L+"the cost \""+tk[2]+"\" is not a number");return}if(tk[3]!=null&&tk[3]!==""&&!nwNum(tk[3])){errs.push(L+"the capacity \""+tk[3]+"\" is not a number");return}
-    arcs.push({f:ix(tk[0]),t:ix(tk[1]),c:String(tk[2]),u:tk[3]!=null&&tk[3]!==""?String(tk[3]):"0"})});
+    if(kw==="arc"||kw==="route")tk=tk.slice(1);if(tk.length<3){errs.push(L+"need  from, to, cost[, capacity]  (for example A,B,4,30)");return}if(!nwNum(tk[2])){errs.push(L+"the cost \""+tk[2]+"\" is not a number");return}const gx=trGainTok(tk.slice(3),["u","w","k"],errs,L);if(gx===null)return;
+    arcs.push({f:ix(tk[0]),t:ix(tk[1]),c:String(tk[2]),u:gx.u!=null?String(gx.u):"0",w:gx.w!=null?String(gx.w):"0",k:gx.k!=null?String(gx.k):"1"})});
   if(names.length<2||!arcs.length)return{ok:false,errs:errs.length?errs:["Need nodes and routes: write  node, A, 50, 0, 1  and  A, B, 4, 30"]};
   T.ts.nodes=names.map(nm=>({nm,s:nodes[nm].s,d:nodes[nm].d,ts:nodes[nm].ts}));T.ts.arcs=arcs;T.ts.goal=goal;T.pos.ts=[];if(T.lay.ts==="free")T.lay.ts="circle";
   const auto=names.filter(n=>nodes[n].auto);if(auto.length)errs.push("Not declared with a node line (supply 0, demand 0, can transship): "+auto.join(", "));trKill("ts");trRender();return{ok:true,errs,msg:names.length+" nodes, "+arcs.length+" routes."}}
-function trNatTsText(){const L=[];if(T.ts.goal==="max")L.push("goal: max");T.ts.nodes.forEach((x,k)=>L.push(`node, ${tsNm(k)}, ${num(x.s)}, ${num(x.d)}, ${x.ts?1:0}`));T.ts.arcs.forEach(a=>L.push(`${tsNm(a.f)}, ${tsNm(a.t)}, ${String(a.c).trim()||0}${num(a.u)>0?", "+num(a.u):""}`));return L.join("\n")}
+function trNatTsText(){const L=[];if(T.ts.goal==="max")L.push("goal: max");T.ts.nodes.forEach((x,k)=>L.push(`node, ${tsNm(k)}, ${num(x.s)}, ${num(x.d)}, ${x.ts?1:0}`));T.ts.arcs.forEach(a=>{const w=num(a.w),kk=String(a.k).trim()===""?1:num(a.k),u=num(a.u);L.push(`${tsNm(a.f)}, ${tsNm(a.t)}, ${String(a.c).trim()||0}${kk!==1?", "+u+", "+w+", "+kk:w>0?", "+u+", "+w:u>0?", "+u:""}`)});return L.join("\n")}
 NATS.tp={ph:"supply, S1, 60\nsupply, S2, 40\ndemand, D1, 30\ndemand, D2, 70\nS1, D1, 8\nS1, D2, 6\nS2, D1, 9\nS2, D2, 12\n# goal: max   (optional)\n# a route you leave out is not allowed",get:()=>T.nat.tp||"",set:v=>{T.nat.tp=v;save()},
-  help:"Declare each source and destination, then list the unit costs: <b>supply, S1, 60</b> · <b>demand, D1, 30</b> · <b>S1, D1, 8</b> (from, to, cost). A pair you do not list is <b>not allowed</b>; you can also write <b>M</b> as the cost. Add <b>goal: max</b> to maximize profit. Lines starting with # are ignored.",apply:t=>trNatMatApply("tp",t),toText:()=>trNatMatText("tp")};
+  help:"Declare each source and destination, then list the unit costs: <b>supply, S1, 60</b> · <b>demand, D1, 30</b> · <b>S1, D1, 8</b> (from, to, cost). A pair you do not list is <b>not allowed</b>; you can also write <b>M</b> as the cost. After the cost you may add <b>wastage %</b> and <b>conversion</b>, e.g. <b>S1,D1,8,10,2</b> (or <b>waste=10</b>, <b>conv=2</b>). Add <b>goal: max</b> to maximize profit. Lines starting with # are ignored.",apply:t=>trNatMatApply("tp",t),toText:()=>trNatMatText("tp")};
 NATS.as={ph:"Ann, Welding, 12\nAnn, Painting, 9\nBob, Welding, 7\nBob, Painting, 11\n# optional: how many jobs a worker can take / workers a job needs\n# supply, Ann, 2\n# demand, Welding, 1\n# goal: max",get:()=>T.nat.as||"",set:v=>{T.nat.as=v;save()},
   help:"List each worker, job and cost: <b>Ann, Welding, 12</b>. Capacity and requirement default to 1; change them with <b>supply, Ann, 2</b> (jobs Ann can take) and <b>demand, Welding, 3</b> (workers the job needs). Pairs you leave out are not allowed. Add <b>goal: max</b> for profit.",apply:t=>trNatMatApply("as",t),toText:()=>trNatMatText("as")};
 NATS.ts={ph:"node, F1, 60, 0, 0\nnode, W1, 0, 0, 1\nnode, C1, 0, 40, 0\nnode, W2, 20, 0, 1\n# node, name, supply, demand, can-transship (1/0)\nF1, W1, 4, 50\nW1, C1, 2\nW2, C1, 5\n# arc: from, to, cost[, capacity]",get:()=>T.nat.ts||"",set:v=>{T.nat.ts=v;save()},
-  help:"Nodes: <b>node, name, supply, demand, transship</b> (transship is 1 = goods may pass through, 0 = not; default 1). Routes: <b>from, to, cost, capacity</b> (capacity optional, 0 or blank = unlimited), for example <b>A,B,4,30</b>. A node with supply is a source, with demand a destination, and both can be allowed to transship. Add <b>goal: max</b> for profit.",apply:trNatTsApply,toText:trNatTsText};
+  help:"Nodes: <b>node, name, supply, demand, transship</b> (transship is 1 = goods may pass through, 0 = not; default 1). Routes: <b>from, to, cost, capacity, wastage %, conversion</b> (everything after the cost is optional; capacity 0 = unlimited), for example <b>A,B,4,30</b> or <b>A,B,4,0,10,2</b>. You can also write <b>waste=10</b>, <b>conv=2</b>, <b>cap=30</b>. A node with supply is a source, with demand a destination, and both can be allowed to transship. Add <b>goal: max</b> for profit.",apply:trNatTsApply,toText:trNatTsText};
 const trXHelp=names=>`One condition per line using the names below (tap one to insert it). <b>${names}</b> forbids that route, <b>= 10</b> fixes a shipment, <b>&lt;=</b> or <b>&gt;=</b> set limits, and you can add several routes together. <b>out_X</b> is everything leaving X, <b>in_X</b> everything entering X. With conditions the plan is found by linear (or whole-number) programming.`;
 EXS.tp={ph:()=>"S1_D2 == 0\nS1_D1 + S1_D2 <= 40",get:()=>T.exs.tp||"",set:v=>{T.exs.tp=v;save()},vars:()=>trVarsMat("tp"),kill:()=>trKill("tp"),help:trXHelp("S1_D2 == 0")};
 EXS.as=Object.assign({},EXS.tp,{ph:()=>"W1_J2 == 0\nW2_J1 + W2_J3 <= 1",get:()=>T.exs.as||"",set:v=>{T.exs.as=v;save()},vars:()=>trVarsMat("as"),kill:()=>trKill("as"),help:trXHelp("Ann_Welding == 0")});
@@ -2658,10 +2684,11 @@ EXS.ts={ph:()=>"A_B == 0\nB_C >= 10",get:()=>T.exs.ts||"",set:v=>{T.exs.ts=v;sav
 function trToLP(){const k=T.sub;if(k==="ts"){const B=tsBuild(true);if(!B.A){toast("Add a route first");return}setModel({goal:B.goal,obj:B.obj,cons:B.cons,vn:B.vn},"Transshipment LP loaded"+(B.nx?" with "+B.nx+" extra constraint"+(B.nx===1?"":"s"):""));return}
   const X=trXMat(k);if(X.errs.length){toast("Fix the additional constraints first");return}const P=tpModel(k,true);setModel({goal:P.goal,obj:P.obj,cons:P.cons,vn:P.vn,vt:P.vt},(k==="as"?"Assignment":"Transportation")+" LP loaded"+(P.nx?" with "+P.nx+" extra constraint"+(P.nx===1?"":"s"):""))}
 /* ---- examples ---- */
-const TEX={tp:[["Balanced 3×4",[[19,30,50,10],[70,30,40,60],[40,8,70,20]],[7,9,18],[5,8,7,14]],["Supply > demand",[[8,6,10],[9,12,13],[14,9,16]],[30,40,30],[20,30,30]],["Demand > supply",[[4,6,8],[5,3,7]],[40,30],[25,30,35]],["Balanced 4×4",[[10,2,20,11],[12,7,9,20],[4,14,16,18],[8,6,5,9]],[15,25,10,20],[10,20,15,25]],["Degenerate 3×3",[[3,1,7],[2,6,5],[8,3,4]],[10,20,30],[10,20,30]],["Max profit 3×3",[[12,9,14],[10,13,8],[7,11,15]],[30,40,30],[20,50,30],"max"],["With a blocked route",[[8,"M",10],[9,12,13],[14,9,16]],[30,40,30],[20,30,30]]],
+const TEX={tp:[["Balanced 3×4",[[19,30,50,10],[70,30,40,60],[40,8,70,20]],[7,9,18],[5,8,7,14]],["Supply > demand",[[8,6,10],[9,12,13],[14,9,16]],[30,40,30],[20,30,30]],["Demand > supply",[[4,6,8],[5,3,7]],[40,30],[25,30,35]],["Balanced 4×4",[[10,2,20,11],[12,7,9,20],[4,14,16,18],[8,6,5,9]],[15,25,10,20],[10,20,15,25]],["Degenerate 3×3",[[3,1,7],[2,6,5],[8,3,4]],[10,20,30],[10,20,30]],["Max profit 3×3",[[12,9,14],[10,13,8],[7,11,15]],[30,40,30],[20,50,30],"max"],["With a blocked route",[[8,"M",10],[9,12,13],[14,9,16]],[30,40,30],[20,30,30]],["Spoilage on long routes (wastage)",[[4,6,9],[7,5,3]],[60,50],[30,40,30],"min",[[0,5,10],[10,5,0]]]],
   as:[["Min cost 4×4",[[9,2,7,8],[6,4,3,7],[5,8,1,8],[7,6,9,4]],"min"],["Max profit 3×3",[[7,5,8],[6,9,4],[5,6,9]],"max"],["Min time 5×5",[[12,8,15,9,11],[7,14,10,13,9],[10,9,12,8,14],[15,11,7,12,10],[9,13,11,6,12]],"min"],["Max profit 4×4",[[20,28,19,13],[15,30,16,21],[23,24,22,18],[27,19,25,14]],"max"],["3 workers, 5 jobs (capacities)",[[9,7,6,8,5],[6,9,7,6,8],[8,5,9,7,6]],"min",[2,2,1],[1,1,1,1,1]],["With a forbidden pair",[[9,"M",7],[6,4,3],[5,8,1]],"min"]],
   ts:[["2 sources, 2 hubs, 2 destinations",[["S1",50,0,0],["S2",40,0,0],["T1",0,0,1],["T2",0,0,1],["D1",0,45,0],["D2",0,45,0]],[[0,2,2,0],[0,3,3,0],[1,2,4,0],[1,3,1,0],[2,4,5,0],[2,5,6,0],[3,4,3,30],[3,5,4,0],[0,4,12,0]]],
     ["Capacity-limited hubs",[["F1",60,0,0],["F2",40,0,0],["W1",0,0,1],["W2",0,0,1],["C1",0,30,0],["C2",0,40,0],["C3",0,30,0]],[[0,2,4,0],[0,3,6,40],[1,2,5,0],[1,3,3,0],[2,4,2,0],[2,5,5,0],[2,6,7,20],[3,4,6,0],[3,5,3,0],[3,6,4,0],[0,6,11,0]]],
+    ["Wastage and unit conversion (tons → units)",[["Farm",60,0,0],["Mill1",0,0,1],["Mill2",0,0,1],["Shop1",0,500,0],["Shop2",0,400,0]],[[0,1,3,0,10,1],[0,2,5,0,2,1],[1,3,1,0,0,20],[1,4,2,0,5,20],[2,3,2,0,0,22],[2,4,1,0,0,22]]],
     ["All five node kinds",[["F1",60,0,0],["F2",40,0,1],["H1",0,0,1],["H2",0,0,1],["W1",0,30,1],["C1",0,40,0],["C2",0,30,0]],[[0,2,4,0],[0,3,6,40],[1,2,5,0],[1,3,3,0],[1,4,2,0],[2,4,2,0],[2,5,5,0],[3,5,6,0],[3,6,3,0],[4,6,4,0],[4,5,3,0]]]]};
 /* ---- events ---- */
 const trv=$("#v-tr"),clampN=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -2675,15 +2702,15 @@ trv.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return
     trKill();cur=null;trRender();return}
   if(a==="goal"){(T.sub==="ts"?T.ts:T[T.sub]).goal=d.val;trKill();trRender()}
   else if(a==="lp")trToLP();
-  else if(a==="arc+"){const N=T.ts.nodes;T.ts.arcs.push({f:0,t:Math.min(1,N.length-1),c:"0",u:"0"});trKill("ts");trRender()}
+  else if(a==="arc+"){const N=T.ts.nodes;T.ts.arcs.push({f:0,t:Math.min(1,N.length-1),c:"0",u:"0",w:"0",k:"1"});trKill("ts");trRender()}
   else if(a==="arcdel"){T.ts.arcs.splice(+d.ai,1);trKill("ts");cur=null;trRender()}
   else if(a==="clr"){const z=m=>m.map(r=>r.map(()=>"0"));
-    if(T.sub==="tp"){T.tp.c=z(T.tp.c);T.tp.s=T.tp.s.map(()=>"0");T.tp.d=T.tp.d.map(()=>"0")}else if(T.sub==="as"){T.as.c=z(T.as.c);T.as.s=T.as.s.map(()=>"1");T.as.d=T.as.d.map(()=>"1")}
-    else{T.ts.nodes.forEach(x=>{x.s="0";x.d="0"});T.ts.arcs.forEach(x=>{x.c="0";x.u="0"})}trKill();trRender()}
+    if(T.sub==="tp"){T.tp.c=z(T.tp.c);T.tp.w=z(T.tp.w);T.tp.k=T.tp.k.map(r=>r.map(()=>"1"));T.tp.s=T.tp.s.map(()=>"0");T.tp.d=T.tp.d.map(()=>"0")}else if(T.sub==="as"){T.as.c=z(T.as.c);T.as.w=z(T.as.w);T.as.k=T.as.k.map(r=>r.map(()=>"1"));T.as.s=T.as.s.map(()=>"1");T.as.d=T.as.d.map(()=>"1")}
+    else{T.ts.nodes.forEach(x=>{x.s="0";x.d="0"});T.ts.arcs.forEach(x=>{x.c="0";x.u="0";x.w="0";x.k="1"})}trKill();trRender()}
   else if(a==="ex"){const k=T.sub,list=TEX[k],i=T.ex[k]++,E=list[i%list.length];let nme=E[0];
-    if(k==="tp"){T.tp.m=E[2].length;T.tp.n=E[3].length;T.tp.c=E[1].map(r=>r.map(String));T.tp.s=E[2].map(String);T.tp.d=E[3].map(String);T.tp.goal=E[4]||"min";T.tp.rn=T.tp.cn=null;T.pos.tp={s:[],d:[]}}
-    else if(k==="as"){T.as.m=E[1].length;T.as.n=E[1][0].length;T.as.c=E[1].map(r=>r.map(String));T.as.goal=E[2];T.as.s=(E[3]||Array(T.as.m).fill(1)).map(String);T.as.d=(E[4]||Array(T.as.n).fill(1)).map(String);T.as.rn=T.as.cn=null;T.pos.as={s:[],d:[]}}
-    else{T.ts.nodes=E[1].map(x=>({nm:x[0],s:String(x[1]),d:String(x[2]),ts:!!x[3]}));T.ts.arcs=E[2].map(x=>({f:x[0],t:x[1],c:String(x[2]),u:String(x[3])}));T.ts.goal="min";T.pos.ts=[]}
+    if(k==="tp"){T.tp.m=E[2].length;T.tp.n=E[3].length;T.tp.c=E[1].map(r=>r.map(String));T.tp.s=E[2].map(String);T.tp.d=E[3].map(String);T.tp.goal=E[4]||"min";T.tp.rn=T.tp.cn=null;T.tp.w=E[5]?E[5].map(r=>r.map(String)):null;T.tp.k=null;T.pos.tp={s:[],d:[]}}
+    else if(k==="as"){T.as.m=E[1].length;T.as.n=E[1][0].length;T.as.c=E[1].map(r=>r.map(String));T.as.goal=E[2];T.as.s=(E[3]||Array(T.as.m).fill(1)).map(String);T.as.d=(E[4]||Array(T.as.n).fill(1)).map(String);T.as.rn=T.as.cn=null;T.as.w=T.as.k=null;T.pos.as={s:[],d:[]}}
+    else{T.ts.nodes=E[1].map(x=>({nm:x[0],s:String(x[1]),d:String(x[2]),ts:!!x[3]}));T.ts.arcs=E[2].map(x=>({f:x[0],t:x[1],c:String(x[2]),u:String(x[3]),w:String(x[4]||0),k:String(x[5]||1)}));T.ts.goal="min";T.pos.ts=[]}
     trKill();trRender();toast("Example: "+nme)}
   else if(a==="solve"){const k=T.sub;let h="";try{h=k==="tp"?tpRun():k==="as"?asRun():tsRun()}catch(err){h='<div class="card note">Could not solve: '+esc(err.message)+"</div>"}
     if(!h){trKill(k);return}if(!/CANNOT|INFEASIBLE|UNBOUNDED|Fix the additional/.test(h)&&!/class="card" style="border-color:var\(--bad\)/.test(h))h+=modInterpHTML(k);TRES[k]=h;$("#trRes").innerHTML=h;trDrawPicture();vgRefresh();buzz();$("#trRes").scrollIntoView({behavior:"smooth",block:"start"})}});
