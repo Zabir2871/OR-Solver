@@ -267,6 +267,7 @@ html[data-pal=glass][data-theme=dark] body{background:radial-gradient(55% 45% at
 .vgprop{margin-top:8px}.vgphead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}.vgphead .sp{flex:1}.vgfields{display:flex;flex-wrap:wrap;gap:10px}.vgfields .tx{width:112px;height:40px}.vgck{display:flex;gap:8px;align-items:center;font-size:13.5px;min-height:40px}
 .vgck input{width:20px;height:20px}.nattx,.extx{width:100%;max-width:none;height:auto;text-align:left;font:13px/1.5 var(--mono);padding:9px;margin-top:8px;resize:vertical;box-sizing:border-box}.natmsg .mut,.mut{color:var(--mut)}
 .layrow{margin:6px 0}.modbar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}.modbar .btn{flex:1 1 auto}
+.lbl{display:inline-block;padding:1px 5px;margin:1px 2px;border-radius:5px;font:12px var(--mono);white-space:nowrap}.lbl.kp{font-weight:800}.lbl.xo{text-decoration:line-through;color:var(--mut)}.lbl.nw{background:var(--pri2)}
 </style>
 </head>
 <body>
@@ -870,14 +871,14 @@ function nwSolve(){
       html=(d.dist===Infinity?errCard(`${nl(t)} is not reachable from ${nl(s)} (check edge directions).`):box("Shortest distance "+nl(s)+" → "+nl(t)+": "+fmt(d.dist),`<div style="font-weight:700;font-size:16px;margin-bottom:8px">${d.path.map(nl).join(" → ")}</div>`+
         tbl(["Edge on path","Distance"],[...d.pe.map(i=>({c:[nl(E[i].a)+(E[i].d?"→":"–")+nl(E[i].b),fmt(E[i].w)]})),{cls:"hl",c:["Total",fmt(d.dist)]}])))+cvCard(mx)+
         box("Distances from "+nl(s),tbl(["Node","Distance","Via"],d.D.map((v,k)=>({c:[nl(k),v===Infinity?"∞":fmt(v),k===s?"source":d.P[k]<0?"—":nl(d.P[k])]}))))+
-        `<details class="card"><summary>Dijkstra iterations</summary>${tbl(["Settled",...d.D.map((_,k)=>nl(k))],d.steps.map(p=>({c:[nl(p.u),...p.D.map((v,k)=>(p.done[k]?"<b>":"")+(v===Infinity?"∞":fmt(v))+(p.done[k]?"</b>":""))]})))}<div class="preview">Bold = permanently labeled.</div></details>`}}
+        `<details class="card"><summary>Dijkstra iterations</summary>${tbl(["Settled",...d.D.map((_,k)=>nl(k))],d.steps.map(p=>({c:[nl(p.u),...p.D.map((v,k)=>(p.done[k]?"<b>":"")+(v===Infinity?"∞":fmt(v))+(p.done[k]?"</b>":""))]})))}<div class="preview">Bold = permanently labeled.</div></details>`+dj2HTML(E,s,t)}}
   else{if(s===t){toast("Pick different source and sink");return}
     if(E.some(e=>e.w<0)){html=errCard("Capacities must be non-negative.")}
     else{const f=maxflow(n,E,s,t);r=f;r.E=E;mx=f.steps.length;const sat=i=>Math.abs(f.net[i])>=E[i].w-1e-9&&E[i].w>0;
       html=box("Maximum flow "+nl(s)+" → "+nl(t)+": "+fmt(f.flow),`<div style="font-weight:600;margin-bottom:6px">Minimum cut (bottleneck edges), capacity ${fmt(f.cutCap)} = max flow</div>`+
         tbl(["Bottleneck edge","Capacity"],[...f.cut.map(i=>({c:[el_(E,i),fmt(E[i].w)]})),{cls:"hl",c:["Total",fmt(f.cutCap)]}])+
         `<div class="preview">Source side {${f.S.map((v,k)=>v?nl(k):"").join("")}} | sink side {${f.S.map((v,k)=>v?"":nl(k)).join("")}}</div>`)+cvCard(mx)+
-        box("Augmenting paths (shortest first)",tbl(["Path","Bottleneck","Total flow"],f.steps.map((p,k)=>{const nodes=[nl(s),...p.arcs.map(a=>nl(E[a>>1][a%2?"a":"b"]))];return{c:[(k+1)+". "+nodes.join("→"),fmt(p.b),fmt(p.flow)]}})))+
+        box("Augmenting paths (shortest first)",tbl(["Path","Bottleneck","Total flow"],f.steps.map((p,k)=>{const nodes=[nl(s),...p.arcs.map(a=>nl(E[a>>1][a%2?"a":"b"]))];return{c:[(k+1)+". "+nodes.join("→"),fmt(p.b),fmt(p.flow)]}})))+btHTML(E,s,t)+
         box("Flow on each edge",tbl(["Edge","Flow / capacity","Status"],E.map((e,i)=>({c:[el_(E,i),fmt(Math.abs(f.net[i]))+(f.net[i]<-1e-9?" (reverse)":"")+" / "+fmt(e.w),f.cut.includes(i)?'<span class="badge b-bad">min cut</span>':sat(i)?'<span class="badge b-warn">saturated</span>':Math.abs(f.net[i])>1e-9?"in use":"unused"]}))))}}
   if(r)html+=modInterpHTML(sub);NWR[sub]={r,html,mx};$("#nwRes").innerHTML=html;buzz();nwStep=mx;nwRedraw(true);$("#nwRes").scrollIntoView({behavior:"smooth",block:"start"})}
 function nwState(){const o=NWR[NW.sub],st={e:{},n:{},t:{}};if(!o||!o.r)return st;const r=o.r,E=r.E,s=nwStep,sub=NW.sub,full=s===o.mx;
@@ -1631,7 +1632,7 @@ function drawBnav(){const nb=$("#bnav");if(!nb)return;const m=curMod(),M=MODS.fi
 function syncBar(){const m=MODS.find(x=>x.id===curMod()),h=$("#hSub");if(h)h.textContent=(m?m.name:"Solver")+(navigator.onLine?"":" · offline");
   const sbt=$("#setBtn");if(sbt)sbt.classList.toggle("on",curMod()==="set");const sb=$("#solveBtn");if(sb)sb.style.display=(curMod()==="set"||curView()==="graph")?"none":"";drawBnav()}
 function setSub(m,v){SUBV[m]=v;const el=$("#v-"+m);el.classList.toggle("sub-res",v==="res");el.classList.toggle("sub-in",v==="in");drawBnav();scrollTo(0,0)}
-["tr","nw","pj","gm"].forEach(m=>{$("#v-"+m).classList.add("sub-in");$("#v-"+m).addEventListener("click",e=>{if(e.target.closest("[data-ta=solve]")){const r=$("#"+RESID[m]);if(r&&r.innerHTML.trim())setSub(m,"res")}})});
+["tr","nw","pj","gm"].forEach(m=>{$("#v-"+m).classList.add("sub-in");$("#v-"+m).addEventListener("click",e=>{if(e.target.closest("[data-ta=solve]")){setTimeout(()=>{const r=$("#"+RESID[m]);if(r&&r.innerHTML.trim())setSub(m,"res")},0)}})});
 $("#bnav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.m;if(k.startsWith("v:"))goTab(k.slice(2));else setSub(curMod(),k.slice(2))});
 function headSolve(){const m=curMod();if(m==="lp")solve();else{const b=document.querySelector("#v-"+m+" [data-ta=solve]");if(b)b.click()}}
 function renderDrawer(){const cm=curMod();$("#dList").innerHTML=MODS.filter(m=>m.id!=="set").map(m=>`<button class="mi ${m.id===cm?"on":""}" data-mod="${m.id}">${sv(m.icon)}<span><b>${m.name}</b><small>${m.desc}</small></span></button>`).join("")}
@@ -2751,6 +2752,65 @@ document.addEventListener("click",e=>{let b=e.target.closest&&e.target.closest("
   b=e.target.closest&&e.target.closest("[data-mb]");if(!b)return;const a=b.dataset.mb;if(a==="save")openSaves(b.dataset.mod);else if(a==="export")$("#xpBtn").click()});
 function modbarHTML(mod){return`<div class="modbar noprint"><button type="button" class="btn sm" data-mb="save" data-mod="${mod}">💾 Save / open ${SVMOD[mod]}</button><button type="button" class="btn sm" data-mb="export">⬇ Export</button></div>`}
 $("#v-model").insertAdjacentHTML("afterbegin",modbarHTML("lp"));
+
+/* ---------- Phase 27: Dijkstra 2.0 label table and Breakthrough Path residual table ---------- */
+NW.btRule=NW.btRule||"fewest";NW.btPaths=NW.btPaths||"";
+/* ---- Dijkstra 2.0: generate every candidate label, then cross out the suboptimal ones ---- */
+function dj2Run(n,E,s,t){const out=Array.from({length:n},()=>[]);E.forEach(e=>{if(e.a===e.b)return;out[e.a].push({v:e.b,w:e.w});if(!e.d)out[e.b].push({v:e.a,w:e.w})});
+  const lab=Array.from({length:n},()=>[]),snap=()=>lab.map(l=>l.map(x=>({...x})));lab[s]=[{c:0,p:-1,st:"kept",it:0}];
+  const unv=new Set([...Array(n).keys()]),rows=[{it:0,u:null,gen:[],snap:snap()}];let guard=0;
+  while(unv.size&&guard++<n+2){let u=-1,bc=Infinity;unv.forEach(k=>{const kl=lab[k].find(x=>x.st==="kept");if(kl&&(kl.c<bc-1e-12||(Math.abs(kl.c-bc)<=1e-12&&k<u))){bc=kl.c;u=k}});
+    if(u<0)break;unv.delete(u);const it=rows.length;
+    if(u===t){rows.push({it,u,gen:[],snap:snap(),stop:true});break}
+    const gen=[];out[u].forEach(({v,w})=>{const x={c:bc+w,p:u,st:"pending",it};lab[v].push(x);gen.push({v,c:x.c,p:u,ref:x})});
+    lab.forEach(l=>{if(!l.length)return;let bi=0;l.forEach((x,i)=>{if(x.c<l[bi].c-1e-12)bi=i});l.forEach((x,i)=>{x.st=i===bi?"kept":"crossed_out"})});
+    gen.forEach(g=>{g.kept=g.ref.st==="kept"});rows.push({it,u,gen,snap:snap()})}
+  const kp=k=>lab[k].find(x=>x.st==="kept"),path=[];let found=!!kp(t)&&!unv.has(t);
+  if(found){let c=t,g=0;while(c>=0&&g++<n+2){path.unshift(c);const k=kp(c);c=k?k.p:-1}}
+  return{rows,path,dist:found?kp(t).c:Infinity,found,lab}}
+function dj2HTML(E,s,t){const n=NW.n;if(E.some(e=>e.w<0))return"";let d;try{d=dj2Run(n,E,s,t)}catch(e){return""}
+  const lb=(x,row)=>`<span class="lbl ${x.st==="kept"?"kp":"xo"}${row.it>0&&x.it===row.it?" nw":""}">[${fmt(x.c)}, ${x.p<0?"S":esc(nl(x.p))}]</span>`;
+  const head=["Iter","Chosen u",...Array.from({length:n},(_,k)=>esc(nl(k)))],
+    rows=d.rows.map(r=>({c:[String(r.it),r.u==null?"start":esc(nl(r.u))+(r.stop?" ✓ destination":""),...r.snap.map(l=>l.length?l.map(x=>lb(x,r)).join(" "):"—")]})),
+    reading=d.rows.filter(r=>r.u!=null).map(r=>{if(r.stop)return`<li><b>Iteration ${r.it}:</b> ${esc(nl(r.u))} is the destination and has the lowest kept cost, so the labels are final. Stop.</li>`;
+      const cu=r.snap[r.u].find(x=>x.st==="kept").c;return`<li><b>Iteration ${r.it}:</b> choose ${esc(nl(r.u))} (lowest kept cost ${fmt(cu)}). `+(r.gen.length?"Generate "+r.gen.map(g=>`${esc(nl(g.v))} [${fmt(g.c)}, ${esc(nl(r.u))}]${g.kept?" → kept":" → crossed out (a cheaper or equal label exists)"}`).join("; ")+".":"It has no outgoing arcs, so nothing is generated.")+"</li>"}).join("");
+  return`<details class="card"><summary>Dijkstra 2.0: generate every label, then cross out</summary><div class="preview" style="font-family:inherit;font-size:12.5px">Each node collects candidate labels <b>[cost, predecessor]</b> (S = start). Every round, the unvisited node with the lowest <b>kept</b> cost is chosen, a candidate label is generated along each of its outgoing arcs, and then every node keeps only its cheapest label. <b>Bold</b> = kept · <span class="lbl xo">struck</span> = crossed out · <span class="lbl nw">shaded</span> = generated in that round.</div>
+  <div class="scroll">${tbl(head,rows)}</div>${d.found?`<div class="card note" style="margin-top:10px"><b>Backtrack from ${esc(nl(t))}:</b> ${d.path.slice().reverse().map(k=>esc(nl(k))).join(" ← ")} ← S<br><b>Shortest path:</b> ${d.path.map(k=>esc(nl(k))).join(" → ")} · distance <b>${fmt(d.dist)}</b></div>`:`<div class="card note" style="margin-top:10px">${esc(nl(t))} was never reached, so there is no path.</div>`}
+  <details><summary>Round by round, in words</summary><ol class="how">${reading}</ol></details></details>`}
+/* ---- Breakthrough path method for maximum flow ---- */
+function btFind(cap,n,s,t,rule){const pos=(u)=>{const r=[];for(let v=0;v<n;v++)if(cap[u][v]>1e-12)r.push(v);return r};
+  if(rule==="first"){const seen=Array(n).fill(false),path=[];const dfs=u=>{if(u===t){path.push(u);return true}seen[u]=true;path.push(u);for(const v of pos(u))if(!seen[v]&&dfs(v))return true;path.pop();return false};return dfs(s)?path:null}
+  if(rule==="widest"){const best=Array(n).fill(-1),par=Array(n).fill(-1),done=Array(n).fill(false);best[s]=Infinity;
+    for(let it=0;it<n;it++){let u=-1;for(let k=0;k<n;k++)if(!done[k]&&best[k]>0&&(u<0||best[k]>best[u]+1e-12))u=k;if(u<0)break;done[u]=true;for(const v of pos(u)){const b=Math.min(best[u],cap[u][v]);if(!done[v]&&b>best[v]+1e-12){best[v]=b;par[v]=u}}}
+    if(best[t]<=0)return null;const p=[];for(let c=t;c>=0;c=par[c]){p.unshift(c);if(c===s)break}return p}
+  const par=Array(n).fill(-2);par[s]=-1;const q=[s];for(let qi=0;qi<q.length;qi++){const u=q[qi];for(const v of pos(u))if(par[v]===-2){par[v]=u;q.push(v)}}
+  if(par[t]===-2)return null;const p=[];for(let c=t;c!==-1;c=par[c])p.unshift(c);return p}
+function btParse(text,n){const idx={};for(let k=0;k<n;k++)idx[String(nl(k)).toLowerCase()]=k;const out=[],errs=[];
+  String(text||"").split(/\n/).forEach((raw,li)=>{const t=raw.replace(/#.*$/,"").trim();if(!t)return;const tk=t.split(/[\s,>→\-]+/).filter(Boolean),p=[];let bad=null;tk.forEach(x=>{const k=idx[x.toLowerCase()];if(k===undefined)bad=x;else p.push(k)});
+    if(bad!==null)errs.push("Line "+(li+1)+": \""+bad+"\" is not a node name");else out.push({p,li:li+1})});return{paths:out,errs}}
+function btRun(n,E,s,t,rule,manualText){const cap=Array.from({length:n},()=>Array(n).fill(0));E.forEach(e=>{if(e.a===e.b)return;cap[e.a][e.b]+=e.w;if(!e.d)cap[e.b][e.a]+=e.w});const ini=cap.map(r=>r.slice()),rows=[],notes=[];let total=0,step=0;
+  const apply=(path,tag)=>{const b=Math.min(...path.slice(0,-1).map((u,i)=>cap[u][path[i+1]]));step++;total+=b;const upd=[];for(let i=0;i<path.length-1;i++){const u=path[i],v=path[i+1];cap[u][v]-=b;cap[v][u]+=b;upd.push(`${nl(u)}->${nl(v)}: ${fmt(cap[u][v])}, ${nl(v)}->${nl(u)}: ${fmt(cap[v][u])}`)}rows.push({step,path,b,upd:upd.join(", "),tag})};
+  const man=btParse(manualText,n);man.errs.forEach(e=>notes.push(e));let stopManual=false;
+  man.paths.forEach(m=>{if(stopManual)return;const p=m.p,why=p[0]!==s?"does not start at the source "+nl(s):p[p.length-1]!==t?"does not end at the sink "+nl(t):new Set(p).size!==p.length?"visits a node twice":(()=>{for(let i=0;i<p.length-1;i++)if(!(cap[p[i]][p[i+1]]>1e-12))return"has no residual capacity on "+nl(p[i])+" -> "+nl(p[i+1]);return null})();
+    if(why){notes.push("Your path on line "+m.li+" "+why+"; it and the lines after it were skipped, and the rest is chosen automatically.");stopManual=true;return}apply(p,"yours")});
+  let guard=0,p;while(guard++<5000&&(p=btFind(cap,n,s,t,rule)))apply(p,"auto");
+  const adj=[],red=[];for(let u=0;u<n;u++)for(let v=0;v<n;v++)if(ini[u][v]>1e-12){const f=Math.max(0,ini[u][v]-cap[u][v]);if(f>1e-9)adj.push({u,v,f});else red.push([u,v])}
+  return{rows,total,adj,red,notes,ini,cap}}
+function btHTML(E,s,t){const n=NW.n;if(E.some(e=>e.w<0))return"";let r;try{r=btRun(n,E,s,t,NW.btRule,NW.btPaths)}catch(e){return""}
+  const pth=p=>p.map(k=>esc(nl(k))).join(" -> "),opt=(v,l)=>`<option value="${v}" ${NW.btRule===v?"selected":""}>${l}</option>`;
+  const T_=tbl(["Step","Breakthrough Path","Residual Capacity"],[...r.rows.map(x=>({c:[String(x.step),pth(x.path)+": "+fmt(x.b)+(x.tag==="yours"?' <small style="color:var(--mut)">(your path)</small>':""),`<small>${x.upd}</small>`]})),{cls:"hl",c:["",`Total: ${fmt(r.total)}/hour`,""]}]);
+  const adj=r.adj.length?tbl(["Arc","Adjusted flow"],r.adj.map(a=>({c:[esc(nl(a.u))+" -> "+esc(nl(a.v)),fmt(a.f)]}))):"",red=r.red.length?`<div class="preview"><b>Redundant arcs</b> (no net flow): ${r.red.map(a=>esc(nl(a[0]))+" -> "+esc(nl(a[1]))).join(", ")}</div>`:"";
+  return`<div id="btWrap"><details class="card" id="btCard" open><summary style="font-weight:700">Breakthrough path table (residual capacities)</summary>
+  <div class="preview" style="font-family:inherit;font-size:12.5px">Pick any path from ${esc(nl(s))} to ${esc(nl(t))} that still has spare capacity (a <b>breakthrough path</b>), send its bottleneck amount, then reduce each arc by that amount and increase each reverse arc by it. Repeat until no such path is left. The <b>Residual Capacity</b> column lists the updated forward and reverse capacities of the arcs on that path.</div>
+  <div class="row" style="flex-wrap:wrap;gap:8px;margin:8px 0"><label style="font-size:13px">Choose the next path by</label><select id="btRule" class="sl">${opt("fewest","fewest arcs (shortest first)")}${opt("widest","largest bottleneck first")}${opt("first","first found (lowest node order)")}</select></div>
+  <textarea id="btPaths" class="tx nattx" rows="3" spellcheck="false" placeholder="Optional: your own paths, one per line, used first. Example:&#10;${esc(nl(s))}-...-${esc(nl(t))}">${esc(NW.btPaths)}</textarea><div class="row" style="margin-top:6px"><button type="button" class="btn sm" id="btGo">Rebuild table</button></div>
+  ${r.notes.map(x=>`<div style="color:var(--bad);font-size:13px;margin-top:6px">⚠ ${esc(x)}</div>`).join("")}
+  <div class="scroll">${T_}</div><h2>Adjusted flow on each arc</h2>${adj||'<div class="preview">No flow.</div>'}${red}</details></div><!--/btWrap-->`}
+document.addEventListener("click",e=>{if(!(e.target.id==="btGo"))return;btRefresh()});
+document.addEventListener("change",e=>{if(e.target.id==="btRule"){NW.btRule=e.target.value;save();btRefresh()}});
+function btRefresh(){const ta=$("#btPaths"),rule=$("#btRule");if(ta)NW.btPaths=ta.value;if(rule)NW.btRule=rule.value;save();const w=$("#btWrap");if(!w)return;const E=nwE(),h=btHTML(E,NW.src,NW.snk);if(!h)return;
+  const open=($("#btCard")||{}).open;w.outerHTML=h;const c=$("#btCard");if(c&&open===false)c.open=false;if(NWR.mf&&NWR.mf.html)NWR.mf.html=NWR.mf.html.replace(/<div id="btWrap">[\s\S]*<!--\/btWrap-->/,h.replace(/\$/g,"$$$$"))}
+window.__t=window.__t||{};Object.assign(window.__t,{dj2Run,btRun});
 
 /* ---------- Phase 8: offline, install, connectivity ---------- */
 let dip=null;
