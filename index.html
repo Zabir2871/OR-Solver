@@ -268,13 +268,114 @@ html[data-pal=glass][data-theme=dark] body{background:radial-gradient(55% 45% at
 .vgck input{width:20px;height:20px}.nattx,.extx{width:100%;max-width:none;height:auto;text-align:left;font:13px/1.5 var(--mono);padding:9px;margin-top:8px;resize:vertical;box-sizing:border-box}.natmsg .mut,.mut{color:var(--mut)}
 .layrow{margin:6px 0}.modbar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}.modbar .btn{flex:1 1 auto}
 .lbl{display:inline-block;padding:1px 5px;margin:1px 2px;border-radius:5px;font:12px var(--mono);white-space:nowrap}.lbl.kp{font-weight:800}.lbl.xo{text-decoration:line-through;color:var(--mut)}.lbl.nw{background:var(--pri2)}
+/* ---- Phase 30 LP model card ---- */
+.lpf>summary{cursor:pointer;font-weight:700}.lpf>summary small{font-weight:500;color:var(--mut)}.lpf .st{font:700 12px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--pri);margin:16px 0 6px;padding-top:10px;border-top:1px solid var(--bd)}
+.lpf .lpi{margin:2px 0 4px;font-size:13.5px}.lpf .lpv{margin:4px 0;padding-left:18px;font-size:13.5px}.lpf .lpv li{margin:3px 0}.lpf .lpg{font-weight:700;font-size:13px;margin:12px 0 2px}
+.lpf .lpr{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;padding:4px 0;border-bottom:1px dashed var(--bd)}.lpf .lpe{font:14px/1.6 var(--mono);overflow-wrap:anywhere}.lpf .lpl{font-size:12px;color:var(--mut);margin-left:auto}
+.lpf sub{font-size:.72em}.mut{color:var(--mut)}
+/* ---- Phase 31 game steps ---- */
+ol.gsteps{margin:0;padding-left:0;list-style:none;counter-reset:none}ol.gsteps>li{margin:0;padding:10px 0;border-bottom:1px dashed var(--bd)}ol.gsteps>li:last-child{border-bottom:0}ol.gsteps>li>b{display:block;margin-bottom:4px;color:var(--pri)}
+.gsb{font-size:14px;line-height:1.7}table.gmini{width:auto;margin:6px 0;font:13px var(--mono)}table.gmini th,table.gmini td{padding:4px 12px;border:1px solid var(--bd);text-align:center}
+.gmpl .cell label{display:block;font-size:12px;color:var(--mut);margin-bottom:4px}
+.prac{border-left:4px solid var(--ok)}.prac li b:first-child{color:var(--tx)}
+/* ---- Phase 34: UI refinement (all themes) ---- */
+header>div{gap:6px}
+header h1,h1{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15}
+h1 small{overflow:hidden;text-overflow:ellipsis}
+#themeQ{width:38px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;flex:none}
+#themeQ svg{width:19px;height:19px}
+#solveBtn{white-space:nowrap;flex:none}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.btn.sm{min-height:34px}
+.vgtools .btn.on,.vgtools .btn.on:not(.pri){background:var(--pri)!important;color:var(--onpri,#fff)!important;border-color:var(--pri)!important}
+.chips .chip.on,.chips .chip.on:not(.pri){background:var(--pri)!important;color:var(--onpri,#fff)!important;border-color:var(--pri)!important}
+.modbar .btn{flex:1 1 0;justify-content:center}
+.toast{bottom:calc(var(--pad,0px) + 96px + env(safe-area-inset-bottom))!important}
+.prac,.narr{line-height:1.55}
+.card>h2:first-child{margin-top:4px}
+details>summary{-webkit-user-select:none;user-select:none}
+.seg button{min-height:34px}
+.vgseg{display:inline-flex}.vgseg button{padding:6px 14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- Phase 34: iOS-style Glass theme ---- */
+html[data-pal=glass]{--serif:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",system-ui,sans-serif;--mono:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;--ios-r:20px;--ios-fill:rgba(118,118,128,.12);--ios-sep:rgba(60,60,67,.18);--ios-mat:rgba(255,255,255,.70);--ios-bar:rgba(249,249,251,.72);--ios-thumb:#ffffff;--ios-green:#34c759}
+html[data-pal=glass][data-theme=light]{color-scheme:light;--bg:#f2f2f7;--card:#ffffff;--tx:#000000;--mut:#6c6c70;--bd:#d1d1d6;--bs:#aeaeb2;--pri:#0066d9;--pri2:#e3eefc;--onpri:#ffffff;--ok:#1f7a37;--bad:#d70015;--warn:#a34400;--inp:#ececf0}
+html[data-pal=glass][data-theme=dark]{color-scheme:dark;--bg:#000000;--card:#1c1c1e;--tx:#ffffff;--mut:#98989f;--bd:#38383a;--bs:#636366;--pri:#0a84ff;--pri2:#0b2a4d;--onpri:#ffffff;--ok:#30d158;--bad:#ff6961;--warn:#ff9f0a;--inp:#2c2c2e;--ios-fill:rgba(118,118,128,.24);--ios-sep:rgba(84,84,88,.6);--ios-mat:rgba(28,28,30,.66);--ios-bar:rgba(22,22,24,.68);--ios-thumb:#636366;--ios-green:#30d158}
+html[data-pal=glass],html[data-pal=glass] body,html[data-pal=glass] button,html[data-pal=glass] input,html[data-pal=glass] select,html[data-pal=glass] textarea{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;letter-spacing:-.01em}
+html[data-pal=glass] body{background:radial-gradient(70% 50% at 10% 0%,rgba(10,132,255,.30),transparent 60%),radial-gradient(60% 45% at 100% 20%,rgba(191,90,242,.24),transparent 60%),radial-gradient(70% 55% at 60% 100%,rgba(48,209,88,.18),transparent 62%),var(--bg);background-attachment:fixed}
+html[data-pal=glass][data-theme=dark] body{background:radial-gradient(70% 50% at 10% 0%,rgba(10,132,255,.28),transparent 60%),radial-gradient(60% 45% at 100% 20%,rgba(191,90,242,.22),transparent 60%),radial-gradient(70% 55% at 60% 100%,rgba(48,209,88,.14),transparent 62%),#000;background-attachment:fixed}
+/* materials */
+html[data-pal=glass] .card,html[data-pal=glass] .sgrp{background:var(--ios-mat)!important;border:0!important;border-radius:var(--ios-r)!important;box-shadow:0 0 0 .5px var(--ios-sep),0 10px 30px -18px rgba(0,0,0,.35)!important;-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);padding:14px 16px}
+html[data-pal=glass] header,html[data-pal=glass] #sheet .p,html[data-pal=glass] #drawer .dp{background:var(--ios-bar)!important;-webkit-backdrop-filter:blur(30px) saturate(180%)!important;backdrop-filter:blur(30px) saturate(180%)!important;border-color:var(--ios-sep)!important}
+html[data-pal=glass] header{border-bottom:.5px solid var(--ios-sep)!important}
+html[data-pal=glass] .tb{border-top:.5px solid var(--ios-sep)}
+/* type */
+html[data-pal=glass] h1{font-size:17px;font-weight:600;letter-spacing:-.02em}
+html[data-pal=glass] h2{font-family:inherit!important;font-size:20px!important;font-weight:700!important;letter-spacing:-.02em!important;text-transform:none!important;color:var(--tx)!important;border:0!important;margin:26px 4px 10px!important;padding:0!important}
+html[data-pal=glass] h2.sec .num{border-radius:999px}
+html[data-pal=glass] th,html[data-pal=glass] .cell label,html[data-pal=glass] .exsub,html[data-pal=glass] .tag,html[data-pal=glass] .chip,html[data-pal=glass] .lpf .st,html[data-pal=glass] .badge{font-family:inherit!important;letter-spacing:0!important}
+html[data-pal=glass] th{text-transform:none!important;font-size:12.5px!important;font-weight:600!important;color:var(--mut)!important}
+html[data-pal=glass] td,html[data-pal=glass] th{border-color:var(--ios-sep)!important}
+html[data-pal=glass] td.r,html[data-pal=glass] th.r{font-family:inherit!important;font-variant-numeric:tabular-nums}
+html[data-pal=glass] .z{font-family:inherit!important;font-weight:700!important;letter-spacing:-.03em}
+html[data-pal=glass] .preview{color:var(--mut)}
+html[data-pal=glass] .lpf .lpe,html[data-pal=glass] pre{font-family:"SF Mono",ui-monospace,Menlo,monospace}
+/* controls: capsule buttons */
+html[data-pal=glass] .btn{border:0!important;border-radius:999px!important;background:color-mix(in srgb,var(--pri) 14%,transparent)!important;color:var(--pri)!important;font-weight:600!important;padding:9px 16px;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+html[data-pal=glass] .btn.pri{background:var(--pri)!important;color:var(--onpri)!important;box-shadow:0 6px 16px -8px color-mix(in srgb,var(--pri) 80%,transparent)!important}
+html[data-pal=glass] .btn.bad{background:color-mix(in srgb,var(--bad) 13%,transparent)!important;color:var(--bad)!important}
+html[data-pal=glass] .btn:active{transform:scale(.97);opacity:.8}
+html[data-pal=glass] .btn.mig{border-radius:16px!important;background:var(--ios-mat)!important;color:var(--tx)!important;box-shadow:0 0 0 .5px var(--ios-sep)!important}
+html[data-pal=glass] .btn.mig small{color:var(--mut)}
+html[data-pal=glass] .mbtn{border:0!important;border-radius:999px!important;background:var(--ios-fill)!important;color:var(--pri)!important}
+html[data-pal=glass] .chip{border:0!important;border-radius:999px!important;background:var(--ios-fill)!important;color:var(--tx)!important;padding:6px 12px}
+html[data-pal=glass] .tag,html[data-pal=glass] .badge{border-radius:999px!important}
+/* iOS segmented control */
+html[data-pal=glass] .seg{background:var(--ios-fill)!important;border:0!important;border-radius:10px!important;padding:2px!important;gap:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-pal=glass] .seg button{border-radius:8px!important;color:var(--tx)!important;font-weight:500!important;background:transparent!important}
+html[data-pal=glass] .seg button.on{background:var(--ios-thumb)!important;color:var(--tx)!important;font-weight:600!important;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04)!important}
+/* fields */
+html[data-pal=glass] input.n,html[data-pal=glass] .tx,html[data-pal=glass] select.sl,html[data-pal=glass] textarea{background:var(--ios-fill)!important;border:0!important;border-radius:10px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:var(--tx)}
+html[data-pal=glass] input.n:focus,html[data-pal=glass] .tx:focus,html[data-pal=glass] textarea:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 35%,transparent)!important}
+html[data-pal=glass] .hn{background:transparent!important}
+/* iOS switch */
+html[data-pal=glass] input[type=checkbox]{width:51px;height:31px;border:0;background:var(--ios-fill)!important}
+html[data-pal=glass] input[type=checkbox]::after{top:2px;left:2px;width:27px;height:27px;border:0;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 3px 1px rgba(0,0,0,.06)}
+html[data-pal=glass] input[type=checkbox]:checked{background:var(--ios-green)!important}
+html[data-pal=glass] input[type=checkbox]:checked::after{transform:translateX(20px)}
+/* floating tab bar (liquid glass capsule) */
+html[data-pal=glass] #bnav{border-radius:999px!important;border:0!important;background:var(--ios-bar)!important;-webkit-backdrop-filter:blur(24px) saturate(190%)!important;backdrop-filter:blur(24px) saturate(190%) url(#lgDisp)!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.6),0 0 0 .5px var(--ios-sep),0 18px 40px -16px rgba(0,0,0,.45)!important;padding:6px!important}
+html[data-pal=glass] #bnav button{border-radius:999px!important;color:var(--tx)!important;font-weight:500}
+html[data-pal=glass] #bnav button.on{background:var(--ios-fill)!important;color:var(--pri)!important;font-weight:600}
+/* sheets and drawer */
+html[data-pal=glass] #sheet .p{border-radius:28px 28px 0 0!important;padding-top:22px!important}
+html[data-pal=glass] #sheet .p::before{content:"";position:absolute;top:7px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:var(--bs);opacity:.6}
+html[data-pal=glass] #drawer .dp{border-radius:0 26px 26px 0}
+html[data-pal=glass] .mi{border-left:0!important;border-radius:14px!important;margin:2px 0}
+html[data-pal=glass] .mi.on{background:var(--ios-fill)!important;color:var(--pri)!important}
+html[data-pal=glass] .toast{border-radius:999px!important;background:var(--ios-bar)!important;color:var(--tx)!important;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:0 0 0 .5px var(--ios-sep),0 12px 30px -12px rgba(0,0,0,.4)!important}
+/* misc */
+html[data-pal=glass] .vgcv,html[data-pal=glass] #nwcv,html[data-pal=glass] #trcv,html[data-pal=glass] #pjcv,html[data-pal=glass] #gcv{border-radius:16px}
+html[data-pal=glass] .narr,html[data-pal=glass] .prac,html[data-pal=glass] .note{border-left:0!important}
+html[data-pal=glass] .prac{box-shadow:inset 4px 0 0 var(--ok),0 0 0 .5px var(--ios-sep)!important}
+html[data-pal=glass] .narr{box-shadow:inset 4px 0 0 var(--pri),0 0 0 .5px var(--ios-sep)!important}
+html[data-pal=glass] #pad{background:var(--ios-bar)!important;-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border-top:.5px solid var(--ios-sep)!important}
+html[data-pal=glass] #pad button{border-radius:12px!important;background:var(--ios-mat)!important;box-shadow:0 1px 0 rgba(0,0,0,.18)!important}
+html[data-pal=glass] .preview,html[data-pal=glass] .mpv,html[data-pal=glass] #objPrev,html[data-pal=glass] .lpi{font-family:inherit!important}
+html[data-pal=glass] .stepper button{border:0!important;border-radius:9px!important;background:var(--ios-fill)!important;color:var(--tx)!important}
+html[data-pal=glass] .stepper input{border:0!important;background:transparent!important}
+html[data-pal=glass] .pal{border-radius:999px!important;border:0!important;background:var(--ios-fill)!important;color:var(--tx)!important}
+html[data-pal=glass] .pal.on{box-shadow:0 0 0 2px var(--pri)!important}
+html[data-pal=glass] .vgcv{border:0!important;box-shadow:0 0 0 .5px var(--ios-sep)}
+.pjtabs{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;max-width:360px}.pjtabs button{flex:1 1 0!important;white-space:nowrap}
 </style>
 </head>
 <body>
 <header><div>
   <button class="mbtn" id="menuBtn" aria-label="Open modules menu" title="Modules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <h1>OR Solver<small id="hSub">Operations research toolkit</small></h1>
-  <button class="btn sm" id="themeQ" title="Toggle light/dark">Theme</button>
+  <button class="mbtn" id="themeQ" title="Light / dark" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
   <button class="btn pri" id="solveBtn">Solve ▶</button>
   <button class="mbtn" id="helpBtn" aria-label="Help mode" title="Help mode" style="font:700 17px var(--serif)">?</button>
   <button class="mbtn" id="setBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></button>
@@ -850,12 +951,12 @@ function nwRender(){
     <div class="cell"><label>node B</label><select class="sl" data-nsel="b" data-ai="${i}">${opt(e.b)}</select></div>
     <div class="cell"><label>${wl}</label>${inp(5000+i,0,e.w,"w")}</div>${sub==="mf"?`<div class="cell"><label>wastage %</label>${inp(20000+i,0,e.wa||"0","w")}</div><div class="cell"><label>conversion</label>${inp(30000+i,0,e.cv||"1","w")}</div>`:""}</div></div></div>`).join("")}
    <button class="btn" data-ta="eadd">+ Add edge</button>
-   ${sub!=="mst"?`<h2>${sub==="sp"?"Route":"Flow"}</h2><div class="card"><div class="row"><div class="cell"><label>${sub==="sp"?"source":"source (s)"}</label><select class="sl" data-nsel="src">${opt(NW.src)}</select></div><span style="padding-top:16px;font-weight:700">→</span><div class="cell"><label>${sub==="sp"?"target":"sink (t)"}</label><select class="sl" data-nsel="snk">${opt(NW.snk)}</select></div></div></div>`:""}
+   ${sub!=="mst"?`<h2>${sub==="sp"?"Route":"Flow"}</h2><div class="card"><div class="row"><div class="cell"><label>${sub==="sp"?"source":"source (s)"}</label><select class="sl" data-nsel="src">${opt(NW.src)}</select></div><button type="button" class="btn sm" data-nwswap="1" title="Swap" aria-label="Swap source and sink" style="margin-top:16px">⇄</button><div class="cell"><label>${sub==="sp"?"target":"sink (t)"}</label><select class="sl" data-nsel="snk">${opt(NW.snk)}</select></div></div></div>`:""}
    ${natBoxHTML("nw")}${exBoxHTML("nw")}<div id="nwRes">${NWR[sub]?NWR[sub].html:""}</div>`;save();nwRedraw(true)}
 function nwSet(el){const r=+el.dataset.r;let i,f="w";if(r>=30000){i=r-30000;f="cv"}else if(r>=20000){i=r-20000;f="wa"}else i=r-5000;if(NW.edges[i])NW.edges[i][f]=el.value;save();delete NWR[NW.sub];const e=$("#nwRes");if(e)e.innerHTML=""}
 const nwKill=()=>{delete NWR.mst;delete NWR.sp;delete NWR.mf};
 const tbl=(h,rows)=>`<div class="scroll"><table><tr>${h.map((x,i)=>`<th class="${i?"r":"t"}">${x}</th>`).join("")}</tr>${rows.map(r=>`<tr class="${r.cls||""}">${r.c.map((x,i)=>`<td class="${i?"r":"t"}">${x}</td>`).join("")}</tr>`).join("")}</table></div>`;
-const cvCard=mx=>`<h2>Network</h2><div class="card" style="padding:8px"><div class="chips noprint">${VGLAY.map(l=>`<button type="button" class="chip${(NW.lay||"circle")===l[0]?" on":""}" data-nwlay="${l[0]}">${l[1]}</button>`).join("")}</div><canvas id="nwcv" style="width:100%;display:block"></canvas><div class="isorow" style="grid-template-columns:auto 1fr 84px"><button class="btn sm" id="nwPlay">▶ Step through</button><input type="range" id="nwStep" min="0" max="${mx}" value="${mx}" aria-label="Algorithm step"><output id="nwStepL" class="valbox" style="width:84px"></output></div><div class="row noprint" style="margin-top:6px"><button class="btn sm" data-savepic="nwcv">Save picture</button></div></div>`;
+const cvCard=mx=>`<h2>Network</h2><div class="card" style="padding:8px"><div class="chips noprint">${VGLAY.map(l=>`<button type="button" class="chip${(NW.lay||"circle")===l[0]?" on":""}" data-nwlay="${l[0]}">${l[1]}</button>`).join("")}${typeof refBtn==="function"?refBtn("nw"):""}</div><canvas id="nwcv" style="width:100%;display:block"></canvas><div class="isorow" style="grid-template-columns:auto 1fr 84px"><button class="btn sm" id="nwPlay">▶ Step through</button><input type="range" id="nwStep" min="0" max="${mx}" value="${mx}" aria-label="Algorithm step"><output id="nwStepL" class="valbox" style="width:84px"></output></div><div class="row noprint" style="margin-top:6px"><button class="btn sm" data-savepic="nwcv">Save picture</button></div></div>`;
 const errCard=t=>`<div class="card" style="border-color:var(--bad);margin-top:10px"><span class="badge b-bad">CANNOT SOLVE</span><div style="margin-top:8px;font-size:13px">${t}</div></div>`;
 function nwSolve(){
   const E=nwE(),n=NW.n,sub=NW.sub,s=NW.src,t=NW.snk;let r=null,html="",mx=0;
@@ -865,14 +966,14 @@ function nwSolve(){
     html=box("Minimum spanning "+(r.comps>1?"forest":"tree")+" · total length "+fmt(r.tot),(r.comps>1?`<div class="note card" style="margin-bottom:8px">The graph is disconnected (${r.comps} components), so this is a spanning forest.</div>`:"")+
       tbl(["Chosen edge","Length"],[...r.chosen.map(i=>({c:[el_(E,i).replace("→","–"),fmt(E[i].w)]})),{cls:"hl",c:["Total",fmt(r.tot)]}])+`<div class="preview">${r.chosen.length} edges = nodes − components (${n} − ${r.comps}).</div>`)+
       cvCard(mx)+box("Kruskal step breakdown",tbl(["#  Edge (sorted by length)","Length","Decision"],r.steps.map((p,k)=>({c:[(k+1)+". "+nl(E[p.i].a)+"–"+nl(E[p.i].b),fmt(E[p.i].w),p.ok?'<span class="badge b-ok">accept</span>':'<span class="badge b-bad">reject</span> <small>'+p.why+"</small>"]}))))}
-  else if(sub==="sp"){if(s===t){toast("Pick different source and target");return}
+  else if(sub==="sp"){if(s===t){$("#nwRes").innerHTML=errCard("The start and end are the same node. Pick a different end node (or press ⇄).");return}
     const d=dijkstra(n,E,s,t);if(d.neg)html=errCard("Dijkstra's algorithm requires non-negative distances. Remove or fix negative weights.");
     else{r=d;r.E=E;mx=d.steps.length;
       html=(d.dist===Infinity?errCard(`${nl(t)} is not reachable from ${nl(s)} (check edge directions).`):box("Shortest distance "+nl(s)+" → "+nl(t)+": "+fmt(d.dist),`<div style="font-weight:700;font-size:16px;margin-bottom:8px">${d.path.map(nl).join(" → ")}</div>`+
         tbl(["Edge on path","Distance"],[...d.pe.map(i=>({c:[nl(E[i].a)+(E[i].d?"→":"–")+nl(E[i].b),fmt(E[i].w)]})),{cls:"hl",c:["Total",fmt(d.dist)]}])))+cvCard(mx)+
         box("Distances from "+nl(s),tbl(["Node","Distance","Via"],d.D.map((v,k)=>({c:[nl(k),v===Infinity?"∞":fmt(v),k===s?"source":d.P[k]<0?"—":nl(d.P[k])]}))))+
         `<details class="card"><summary>Dijkstra iterations</summary>${tbl(["Settled",...d.D.map((_,k)=>nl(k))],d.steps.map(p=>({c:[nl(p.u),...p.D.map((v,k)=>(p.done[k]?"<b>":"")+(v===Infinity?"∞":fmt(v))+(p.done[k]?"</b>":""))]})))}<div class="preview">Bold = permanently labeled.</div></details>`+dj2HTML(E,s,t)}}
-  else{if(s===t){toast("Pick different source and sink");return}
+  else{if(s===t){$("#nwRes").innerHTML=errCard("The source and sink are the same node. Pick a different sink (or press ⇄).");return}
     if(E.some(e=>e.w<0)){html=errCard("Capacities must be non-negative.")}
     else{const f=maxflow(n,E,s,t);r=f;r.E=E;mx=f.steps.length;const sat=i=>Math.abs(f.net[i])>=E[i].w-1e-9&&E[i].w>0;
       html=box("Maximum flow "+nl(s)+" → "+nl(t)+": "+fmt(f.flow),`<div style="font-weight:600;margin-bottom:6px">Minimum cut (bottleneck edges), capacity ${fmt(f.cutCap)} = max flow</div>`+
@@ -924,7 +1025,8 @@ nwv.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return
   else if(a==="solve")nwSolve()});
 nwv.addEventListener("input",e=>{if(e.target.id==="nwStep"){clearInterval(nwTimer);nwStep=+e.target.value;nwDraw(nwState())}});
 nwv.addEventListener("change",e=>{const el=e.target,k=el.dataset.nsel;if(!k)return;
-  if(k==="src")NW.src=+el.value;else if(k==="snk")NW.snk=+el.value;else NW.edges[+el.dataset.ai][k]=+el.value;nwKill();save();nwRender()});
+  if(k==="src")nwSetRole(+el.value,"src");else if(k==="snk")nwSetRole(+el.value,"snk");else NW.edges[+el.dataset.ai][k]=+el.value;nwKill();save();nwRender()});
+nwv.addEventListener("click",e=>{if(!e.target.closest("[data-nwswap]"))return;const a=NW.src;NW.src=NW.snk;NW.snk=a;nwKill();save();nwRender();toast("Source and sink swapped")});
 
 /* ---------- Phase 6: CPM / PERT ---------- */
 /*PJALG*/
@@ -1517,7 +1619,7 @@ const fR=v=>v>=1e29?"∞":v<=-1e29?"−∞":fmt(v);
 function xpClone(sel){const o=typeof sel==="string"?$(sel):sel;if(!o||!o.innerHTML.trim())return null;const c=o.cloneNode(true);
   const oc=[...o.querySelectorAll("canvas")];[...c.querySelectorAll("canvas")].forEach((cv,i)=>{try{const im=document.createElement("img");im.className="xc";im.src=oc[i].toDataURL("image/png");cv.replaceWith(im)}catch(e){cv.remove()}});
   const oi=[...o.querySelectorAll("input,select")];[...c.querySelectorAll("input,select")].forEach((el,i)=>{const src=oi[i];if(!src)return;if(el.type==="range"){el.remove();return}const b=document.createElement("b");b.textContent=src.tagName==="SELECT"?(src.options[src.selectedIndex]||{}).text:src.value;el.replaceWith(b)});
-  c.querySelectorAll("button,.noprint,.seg").forEach(b=>b.remove());c.querySelectorAll("details").forEach(x=>x.setAttribute("open",""));c.removeAttribute("id");return c.innerHTML}
+  c.querySelectorAll("button,.noprint,.seg,textarea").forEach(b=>b.remove());c.querySelectorAll("details").forEach(x=>x.setAttribute("open",""));c.removeAttribute("id");return c.innerHTML}
 /* interpretations */
 function interpModel(){const R=lastRes,f=fmt,goal=S.goal==="max"?"maximum":"minimum";const N=lpLines();
   if(R.status!=="optimal")return{tiles:[["Status",R.status.toUpperCase()]],lines:N.plan,tech:[]};
@@ -1545,6 +1647,7 @@ function xpData(){const v=($(".v.on")||{}).id,D={sections:[]},need={err:"Solve t
   if(v==="v-model"||v==="v-results"||v==="v-reports"||v==="v-3d"){if(!lastRes)return need;const IM=interpModel();put("Optimization model",lastRes.ip?"Integer programming problem":"Linear programming problem",IM,`<pre class="pb">${esc(modelText(mdl()))}</pre>`);
     const R=lastRes,f=fmt;D.sections.push(["Solution",R.status!=="optimal"?`<div class="card"><span class="badge b-bad">${R.status.toUpperCase()}</span></div>`:
       `<div class="card"><span class="badge b-ok">${R.ip?"OPTIMAL (INTEGER)":"OPTIMAL"}</span><div class="z">Z* = ${f(R.Z)}</div></div>${R.ipHtml||""}`+tbl(["Variable","Type","Value"],R.x.map((x,j)=>({c:[esc(sub(j)),{c:"Continuous",i:"Integer",b:"Binary"}[S.vt[j]]||"Continuous",f(x)]})))+tbl(["Constraint","LHS","","RHS","Slack / surplus","State"],R.rows.map((w,i)=>({cls:Math.abs(w.val)<1e-7?"hl":"",c:[esc(cname(i)),f(w.l),w.op==="=="?"=":w.op,f(w.b),w.kind==="—"?"—":f(w.val),stBadge(Math.abs(w.val)<1e-7)]})))]);
+    {const lh=lpfCardSafe(lpfLP).replace(/^<h2>[^<]*<\/h2>/,"");if(lh)D.sections.push(["Linear programming model (3 steps)",lh])}
     if(IM.tech&&IM.tech.length)D.after=["Technical notes",`<div class="card"><ul class="xi">${IM.tech.map(t=>"<li>"+t+"</li>").join("")}</ul></div>`];
     if(R.rep){const sv=rp,nmr={ans:"Answer report",sen:"Sensitivity report",lim:"Limits report"};R.rep.warn.forEach(w=>D.sections.push(["Note",`<div class="card">${w}</div>`]));
       ["ans","sen","lim"].forEach(k=>{rp=k;try{secs().forEach(sc=>D.sections.push([nmr[k]+": "+sc.t,tbl(sc.h,sc.r.map(r=>({c:r})))]))}catch(e){}});rp=sv}
@@ -1556,20 +1659,20 @@ function xpData(){const v=($(".v.on")||{}).id,D={sections:[]},need={err:"Solve t
   if(v==="v-tr"){const sub_=T.sub,r=xpClone("#trRes");if(!r)return need;const f=fmt;
     if(sub_==="tp"){const q=tpData();put("Transportation","Transportation problem",interpTp(),tbl(["",...q.cl,"Supply"],[...q.c.map((row,i)=>({c:[esc(q.rl[i]),...row.map(f),f(q.s[i])]})),{cls:"hl",c:["Demand",...q.d.map(f),""]}])+`<div class="preview">Unit costs; supply and demand totals ${f(q.S)} and ${f(q.D)}${q.dummy?" (a dummy "+(q.dummy==="col"?"destination":"source")+" balances them)":""}.</div>`)}
     else if(sub_==="as"){const a=T.as;put("Assignment","Assignment problem (Hungarian method)",interpAs(),tbl([a.goal==="max"?"Profit":"Cost",...a.c.map((_,j)=>esc(an("cn",j)))],a.c.map((row,i)=>({c:[esc(an("rn",i)),...row.map(x=>f(num(x)))]}))))}
-    else{const N=T.ts.nodes,nm=k=>esc(N[k].nm||"N"+(k+1));put("Transshipment","Transshipment problem",interpTs(),tbl(["Node","Net supply","Role"],N.map((x,k)=>({c:[nm(k),f(num(x.b)),nodeType(num(x.b))]})))+tbl(["Route","Unit cost","Capacity"],T.ts.arcs.map(a=>({c:[nm(a.f)+" → "+nm(a.t),f(num(a.c)),num(a.u)>0?f(num(a.u)):"unlimited"]}))))}
+    else{const N=T.ts.nodes,nm=k=>esc(N[k].nm||"N"+(k+1));put("Transshipment","Transshipment problem",interpTs(),tbl(["Node","Supply","Demand","Kind"],N.map((x,k)=>({c:[nm(k),f(num(x.s)),f(num(x.d)),nodeType(num(x.s),num(x.d),x.ts)]})))+tbl(["Route",T.ts.goal==="max"?"Unit profit":"Unit cost","Capacity","Wastage %","Conversion"],T.ts.arcs.map(a=>({c:[nm(a.f)+" → "+nm(a.t),f(num(a.c)),num(a.u)>0?f(num(a.u)):"unlimited",f(num(a.w||0)),f(String(a.k==null?1:a.k).trim()===""?1:num(a.k))]}))))}
     D.sections.push(["Results",r]);return D}
   if(v==="v-nw"){const r=xpClone("#nwRes");if(!r)return need;const E=nwE(),k=NW.sub,wl=k==="mst"?"Length":k==="sp"?"Distance":"Capacity";
     put("Network model",k==="mst"?"Minimum spanning tree":k==="sp"?"Shortest path":"Maximum flow",interpNw(),tbl(["Edge","Type",wl],E.map((e,i)=>({c:[esc(nl(e.a))+" – "+esc(nl(e.b)),e.d?"directed":"undirected",fmt(e.w)]})))+(k==="mst"?"":`<div class="preview">${k==="sp"?"From":"Source"} ${esc(nl(NW.src))} to ${esc(nl(NW.snk))}.</div>`));D.sections.push(["Results",r]);return D}
   if(v==="v-pj"){const r=xpClone("#pjRes");if(!r)return need;const pert=PJ.mode==="pert";
     put("Project management",pert?"PERT analysis":"CPM analysis",interpPj(),tbl(pert?["Activity","Predecessors","a","m","b"]:["Activity","Predecessors","Duration"],PJ.acts.map(x=>({c:pert?[esc(x.id),esc(x.pred||"—"),fmt(num(x.a)),fmt(num(x.m)),fmt(num(x.b))]:[esc(x.id),esc(x.pred||"—"),fmt(num(x.d))]}))));D.sections.push(["Results",r]);return D}
   if(v==="v-gm"){const r=xpClone("#gmRes");if(!r)return need;const rn=i=>esc((GM.rn&&GM.rn[i])||"R"+(i+1)),cn=j=>esc((GM.cn&&GM.cn[j])||"C"+(j+1));
-    put("Game theory","Two-person zero-sum game",interpGm(),tbl(["Row \\ Column",...GM.A[0].map((_,j)=>cn(j))],GM.A.map((row,i)=>({c:[rn(i),...row.map(x=>fmt(num(x)))]})))+'<div class="preview">Payoffs to the row player (maximizer).</div>');D.sections.push(["Results",r]);return D}
+    put("Game theory","Two-person zero-sum game",interpGm(),tbl([esc(gmPlayers()[0])+" \\ "+esc(gmPlayers()[1]),...GM.A[0].map((_,j)=>cn(j))],GM.A.map((row,i)=>({c:[rn(i),...row.map(x=>fmt(num(x)))]})))+`<div class="preview">Payoffs to ${esc(gmPlayers()[0])} (maximizer); ${esc(gmPlayers()[1])} minimizes.</div>`);D.sections.push(["Results",r]);return D}
   return{err:"Open a module (Model, Graph, Transport, Network, Project or Game) to export it."}}
 function xpBuild(){const D=xpData();if(D.err){toast(D.err);return null}
   const date=new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}),slug=D.title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
   const xp=document.createElement("div");xp.className="xp";
   xp.innerHTML=`<div class="xh"><div class="k">OR Solver · ${esc(D.mod)}</div><h1>${esc(D.title)}</h1><div class="d">${date}</div></div><div class="xb">${D.tiles&&D.tiles.length?`<div class="tiles">${D.tiles.map(t=>`<div class="tile"><b>${esc(String(t[1]))}</b><span>${esc(t[0])}</span></div>`).join("")}</div>`:""}
-   <h2>Problem</h2>${D.problem}${D.sections.filter(s=>s[1]).map(s=>`<h2>${s[0]}</h2>${s[1]}`).join("")}${D.lines.length?`<h2>Interpretation</h2><div class="card"><ul class="xi">${D.lines.map(l=>`<li>${l}</li>`).join("")}</ul></div>`:""}${D.after?`<h2>${D.after[0]}</h2>${D.after[1]}`:""}</div>
+   <h2>Problem</h2>${D.problem}${D.sections.filter(s=>s[1]).map(s=>`<h2>${s[0]}</h2>${s[1]}`).join("")}${D.lines.length&&!D.sections.some(x=>/What this means/.test(x[1]||""))?`<h2>Interpretation</h2><div class="card"><ul class="xi">${D.lines.map(l=>`<li>${l}</li>`).join("")}</ul></div>`:""}${D.after?`<h2>${D.after[0]}</h2>${D.after[1]}`:""}</div>
    <div class="xf"><span>Generated by OR Solver · works offline</span><span>${date}</span></div>`;
   return{xp,slug,date}}
 function xpMount(xp){const w=document.createElement("div");w.id="xpwrap";w.innerHTML=`<style>${XP_CSS}</style>`;w.appendChild(xp);document.body.appendChild(w);return w}
@@ -1596,18 +1699,86 @@ function pdfFromCanvas(cv){const PW=595,PH=842,M=28,sc=(PW-2*M)/cv.width,sh=Math
   for(let y=0;y<cv.height;y+=sh){const h=Math.min(sh,cv.height-y),t=document.createElement("canvas");t.width=cv.width;t.height=h;const c=t.getContext("2d");c.fillStyle="#fff";c.fillRect(0,0,t.width,h);c.drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);
     const bin=atob(t.toDataURL("image/jpeg",.9).split(",")[1]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);pages.push({u,w:t.width,h,ph:h*sc})}
   return pdfBuild(pages,PW,PH,M)}
-async function xpRun(kind){const B=xpBuild();if(!B)return;const{xp,slug}=B,stamp=new Date().toISOString().slice(0,10),base=`or-solver-${slug}-${stamp}`;
-  if(kind==="md"||kind==="copy"){const t=xpMd(xp);if(kind==="copy")return copyTxt(t);xpSave(new Blob([t],{type:"text/markdown"}),base+".md");return toast("Saved "+base+".md")}
-  if(kind==="html"){xpSave(new Blob([`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(slug)}</title><style>body{margin:0;background:#ece8dd;padding:16px}.xp{margin:0 auto;box-shadow:0 2px 14px rgba(0,0,0,.15)}${XP_CSS}</style></head><body>${xp.outerHTML}</body></html>`],{type:"text/html"}),base+".html");return toast("Saved "+base+".html")}
+/* ---------- Phase 29: themed export, page breaks that never cut tables ---------- */
+const XPK=["bg","card","tx","mut","bd","pri","pri2","onpri","ok","bad","warn","inp"];
+const XP_PRINT={bg:"#ffffff",card:"#ffffff",tx:"#1f1d19",mut:"#5f5a50",bd:"#d8d2c3",pri:"#9a3b16",pri2:"#f4e9df",onpri:"#ffffff",ok:"#2f6f45",bad:"#a3301f",warn:"#7f5806",inp:"#faf8f3"};
+function hxNorm(c){c=String(c||"").trim();let m=c.match(/^#([0-9a-f]{3})$/i);if(m)return"#"+m[1].split("").map(x=>x+x).join("");if(/^#[0-9a-f]{6}$/i.test(c))return c.toLowerCase();m=c.match(/^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/i);if(m)return"#"+[m[1],m[2],m[3]].map(v=>(+v).toString(16).padStart(2,"0")).join("");return null}
+function hxMix(a,b,t){const A=hxNorm(a)||"#ffffff",B=hxNorm(b)||"#ffffff",p=i=>parseInt(A.slice(i,i+2),16),q=i=>parseInt(B.slice(i,i+2),16);return"#"+[1,3,5].map(i=>Math.round(p(i)*(1-t)+q(i)*t).toString(16).padStart(2,"0")).join("")}
+function xpTheme(){if((S.set.xpStyle||"theme")==="print")return Object.assign({},XP_PRINT,{dark:false});const cs=getComputedStyle(document.documentElement),o={};
+  XPK.forEach(k=>{o[k]=hxNorm(cs.getPropertyValue("--"+k))||XP_PRINT[k]});o.dark=(document.documentElement.dataset.theme==="dark");
+  if((S.set.pal||"rust")==="glass")o.glass=1;return o}
+function xpCss(t){const soft=(c,k)=>hxMix(t.card,c,k),row=hxMix(t.card,t.bd,.45),hd=t.glass?`linear-gradient(120deg,${t.pri},${hxMix(t.pri,"#c026d3",.45)})`:t.pri;
+  return`.xp{--bg:${t.bg};--card:${t.card};--tx:${t.tx};--mut:${t.mut};--bd:${t.bd};--pri:${t.pri};--pri2:${t.pri2};--ok:${t.ok};--bad:${t.bad};--warn:${t.warn};--inp:${t.inp};width:820px;max-width:100%;box-sizing:border-box;background:${t.bg};color:${t.tx};font:15px/1.5 "Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.xp *{box-sizing:border-box}.xp .xh{background:${hd};color:${t.onpri};padding:28px 34px 22px;border-radius:${t.glass?"0 0 22px 22px":"0"}}
+.xp .xh .k{font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.xp .xh h1{font:600 30px/1.2 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;margin:10px 0 4px;color:${t.onpri}}.xp .xh .d{font-size:13px;opacity:.9}
+.xp .xb{padding:6px 34px 18px}
+.xp h2{font:600 18px/1.3 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;margin:26px 0 10px;padding:0 0 6px;border-bottom:2px solid ${t.pri};color:${t.tx};text-transform:none;letter-spacing:0}
+.xp h3{font:600 15px/1.3 inherit;margin:14px 0 6px;color:${t.tx}}
+.xp .tiles{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 2px}
+.xp .tile{flex:1 1 150px;border:1px solid ${t.bd};border-left:4px solid ${t.pri};border-radius:${t.glass?14:6}px;padding:10px 14px;background:${t.pri2}}
+.xp .tile b{display:block;font:600 24px/1.25 "Iowan Old Style",Palatino,Georgia,serif;color:${t.tx}}.xp .tile span{font:600 10.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:${t.mut}}
+.xp pre.pb{background:${t.inp};border:1px solid ${t.bd};border-radius:${t.glass?14:6}px;padding:14px 18px;font:14px/1.7 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;margin:0;color:${t.tx}}
+.xp .card{border:1px solid ${t.bd};border-radius:${t.glass?16:8}px;padding:12px 14px;margin:0 0 12px;background:${t.card};color:${t.tx}}
+.xp table{width:100%;border-collapse:collapse;font-size:13.5px;margin:4px 0;color:${t.tx}}
+.xp th{font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:${t.mut};text-align:right;padding:7px 8px;border-bottom:2px solid ${t.bd};background:${t.card}}
+.xp td{padding:7px 8px;border-bottom:1px solid ${row};text-align:right;font-variant-numeric:tabular-nums;font-family:inherit}.xp th.t,.xp td.t{text-align:left}
+.xp tr.hl td,.xp td.hl{background:${t.pri2};font-weight:700}.xp tr.crit td{background:${soft(t.bad,.16)};font-weight:700}
+.xp .badge,.xp .tag{display:inline-block;font:600 11px ui-monospace,Menlo,monospace;padding:2px 8px;border-radius:${t.glass?10:3}px;background:${t.pri2};color:${t.pri}}
+.xp .state{display:inline-block;border:1.5px solid;border-radius:4px;padding:1px 8px;font:600 12px ui-monospace,Menlo,monospace}.xp .state.bind{border-color:${t.ok};color:${t.ok}}.xp .state.loose{border-color:${t.warn};color:${t.warn}}.xp .state.viol{border-color:${t.bad};color:${t.bad}}
+.xp .b-ok{background:${soft(t.ok,.16)};color:${t.ok}}.xp .b-bad{background:${soft(t.bad,.16)};color:${t.bad}}.xp .b-warn{background:${soft(t.warn,.18)};color:${t.warn}}.xp .b-mut{background:${soft(t.mut,.14)};color:${t.mut}}
+.xp .z{font:600 34px/1.2 "Iowan Old Style",Palatino,Georgia,serif;color:${t.tx};margin-top:6px}
+.xp .preview,.xp small{font-size:12.5px;color:${t.mut};font-family:inherit}.xp ul.how,.xp ul.xi,.xp ol.how{margin:0;padding-left:20px}.xp ul.xi li,.xp ul.how li,.xp ol.how li{margin:7px 0}
+.xp img.xc{max-width:100%;border:1px solid ${t.bd};border-radius:${t.glass?14:6}px;display:block;margin:4px 0}.xp .scroll{overflow:visible}.xp .cv{background:${soft(t.warn,.16)}}
+.xp .note{border-left:4px solid ${t.warn}}.xp .narr{border-left:4px solid ${t.pri}}
+.xp .lpf .lpe{font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace}.xp .lpf .lpr{display:flex;flex-wrap:wrap;gap:2px 14px;padding:3px 0;border-bottom:1px dashed ${t.bd}}.xp .lpf .lpl{font-size:11.5px;color:${t.mut};margin-left:auto}.xp .lpf .lpg{font-weight:700;font-size:13px;margin:10px 0 2px}.xp .lpf .lpv{margin:4px 0;padding-left:18px}.xp .lpf .st{padding-top:8px;border-top:1px solid ${t.bd};font:700 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:${t.pri};margin:12px 0 4px}
+.xp .lbl{display:inline-block;padding:1px 5px;margin:1px 2px;border-radius:5px;font:12px ui-monospace,Menlo,monospace}.xp .lbl.kp{font-weight:800}.xp .lbl.xo{text-decoration:line-through;color:${t.mut}}.xp .lbl.nw{background:${t.pri2}}
+.xp ol.gsteps{list-style:none;padding-left:0;margin:0}.xp ol.gsteps>li{padding:8px 0;border-bottom:1px dashed ${t.bd}}.xp ol.gsteps>li>b{display:block;color:${t.pri};margin-bottom:3px}.xp table.gmini{width:auto}.xp table.gmini th,.xp table.gmini td{border:1px solid ${t.bd};text-align:center;padding:4px 12px}
+.xp summary{display:block;list-style:none;font-weight:700;margin:4px 0 6px}.xp summary::-webkit-details-marker{display:none}.xp details{display:block}
+.xp .xf{border-top:1px solid ${t.bd};margin:6px 34px 0;padding:12px 0 24px;font:11.5px ui-monospace,Menlo,monospace;color:${t.mut};display:flex;justify-content:space-between}
+${t.glass?`.xp,.xp h1,.xp h2,.xp h3,.xp .tile b,.xp .z,.xp .xh h1{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif!important;letter-spacing:-.01em}.xp th,.xp .tile span,.xp .xh .k,.xp .badge,.xp .tag,.xp .state,.xp .xf,.xp .lpf .st{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important}.xp h2{border-bottom:0;font-size:20px;font-weight:700}.xp .card,.xp .tile{border:0;box-shadow:0 0 0 1px ${t.bd}}`:""}
+@media print{.xp tr,.xp li,.xp img,.xp .tile,.xp pre,.xp .z{break-inside:avoid;page-break-inside:avoid}.xp h2,.xp h3{break-after:avoid;page-break-after:avoid}.xp thead{display:table-header-group}.xp .card{break-inside:auto}}`}
+/* every table gets a real <thead> so printing repeats the header and the PDF can copy it */
+function xpTheads(root){root.querySelectorAll("table").forEach(tb=>{if(tb.tHead)return;const r=tb.rows[0];if(!r||!r.querySelector("th"))return;const th=document.createElement("thead");th.appendChild(r);tb.insertBefore(th,tb.firstChild)})}
+/* safe places to cut the long canvas into pages */
+function xpLayout(xp){const top=xp.getBoundingClientRect().top,R=e=>{const r=e.getBoundingClientRect();return[r.top-top,r.bottom-top]},zones=[],tabs=[],keep=[];
+  const atomic=xp.querySelectorAll(".xh,tr,li,img,.tile,h2,h3,.preview,.z,.badge,summary,.lpf>div,pre.pb,.state,b,.st");
+  atomic.forEach(e=>{const[a,b]=R(e);if(b-a>1)zones.push([a,b])});
+  xp.querySelectorAll(".xb *").forEach(e=>{if(e.closest("table"))return;for(const c of e.childNodes)if(c.nodeType===3&&c.textContent.trim()){const[a,b]=R(e);if(b-a>1&&b-a<900)zones.push([a,b]);break}});
+  xp.querySelectorAll(".xb h2,.xb h3").forEach(h=>{const[a,b]=R(h);let nx=h.nextElementSibling;const nb=nx?Math.min(R(nx)[1],b+140):b+40;keep.push([a,nb])});
+  xp.querySelectorAll("table").forEach(tb=>{const[a,b]=R(tb),th=tb.tHead?R(tb.tHead):null;tabs.push({a,b,h:th})});
+  const cand=new Set();xp.querySelectorAll(".xb *").forEach(e=>{const[a,b]=R(e);cand.add(Math.round(a));cand.add(Math.round(b))});
+  return{zones,keep,tabs,cand:[...cand].sort((x,y)=>x-y),H:xp.offsetHeight}}
+function xpCuts(L,pageH){const bad=y=>L.zones.some(z=>y>z[0]+1&&y<z[1]-1)||L.keep.some(z=>y>z[0]+1&&y<z[1]-1),badLoose=y=>L.zones.some(z=>y>z[0]+1&&y<z[1]-1),
+    tableAt=y=>L.tabs.find(t=>y>t.a+1&&y<t.b-1&&t.h&&y>t.h[1]-1),pages=[];let y=0,guard=0;
+  while(y<L.H-2&&guard++<400){const hdr=pages.length&&pages[pages.length-1].carry?pages[pages.length-1].carry:null,room=pageH-(hdr?hdr[1]-hdr[0]:0),lim=y+room;
+    if(lim>=L.H){pages.push({y0:y,y1:L.H,hdr});break}
+    let cut=null;for(let i=L.cand.length-1;i>=0;i--){const c=L.cand[i];if(c>lim)continue;if(c<=y+room*.45)break;if(!bad(c)){cut=c;break}}
+    if(cut==null)for(let i=L.cand.length-1;i>=0;i--){const c=L.cand[i];if(c>lim)continue;if(c<=y+room*.2)break;if(!badLoose(c)){cut=c;break}}
+    if(cut==null)cut=Math.floor(lim);
+    const tb=tableAt(cut);pages.push({y0:y,y1:cut,hdr,carry:tb?tb.h:null});y=cut}
+  return pages}
+function xpPdf(cv,xp,t,scale){const PW=595,PH=842,M=30,FT=18,k=cv.width/(PW-2*M),pageCss=(PH-2*M-FT)*k/scale,L=xpLayout(xp),cuts=xpCuts(L,pageCss),pages=[],n=cuts.length;
+  cuts.forEach((c,i)=>{const pc=document.createElement("canvas");pc.width=Math.round(PW*k);pc.height=Math.round(PH*k);const g=pc.getContext("2d");g.fillStyle=t.bg;g.fillRect(0,0,pc.width,pc.height);
+    let dy=Math.round(M*k);if(c.hdr){const h0=Math.round(c.hdr[0]*scale),hh=Math.round((c.hdr[1]-c.hdr[0])*scale);g.drawImage(cv,0,h0,cv.width,hh,Math.round(M*k),dy,cv.width,hh);dy+=hh}
+    const s0=Math.round(c.y0*scale),sh=Math.max(1,Math.round((c.y1-c.y0)*scale));g.drawImage(cv,0,s0,cv.width,sh,Math.round(M*k),dy,cv.width,sh);
+    g.fillStyle=t.mut;g.font=`${Math.round(9*k)}px ui-monospace,Menlo,monospace`;g.textAlign="right";g.fillText(`Page ${i+1} of ${n}`,Math.round((PW-M)*k),Math.round((PH-M/2)*k));g.textAlign="left";g.fillText("OR Solver",Math.round(M*k),Math.round((PH-M/2)*k));
+    const bin=atob(pc.toDataURL("image/jpeg",.9).split(",")[1]),u=new Uint8Array(bin.length);for(let j=0;j<bin.length;j++)u[j]=bin.charCodeAt(j);pages.push({u,w:pc.width,h:pc.height,ph:PH})});
+  return pdfBuild(pages,PW,PH,0)}
+async function xpRun(kind){const B=xpBuild();if(!B)return;const{xp,slug}=B,stamp=new Date().toISOString().slice(0,10),base=`or-solver-${slug}-${stamp}`,t=xpTheme(),css=xpCss(t);xpTheads(xp);
+  if(kind==="md"||kind==="copy"){const tx=xpMd(xp);if(kind==="copy")return copyTxt(tx);xpSave(new Blob([tx],{type:"text/markdown"}),base+".md");return toast("Saved "+base+".md")}
+  if(kind==="html"){xpSave(new Blob([`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(slug)}</title><style>body{margin:0;background:${hxMix(t.bg,t.tx,.06)};padding:16px}.xp{margin:0 auto;box-shadow:0 2px 14px rgba(0,0,0,.18)}${css}</style></head><body>${xp.outerHTML}</body></html>`],{type:"text/html"}),base+".html");return toast("Saved "+base+".html")}
   if(kind==="print"){const f=document.createElement("iframe");f.setAttribute("aria-hidden","true");f.style.cssText="position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0";document.body.appendChild(f);const d=f.contentDocument;d.open();
-    d.write(`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(base)}</title><style>body{margin:0}${XP_CSS}.xp{width:auto!important;max-width:none!important}@page{margin:12mm}</style></head><body>${xp.outerHTML}</body></html>`);d.close();
-    setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast("Printing is not available here. Use Save PDF instead.")}},400);setTimeout(()=>f.remove(),180000);return}
-  const w=xpMount(xp),pdf=kind==="pdf";
+    d.write(`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(base)}</title><style>html,body{margin:0;background:${t.bg}}${css}.xp{width:auto!important;max-width:none!important}@page{margin:12mm}</style></head><body>${xp.outerHTML}</body></html>`);d.close();
+    setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast("Printing is not available here. Use PDF file instead.")}},400);setTimeout(()=>f.remove(),180000);return}
+  const w=document.createElement("div");w.id="xpwrap";w.innerHTML=`<style>${css}</style>`;w.appendChild(xp);document.body.appendChild(w);const pdf=kind==="pdf";
   try{toast(pdf?"Building the PDF…":"Preparing image…");await xpH2C();await new Promise(r=>setTimeout(r,80));
-    const h=xp.offsetHeight||2000,scale=Math.max(1,Math.min(pdf?1.6:2,14000/h)),cv=await html2canvas(xp,{scale,backgroundColor:"#ffffff",useCORS:true,logging:false,windowWidth:860});
-    if(pdf){xpSave(pdfFromCanvas(cv),base+".pdf");toast("Saved "+base+".pdf")}
+    const h=xp.offsetHeight||2000,scale=Math.max(1,Math.min(pdf?1.6:2,14000/h)),
+      cv=await html2canvas(xp,{scale,backgroundColor:t.bg,useCORS:true,logging:false,windowWidth:860,onclone:doc=>{const r=doc.documentElement;r.setAttribute("data-pal","xp");r.removeAttribute("style");doc.querySelectorAll("svg filter").forEach(f=>f.remove())}});
+    if(pdf){xpSave(xpPdf(cv,xp,t,scale),base+".pdf");toast("Saved "+base+".pdf")}
     else{const mime=kind==="jpg"?"image/jpeg":"image/png";await new Promise(ok=>cv.toBlob(b=>{xpSave(b,base+(kind==="jpg"?".jpg":".png"));ok()},mime,.93));toast("Saved "+base+(kind==="jpg"?".jpg":".png"))}
-  }catch(e){toast(e.message||"Export failed")}finally{w.remove()}}
+  }catch(e){console.error(e);toast("Export failed: "+(e.message||e))}finally{w.remove()}}
+
 $("#xpBtn").onclick=()=>sheet("Export report",`<div class="preview" style="margin:0 0 10px">Exports the problem, results, reports and a plain-language interpretation for the module you are viewing.</div>`+
   [["pdf","PDF file","Builds a PDF and downloads it straight to your device."],["print","Print…","Opens the print dialog if your browser allows it."],["png","PNG image","Sharp picture of the whole report."],["jpg","JPG image","Smaller file, good for chat apps."],["html","Web page (.html)","Opens in any browser with tables intact."],["md","Markdown (.md)","Plain text with tables for notes and docs."],["copy","Copy as text","Paste into a message or document."]].map(x=>`<button class="btn mig" data-xp="${x[0]}"><b>${x[1]}</b><small>${x[2]}</small></button>`).join(""));
 $("#shB").addEventListener("click",e=>{const b=e.target.closest("[data-xp]");if(!b)return;$("#sheet").classList.remove("on");xpRun(b.dataset.xp)});
@@ -1631,7 +1802,8 @@ function drawBnav(){const nb=$("#bnav");if(!nb)return;const m=curMod(),M=MODS.fi
   nb.style.display=tabs.length?"":"none";nb.innerHTML=tabs.map(t=>`<button data-m="${t.k}" class="${t.on?"on":""}">${sv(t.i)}${t.l}</button>`).join("");layoutPad()}
 function syncBar(){const m=MODS.find(x=>x.id===curMod()),h=$("#hSub");if(h)h.textContent=(m?m.name:"Solver")+(navigator.onLine?"":" · offline");
   const sbt=$("#setBtn");if(sbt)sbt.classList.toggle("on",curMod()==="set");const sb=$("#solveBtn");if(sb)sb.style.display=(curMod()==="set"||curView()==="graph")?"none":"";drawBnav()}
-function setSub(m,v){SUBV[m]=v;const el=$("#v-"+m);el.classList.toggle("sub-res",v==="res");el.classList.toggle("sub-in",v==="in");drawBnav();scrollTo(0,0)}
+function setSub(m,v){SUBV[m]=v;const el=$("#v-"+m);el.classList.toggle("sub-res",v==="res");el.classList.toggle("sub-in",v==="in");drawBnav();scrollTo(0,0);modRedraw(m)}
+function modRedraw(m){setTimeout(()=>{try{if(m==="tr"&&typeof trDrawPicture==="function")trDrawPicture();if(m==="nw"&&typeof nwRedraw==="function")nwRedraw(true);if(m==="pj"&&typeof pjDrawDiagram==="function")pjDrawDiagram();if(m==="gm"&&typeof gmDraw==="function")gmDraw();if(typeof vgRefresh==="function")vgRefresh()}catch(e){}},30)}
 ["tr","nw","pj","gm"].forEach(m=>{$("#v-"+m).classList.add("sub-in");$("#v-"+m).addEventListener("click",e=>{if(e.target.closest("[data-ta=solve]")){setTimeout(()=>{const r=$("#"+RESID[m]);if(r&&r.innerHTML.trim())setSub(m,"res")},0)}})});
 $("#bnav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.m;if(k.startsWith("v:"))goTab(k.slice(2));else setSub(curMod(),k.slice(2))});
 function headSolve(){const m=curMod();if(m==="lp")solve();else{const b=document.querySelector("#v-"+m+" [data-ta=solve]");if(b)b.click()}}
@@ -1692,7 +1864,7 @@ $("#res").addEventListener("click",e=>{const b=e.target.closest("[data-wi]");if(
 const PALS=[["rust","Rust"],["ocean","Ocean"],["forest","Forest"],["berry","Berry"],["sunset","Sunset"],["graphite","Graphite"],["mint","Mint"],["coral","Coral"],["lavender","Lavender"],["mocha","Mocha"],["midnight","Midnight"],["glass","Glass"],["custom","Custom"]],PAL_A={rust:["#9a3b16","#e0a14b"],ocean:["#0b6a8f","#5cc0e8"],forest:["#276f2c","#7ad08a"],berry:["#a3245f","#f27aa8"],sunset:["#b04400","#ffb454"],graphite:["#2b4c8c","#8fb0f5"],mint:["#0b705d","#5fd6b8"],coral:["#b53a0a","#ff8f70"],lavender:["#5b3fb0","#b9a4ff"],mocha:["#7a4a2a","#e0b080"],midnight:["#2447b8","#7fa2ff"],glass:["#1f5fd6","#8ab4ff"],custom:["#2f6fb5","#2f6fb5"]};
 function renderPal(){renderPal2()}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-pal]");if(!b)return;S.set.pal=b.dataset.pal;applyLook();save();renderPal()});
-var PREVV="model";$("#setBtn").onclick=()=>{if(curView()==="settings")goTab(PREVV||"model");else{PREVV=curView();goTab("settings")}};renderPal();
+var PREVV="model";$("#setBtn").onclick=()=>{if(curView()==="settings")goTab(PREVV||"model");else{PREVV=curView();goTab("settings")}};try{renderPal()}catch(e){}
 
 /* ---------- Phase 13: natural-language input, saved problems, tooltips ---------- */
 /*NAT*/
@@ -1814,7 +1986,7 @@ function makePal(acc,tint,mode){const[h,s0]=hex2hsl(acc),t=tint/100,sat=Math.max
   let L=Math.max(55,hex2hsl(acc)[2]);pri=hsl2hex(h,sat,L);for(let i=0;i<70&&(crF(pri,card)<4.7||crF(pri,pri2)<4.5);i++){L=Math.min(95,L+1.4);pri=hsl2hex(h,sat,L)}
   return{bg,card,tx,mut,bd,bs,pri,pri2,onpri:on(pri),ok:"#7bb58a",bad:"#f2907f",warn:"#e3b45c",inp}}
 const CC_KEYS=["bg","card","tx","mut","bd","bs","pri","pri2","onpri","ok","bad","warn","inp"];
-function applyCustom(mode){const r=document.documentElement.style;if(S.set.pal!=="custom"){CC_KEYS.forEach(k=>r.removeProperty("--"+k));return}const c=S.set.cc||{acc:"#2f6fb5",tint:50},P=makePal(c.acc,c.tint,mode||document.documentElement.dataset.theme||"light");CC_KEYS.forEach(k=>r.setProperty("--"+k,P[k]))}
+function applyCustom(mode){const r=document.documentElement.style;if(S.set.pal!=="custom"){CC_KEYS.forEach(k=>r.removeProperty("--"+k));return}try{const c=S.set.cc||{acc:"#2f6fb5",tint:50},P=makePal(c.acc,c.tint,mode||document.documentElement.dataset.theme||"light");CC_KEYS.forEach(k=>r.setProperty("--"+k,P[k]))}catch(e){/* colour helpers not ready yet during start-up; applyLook runs again below */}}
 function renderPal2(){const e=$("#palRow");if(!e)return;const cur=S.set.pal||"rust",cc=S.set.cc||{acc:"#2f6fb5",tint:50};
   e.innerHTML=PALS.map(p=>{const a=p[0]==="custom"?[cc.acc,cc.acc]:PAL_A[p[0]];return`<button class="pal ${cur===p[0]?"on":""}" data-pal="${p[0]}" style="--a:${a[0]};--b:${a[1]}"><i></i>${p[1]}</button>`}).join("");
   const b=$("#ccBox");if(!b)return;if(cur!=="custom"){b.innerHTML="";return}
@@ -1822,7 +1994,8 @@ function renderPal2(){const e=$("#palRow");if(!e)return;const cur=S.set.pal||"ru
   b.innerHTML=`<div class="ccrow"><label class="ccl">Accent colour<input type="color" id="ccAcc" value="${cc.acc}"></label><label class="ccl">Background tint<input type="range" id="ccTint" min="0" max="100" value="${cc.tint}"></label></div>
    <div class="preview" id="ccInfo">${worst>=4.5?"Contrast check passed":"Contrast adjusted"} (lowest ratio ${worst.toFixed(1)}:1). Text and buttons are re-tuned automatically so they stay readable in both light and dark mode.</div>`}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-pal]");if(!b)return;S.set.pal=b.dataset.pal;if(S.set.pal==="custom"&&!S.set.cc)S.set.cc={acc:"#2f6fb5",tint:50};applyLook();save();renderPal2()});
-document.addEventListener("input",e=>{if(e.target.id==="ccAcc"||e.target.id==="ccTint"){S.set.cc={acc:$("#ccAcc").value,tint:+$("#ccTint").value};applyCustom();const P=makePal(S.set.cc.acc,S.set.cc.tint,document.documentElement.dataset.theme||"light");$("#ccInfo").textContent=`Contrast ratios: accent ${crF(P.pri,P.card).toFixed(1)}:1, buttons ${crF(P.onpri,P.pri).toFixed(1)}:1, text ${crF(P.tx,P.bg).toFixed(1)}:1.`;save()}});
+["input","change"].forEach(evn=>document.addEventListener(evn,e=>{if(e.target.id==="ccAcc"||e.target.id==="ccTint"){S.set.cc={acc:$("#ccAcc").value,tint:+$("#ccTint").value};applyCustom();const P=makePal(S.set.cc.acc,S.set.cc.tint,document.documentElement.dataset.theme||"light");$("#ccInfo").textContent=`Contrast ratios: accent ${crF(P.pri,P.card).toFixed(1)}:1, buttons ${crF(P.onpri,P.pri).toFixed(1)}:1, text ${crF(P.tx,P.bg).toFixed(1)}:1.`;save()}}));
+try{applyLook();renderPal2()}catch(e){}
 /* settings: numbers, label, density, tips */
 const CURS=["","$","€","£","¥","₹","৳","₩","₱","₫","฿","R$","CHF","kr"],THOU=[["","None"],[",","Comma  1,234"],["\u202f","Space  1 234"],["'","Apostrophe  1'234"],[".","Period  1.234"]],ZLS=["Z","Profit","Cost","Revenue","Total cost","Contribution"];
 function renderSetX(){const e=$("#setX");if(!e)return;const st=S.set,curC=CURS.includes(st.cur||"")?st.cur||"":"__c",zC=ZLS.includes(st.zlab||"Z")?st.zlab||"Z":"__c";
@@ -1838,12 +2011,13 @@ function renderSetX(){const e=$("#setX");if(!e)return;const st=S.set,curC=CURS.i
    <div class="preview" id="sxPrev"></div></div>
   <h2>Comfort</h2><div class="card setgrid">
    <div><div class="sxl">Density</div><div class="seg"><button data-sxd="comfortable" class="${(st.density||"comfortable")==="comfortable"?"on":""}">Comfortable</button><button data-sxd="compact" class="${st.density==="compact"?"on":""}">Compact</button></div></div>
+   <label>PDF and image exports<select class="sl" data-sx="xpStyle">${opt("theme","Match the app theme",st.xpStyle||"theme")}${opt("print","Print-friendly (light, white paper)",st.xpStyle||"theme")}</select></label>
    <label class="row" style="align-items:center"><input type="checkbox" data-sx="tips" ${st.tips===false?"":"checked"}> <span>Show tooltips on hover and long-press</span></label>
    <div class="row"><button class="btn sm" data-sxa="reset">Reset all settings</button><button class="btn sm bad" data-sxa="delsaves">Delete all saved problems</button></div></div>`;sxPrev()}
 function sxPrev(){const e=$("#sxPrev");if(e)e.innerHTML=`Preview: <b>${fmtZ(1234567.891)}</b> · ${zl()} = <b>${fmtZ(-2500.5)}</b>`}
 document.addEventListener("change",e=>{const t=e.target,k=t.dataset&&t.dataset.sx;if(!k)return;const st=S.set;
   if(k==="cur"){st.cur=t.value==="__c"?(st.cur||""):t.value;renderSetX()}else if(k==="curc"){st.cur=t.value}else if(k==="curPos")st.curPos=t.value;else if(k==="thou")st.thou=t.value;else if(k==="decm")st.decm=t.value;
-  else if(k==="zlab"){st.zlab=t.value==="__c"?(st.zlab||""):t.value;renderSetX()}else if(k==="zlabc")st.zlab=t.value;else if(k==="tips")st.tips=t.checked;
+  else if(k==="zlab"){st.zlab=t.value==="__c"?(st.zlab||""):t.value;renderSetX()}else if(k==="zlabc")st.zlab=t.value;else if(k==="tips")st.tips=t.checked;else if(k==="xpStyle")st.xpStyle=t.value;
   save();sxPrev();if(lastRes){try{showResults();showReports()}catch(x){}}mpvUpdate()});
 document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.sx;if(k==="curc"||k==="zlabc"){S.set[k==="curc"?"cur":"zlab"]=e.target.value;sxPrev();save()}});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sxd],[data-sxa]");if(!b)return;
@@ -2086,7 +2260,7 @@ function vgLayout(kind,N,E,stored,o){o=o||{};const P=[];
   for(let k=0;k<N;k++)P.push(circ(k));return P}
 /* ---- painter: shared by every editor and by the Network result picture ---- */
 function vgCss(){const cs=getComputedStyle(document.documentElement),g=k=>cs.getPropertyValue(k).trim();return{ok:g("--ok")||"#16a34a",bad:g("--bad")||"#dc2626",warn:g("--warn")||"#d97706",pri:g("--pri")||"#c2410c",mut:g("--mut")||"#888",gold:"#f59e0b",tx:g("--tx")||"#222",bg:g("--card")||"#fff",bd:g("--bd")||"#ccc"}}
-function vgPaint(cv,sp){const w=cv.clientWidth||320,h=sp.h||Math.round(w*(S.set.view==="desktop"?.62:.95)),dpr=(typeof devicePixelRatio!=="undefined"&&devicePixelRatio)||1;
+function vgPaint(cv,sp){const w=cv.clientWidth||320,h=sp.h||Math.min(S.set.view==="desktop"?560:640,Math.round(w*(S.set.view==="desktop"?.62:.95))),dpr=(typeof devicePixelRatio!=="undefined"&&devicePixelRatio)||1;
   cv.width=w*dpr;cv.height=h*dpr;cv.style.height=h+"px";const x=cv.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);
   const C=vgCss(),m=Math.min(34,w/9),r0=sp.r||18,N=sp.nodes,E=sp.edges;x.fillStyle=C.bg;x.fillRect(0,0,w,h);
   const P=N.map(n=>[m+n.x*(w-2*m),m+n.y*(h-2*m)]),boxes=[],geo={P,paths:[],r:r0,w,h,m};
@@ -2146,7 +2320,8 @@ function vgBuild(key){const A=VGA[key],I={key,A,tool:"move",sel:null,from:null,g
   I.prop.addEventListener("input",e=>{const el=e.target,f=el.dataset.vgf;if(!f||!I.sel)return;const v=el.type==="checkbox"?el.checked:el.value;
     if(I.sel.k==="n")A.setNode(I.sel.id,f,v);else A.setEdge(I.sel.id,f,v);A.changed("value",f);vgRepaint(I,true)});
   I.prop.addEventListener("change",e=>{vgRepaint(I,true)});
-  I.prop.addEventListener("click",e=>{const b=e.target.closest("[data-vga]");if(!b||!I.sel)return;const a=b.dataset.vga;
+  I.prop.addEventListener("click",e=>{const sg=e.target.closest("[data-vgseg]");if(sg&&I.sel){if(I.sel.k==="n")A.setNode(I.sel.id,sg.dataset.vgseg,sg.dataset.v);else A.setEdge(I.sel.id,sg.dataset.vgseg,sg.dataset.v);A.changed("value",sg.dataset.vgseg);vgRepaint(I);vgProp(I);return}
+    const b=e.target.closest("[data-vga]");if(!b||!I.sel)return;const a=b.dataset.vga;
     if(a==="del"){if(I.sel.k==="n")A.delNode(I.sel.id);else A.delEdge(I.sel.id);I.sel=null;A.changed("struct");vgRepaint(I)}
     else if(a==="from"){I.tool="edge";I.from=I.sel.id;vgRepaint(I)}});
   return box}
@@ -2162,7 +2337,7 @@ function vgRepaint(I,light){if(!I||!I.cv)return;const A=I.A;if(!I.cv.isConnected
   if(!light||I.propFor!==JSON.stringify(I.sel))vgProp(I)}
 function vgProp(I){const A=I.A;I.propFor=JSON.stringify(I.sel);if(!I.sel){I.prop.innerHTML="";return}
   const F=I.sel.k==="n"?A.nodeFields(I.sel.id):A.edgeFields(I.sel.id);if(!F){I.prop.innerHTML="";return}
-  const fld=f=>f.type==="check"?`<label class="vgck"><input type="checkbox" data-vgf="${f.k}" ${f.val?"checked":""}> ${f.label}</label>`:`<div class="cell"><label>${f.label}</label><input class="tx" data-vgf="${f.k}" value="${esc(String(f.val==null?"":f.val))}" ${f.type==="num"?'inputmode="decimal" autocomplete="off"':'maxlength="16"'} ${f.ph?`placeholder="${esc(f.ph)}"`:""}></div>`;
+  const fld=f=>f.type==="seg"?`<div class="cell"><label>${f.label}</label><div class="seg vgseg">${f.opts.map(o=>`<button type="button" data-vgseg="${f.k}" data-v="${o[0]}" class="${f.val===o[0]?"on":""}">${o[1]}</button>`).join("")}</div></div>`:f.type==="check"?`<label class="vgck"><input type="checkbox" data-vgf="${f.k}" ${f.val?"checked":""}> ${f.label}</label>`:`<div class="cell"><label>${f.label}</label><input class="tx" data-vgf="${f.k}" value="${esc(String(f.val==null?"":f.val))}" ${f.type==="num"?'inputmode="decimal" autocomplete="off"':'maxlength="16"'} ${f.ph?`placeholder="${esc(f.ph)}"`:""}></div>`;
   I.prop.innerHTML=`<div class="vgphead"><b>${esc(F.title||"")}</b><span class="sp"></span>${I.sel.k==="n"&&A.canConnect!==false?'<button type="button" class="btn sm" data-vga="from">Connect from here</button>':""}<button type="button" class="btn sm bad" data-vga="del">Delete</button></div><div class="coefs vgfields">${F.fields.map(fld).join("")}</div>${F.note?`<div class="preview" style="font-family:inherit;font-size:12px">${F.note}</div>`:""}`}
 function vgRefresh(){Object.keys(VGI).forEach(k=>{const I=VGI[k];if(I.cv&&I.cv.isConnected&&I.cv.offsetParent!==null)vgRepaint(I)})}
 function vgMountSlots(root){(root||document).querySelectorAll(".vgslot").forEach(sl=>{const k=sl.dataset.vg;if(!VGA[k])return;const box=VGI[k]&&VGI[k].box||vgBuild(k);sl.replaceWith(box);vgRepaint(VGI[k])})}
@@ -2225,6 +2400,7 @@ window.__t=window.__t||{};Object.assign(window.__t,{exParse,lpSolve,vgLayout,vgP
 function nlDef(k){return k<26?String.fromCharCode(65+k):String.fromCharCode(65+k%26)+Math.floor(k/26)}
 NW.natDir=NW.natDir||"u";NW.pos=Array.isArray(NW.pos)?NW.pos:[];NW.nat=NW.nat||"";NW.exs=NW.exs&&typeof NW.exs==="object"?NW.exs:{};
 const nwEdgesLay=()=>NW.edges.map(e=>({a:e.a,b:e.b,dir:!!e.d}));
+function nwSetRole(k,role){if(role==="src"){if(NW.snk===k)NW.snk=NW.src;NW.src=k}else if(role==="snk"){if(NW.src===k)NW.src=NW.snk;NW.snk=k}if(NW.src===NW.snk)NW.snk=NW.src===NW.n-1?0:NW.n-1}
 function nwFreeze(){if(NW.lay==="free")return;const p=vgLayout(NW.lay||"circle",NW.n,nwEdgesLay(),NW.pos,{root:NW.sub!=="mst"?NW.src:0});NW.pos=p.map(q=>[q[0],q[1]]);NW.lay="free"}
 function nwSyncLists(){const b=$("#nwBody");if(!b)return;
   b.querySelectorAll("input.hn[data-nm^='nwn:']").forEach(el=>{const k=+el.dataset.nm.split(":")[1];if(document.activeElement!==el)el.value=(NW.nn&&NW.nn[k])||""});
@@ -2241,8 +2417,8 @@ VGA.nw={title:"Visual editor: draw nodes and arcs",kinds:[["node","Node"]],layou
     if(NW.nn)NW.nn.splice(k,1);NW.pos.splice(k,1);NW.n--;const fix=v=>v===k?0:v>k?v-1:v;NW.src=Math.min(fix(NW.src),NW.n-1);NW.snk=Math.min(fix(NW.snk),NW.n-1)},
   addEdge(a,b){if(a===b){toast("An arc needs two different nodes");return false}NW.edges.push({a,b,w:"1",d:NW.sub==="mf"?1:0});return{k:"e",id:NW.edges.length-1}},
   delEdge(i){NW.edges.splice(i,1)},
-  nodeFields(k){const f=[{k:"name",label:"Name",type:"text",val:nl(k)}];if(NW.sub!=="mst")f.push({k:"src",label:"Source",type:"check",val:NW.src===k},{k:"snk",label:"Sink",type:"check",val:NW.snk===k});return{title:"Node "+nl(k),fields:f}},
-  setNode(k,f,v){if(f==="name"){NW.nn=NW.nn||[];NW.nn[k]=String(v).trim()}else if(f==="src"&&v)NW.src=k;else if(f==="snk"&&v)NW.snk=k},
+  nodeFields(k){const f=[{k:"name",label:"Name",type:"text",val:nl(k)}];if(NW.sub!=="mst")f.push({k:"role",label:"Role",type:"seg",val:NW.src===k?"src":NW.snk===k?"snk":"",opts:[["src",NW.sub==="sp"?"Start":"Source"],["snk",NW.sub==="sp"?"End":"Sink"]]});return{title:"Node "+nl(k),fields:f}},
+  setNode(k,f,v){if(f==="name"){NW.nn=NW.nn||[];NW.nn[k]=String(v).trim()}else if(f==="role")nwSetRole(k,v)},
   edgeFields(i){const e=NW.edges[i];if(!e)return null;const wl=NW.sub==="mst"?"Length":NW.sub==="sp"?"Distance":"Capacity";return{title:nl(e.a)+(e.d?" → ":" – ")+nl(e.b),fields:[{k:"w",label:wl,type:"num",val:e.w},{k:"d",label:"One-way (directed)",type:"check",val:!!e.d},...(NW.sub==="mf"?[{k:"wa",label:"Wastage %",type:"num",val:e.wa||"0"},{k:"cv",label:"Conversion",type:"num",val:e.cv||"1"}]:[])],note:NW.sub==="mst"?"Spanning trees ignore directions.":""}},
   setEdge(i,f,v){const e=NW.edges[i];if(!e)return;if(f==="w")e.w=String(v).trim();else if(f==="d")e.d=v?1:0;else if(f==="wa"||f==="cv")e[f]=String(v).trim()||(f==="cv"?"1":"0")},
   changed(kind,f){if(kind==="struct"){nwKill();const r=$("#nwRes");nwRender();save();return}
@@ -2610,7 +2786,7 @@ function trGraph(k){const fl=TFLOW[k];
 function trStored(k){if(k==="ts")return T.pos.ts;const p=T[k],q=T.pos[k];return[...Array(p.m).keys()].map(i=>q.s[i]).concat([...Array(p.n).keys()].map(j=>q.d[j]))}
 function trSetPos(k,id,x,y){if(k==="ts"){T.pos.ts[id]=[x,y];return}const p=T[k];if(id<p.m)T.pos[k].s[id]=[x,y];else T.pos[k].d[id-p.m]=[x,y]}
 function trFreeze(k){if(T.lay[k]==="free")return;const g=trGraph(k),pos=vgLayout(T.lay[k],g.nodes.length,g.edges,trStored(k),{left:g.left});pos.forEach((p,i)=>trSetPos(k,i,p[0],p[1]));T.lay[k]="free"}
-function trPictureHTML(k){const mx=(k==="ts"?T.ts:T[k]).goal==="max";return`<h2>Picture</h2><div class="card" style="padding:8px"><div class="chips noprint">${TLAYS[k].map(l=>`<button type="button" class="chip${T.lay[k]===l[0]?" on":""}" data-trlay="${l[0]}">${l[1]}</button>`).join("")}</div><canvas id="trcv" style="width:100%;display:block"></canvas><div class="preview" style="font-family:inherit;font-size:12.5px">Green lines carry the shipment (<b>quantity × unit ${mx?"profit":"cost"}</b>); grey dashed lines are unused routes. Green nodes supply, orange nodes demand${k==="ts"?", <b>TS</b> marks nodes where goods may pass through":""}.</div></div>`}
+function trPictureHTML(k){const mx=(k==="ts"?T.ts:T[k]).goal==="max";return`<h2>Picture</h2><div class="card" style="padding:8px"><div class="chips noprint">${TLAYS[k].map(l=>`<button type="button" class="chip${T.lay[k]===l[0]?" on":""}" data-trlay="${l[0]}">${l[1]}</button>`).join("")}${typeof refBtn==="function"?refBtn("tr"):""}</div><canvas id="trcv" style="width:100%;display:block"></canvas><div class="preview" style="font-family:inherit;font-size:12.5px">Green lines carry the shipment (<b>quantity × unit ${mx?"profit":"cost"}</b>); grey dashed lines are unused routes. Green nodes supply, orange nodes demand${k==="ts"?", <b>TS</b> marks nodes where goods may pass through":""}.</div></div>`}
 function trDrawPicture(){const cv=$("#trcv");if(!cv||!cv.clientWidth)return;const k=T.sub,g=trGraph(k),lay=T.lay[k],pos=vgLayout(lay,g.nodes.length,g.edges,trStored(k),{left:g.left});g.nodes.forEach((n,i)=>{n.x=pos[i][0];n.y=pos[i][1]});vgPaint(cv,{nodes:g.nodes,edges:g.edges,layout:lay})}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-trlay]");if(!b)return;const k=T.sub,l=b.dataset.trlay;if(l==="free")trFreeze(k);T.lay[k]=l;save();document.querySelectorAll("[data-trlay]").forEach(x=>x.classList.toggle("on",x.dataset.trlay===l));trDrawPicture();vgRefresh()});
 /* ---- visual editors ---- */
@@ -2714,7 +2890,7 @@ trv.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return
     else{T.ts.nodes=E[1].map(x=>({nm:x[0],s:String(x[1]),d:String(x[2]),ts:!!x[3]}));T.ts.arcs=E[2].map(x=>({f:x[0],t:x[1],c:String(x[2]),u:String(x[3]),w:String(x[4]||0),k:String(x[5]||1)}));T.ts.goal="min";T.pos.ts=[]}
     trKill();trRender();toast("Example: "+nme)}
   else if(a==="solve"){const k=T.sub;let h="";try{h=k==="tp"?tpRun():k==="as"?asRun():tsRun()}catch(err){h='<div class="card note">Could not solve: '+esc(err.message)+"</div>"}
-    if(!h){trKill(k);return}if(!/CANNOT|INFEASIBLE|UNBOUNDED|Fix the additional/.test(h)&&!/class="card" style="border-color:var\(--bad\)/.test(h))h+=modInterpHTML(k);TRES[k]=h;$("#trRes").innerHTML=h;trDrawPicture();vgRefresh();buzz();$("#trRes").scrollIntoView({behavior:"smooth",block:"start"})}});
+    if(!h){trKill(k);return}const bad_=/CANNOT|INFEASIBLE|UNBOUNDED|Fix the additional/.test(h)||/class="card" style="border-color:var\(--bad\)/.test(h);if(!/Fix the additional/.test(h))h+=lpfCardSafe(()=>k==="ts"?lpfTs():lpfMat(k));if(!bad_)h+=modInterpHTML(k);TRES[k]=h;$("#trRes").innerHTML=h;trDrawPicture();vgRefresh();buzz();$("#trRes").scrollIntoView({behavior:"smooth",block:"start"})}});
 trv.addEventListener("input",e=>{const el=e.target;if(el.matches("input.tx[data-tsn]")){T.ts.nodes[+el.dataset.tsn].nm=el.value;save();trKill("ts");trSync();vgRefresh()}});
 trv.addEventListener("change",e=>{const el=e.target;
   if(el.dataset.tsck!==undefined){T.ts.nodes[+el.dataset.tsck].ts=el.checked;tsTag(+el.dataset.tsck);save();trKill("ts");vgRefresh();return}
@@ -2811,6 +2987,287 @@ document.addEventListener("change",e=>{if(e.target.id==="btRule"){NW.btRule=e.ta
 function btRefresh(){const ta=$("#btPaths"),rule=$("#btRule");if(ta)NW.btPaths=ta.value;if(rule)NW.btRule=rule.value;save();const w=$("#btWrap");if(!w)return;const E=nwE(),h=btHTML(E,NW.src,NW.snk);if(!h)return;
   const open=($("#btCard")||{}).open;w.outerHTML=h;const c=$("#btCard");if(c&&open===false)c.open=false;if(NWR.mf&&NWR.mf.html)NWR.mf.html=NWR.mf.html.replace(/<div id="btWrap">[\s\S]*<!--\/btWrap-->/,h.replace(/\$/g,"$$$$"))}
 window.__t=window.__t||{};Object.assign(window.__t,{dj2Run,btRun});
+
+function gmPlayers(){const D=["Player A","Player B"];GM.pl=Array.isArray(GM.pl)?GM.pl:D.slice();return D.map((d,i)=>String(GM.pl[i]||"").trim()||d)}
+/* ---------- Phase 30: the linear programming model of every module, in three steps ---------- */
+const LPOP={"<=":"≤",">=":"≥","==":"=","=":"="};
+function lpfSym(b,ix){ix=ix.map(x=>esc(String(x)));const long=ix.some(x=>x.length>1);return`${b}<sub>${ix.join(long?",":"")}</sub>`}
+function lpfNum(v){return fmt(Math.round(v*1e6)/1e6)}
+function lpfExpr(T){T=T.filter(t=>Math.abs(t.c)>1e-12);if(!T.length)return"0";return T.map((t,i)=>{const a=Math.abs(t.c),cf=Math.abs(a-1)<1e-12?"":lpfNum(a),sg=t.c<0?(i?" − ":"−"):(i?" + ":"");return sg+cf+t.s}).join("")}
+function lpfRow(T,op,rhs,lab){return`<div class="lpr"><span class="lpe">${lpfExpr(T)} ${LPOP[op]||op} ${typeof rhs==="number"?lpfNum(rhs):rhs}</span>${lab?`<span class="lpl">${lab}</span>`:""}</div>`}
+function lpfVars(V,max){max=max||40;const li=x=>`<li><b>${x.s}</b> = ${x.d}</li>`;if(V.length<=max)return`<ul class="lpv">${V.map(li).join("")}</ul>`;
+  return`<ul class="lpv">${V.slice(0,max-6).map(li).join("")}<li class="mut">… ${V.length-max+2} more of the same kind …</li>${V.slice(-4).map(li).join("")}</ul>`}
+function lpfHTML(F){return`<h2>Linear programming model</h2><details class="card lpf" open><summary>${esc(F.title||"How this problem is written as an LP")} <small>(3 steps)</small></summary>
+  ${F.intro?`<div class="preview lpi">${F.intro}</div>`:""}
+  <div class="st">Step 1 · Decision variables</div>${F.varsIntro?`<div class="lpi">${F.varsIntro}</div>`:"<div class=\"lpi\">Let</div>"}${lpfVars(F.vars)}${F.varsNote?`<div class="preview lpi">${F.varsNote}</div>`:""}
+  <div class="st">Step 2 · Objective function</div><div class="lpr"><span class="lpe">${F.z===""?`<b>${F.sense}</b> ${F.objHtml}`:`<b>${F.sense} ${F.z||"Z"}</b> = ${F.objHtml||lpfExpr(F.obj)}`}</span></div>${F.objNote?`<div class="preview lpi">${F.objNote}</div>`:""}
+  <div class="st">Step 3 · Constraints</div>${F.groups.filter(g=>g.rows&&g.rows.length).map(g=>`<div class="lpg">${g.t}</div>${g.rows.join("")}${g.note?`<div class="preview lpi">${g.note}</div>`:""}`).join("")}
+  <div class="lpg">Variable restrictions</div><div class="lpr"><span class="lpe">${F.domain}</span></div>${F.end?`<div class="preview lpi">${F.end}</div>`:""}</details>`}
+function lpfCardSafe(fn){try{const F=fn();return F?lpfHTML(F):""}catch(e){console.warn("LP model",e);return""}}
+/* extra user constraints rendered with the module's own symbols */
+function lpfExtra(rows,symOf){return rows.map(r=>lpfRow(r.a.map((c,j)=>({c,s:symOf(j)})).filter(t=>t.s&&Math.abs(t.c)>1e-12),r.op,r.b,esc(r.txt||r.nm||"")))}
+/* ---- Solver (LP / IP) ---- */
+function lpfLP(){const n=S.n,sy=j=>lpfSym("x",[j+1]),nm=j=>{const v=(S.vn&&S.vn[j]||"").trim();return v?esc(v):`the amount of activity ${j+1} <small class="mut">(name it in the Model tab)</small>`},ty={c:"",i:" (whole number)",b:" (1 = yes, 0 = no)"};
+  const vars=S.obj.map((_,j)=>({s:sy(j),d:nm(j)+(ty[S.vt&&S.vt[j]]||"")})),obj=S.obj.map((c,j)=>({c:num(c),s:sy(j)})),z=esc(zl());
+  const rows=S.cons.map((c,i)=>lpfRow(c.a.map((a,j)=>({c:num(a),s:sy(j)})),c.op,num(c.b),esc(c.nm||"C"+(i+1))));
+  const ints=S.obj.map((_,j)=>j).filter(j=>S.vt&&S.vt[j]==="i"),bins=S.obj.map((_,j)=>j).filter(j=>S.vt&&S.vt[j]==="b");
+  let dom=S.nonneg===false?"all variables are free (may be negative)":`${n>4?sy(0)+", "+sy(1)+", …, "+sy(n-1):S.obj.map((_,j)=>sy(j)).join(", ")} ≥ 0`;
+  if(ints.length)dom+=`; ${ints.map(sy).join(", ")} whole numbers`;if(bins.length)dom+=`; ${bins.map(sy).join(", ")} ∈ {0, 1}`;
+  return{title:"Your model",vars,sense:S.goal==="max"?"Maximize":"Minimize",z,obj,objNote:`Each coefficient is the ${S.goal==="max"?"contribution":"cost"} of one unit of that variable.`,groups:[{t:"Subject to",rows}],domain:dom}}
+/* ---- Transportation and assignment ---- */
+function lpfMat(k){const q=tpData(k),as=k==="as",P=as?T.as:T.tp,mx=q.goal==="max",nE=q.d.length,sym=(i,j)=>lpfSym("x",[i+1,j+1]),R=q.rl,C=q.cl,ok=(i,j)=>!q.blk[i][j];
+  const vars=[];for(let i=0;i<q.m;i++)for(let j=0;j<q.n;j++)if(ok(i,j))vars.push({s:sym(i,j),d:as?(q.s.slice(0,q.m).every(v=>v===1)&&q.d.slice(0,q.n).every(v=>v===1)?`1 if <b>${esc(R[i])}</b> is assigned to <b>${esc(C[j])}</b>, 0 otherwise`:`number of times <b>${esc(R[i])}</b> is assigned to <b>${esc(C[j])}</b>`):`units shipped from <b>${esc(R[i])}</b> to <b>${esc(C[j])}</b>`});
+  const obj=[];for(let i=0;i<q.m;i++)for(let j=0;j<q.n;j++)if(ok(i,j))obj.push({c:q.c[i][j],s:sym(i,j)});
+  const S_=q.S,D_=q.D,sOp=q.hasG?"<=":S_>D_+1e-9?"<=":"==",dOp=q.hasG?"==":D_>S_+1e-9?"<=":"==";
+  const sup=[],dem=[];for(let i=0;i<q.m;i++)sup.push(lpfRow([...Array(q.n).keys()].filter(j=>ok(i,j)).map(j=>({c:1,s:sym(i,j)})),sOp,q.s[i],esc(R[i])));
+  for(let j=0;j<q.n;j++)dem.push(lpfRow([...Array(q.m).keys()].filter(i=>ok(i,j)).map(i=>({c:q.hasG?q.g[i][j]:1,s:sym(i,j)})),dOp,q.d[j],esc(C[j])));
+  const X=trXMat(k),ext=X.rows.length?lpfExtra(X.rows,ix=>{const i=Math.floor(ix/nE),j=ix%nE;return i<q.m&&j<q.n?sym(i,j):null}):[];
+  const blocked=[];for(let i=0;i<q.m;i++)for(let j=0;j<q.n;j++)if(q.blk[i][j])blocked.push(esc(R[i])+" → "+esc(C[j]));
+  const bal=Math.abs(S_-D_)<1e-9?`Total ${as?"capacity":"supply"} (${fmt(S_)}) equals total ${as?"requirement":"demand"} (${fmt(D_)}), so the problem is <b>balanced</b> and every constraint is an equation.`:S_>D_?`${as?"Capacity":"Supply"} exceeds ${as?"requirement":"demand"} by ${fmt(S_-D_)}, so the ${as?"worker":"supply"} rows use ≤ (the textbook alternative adds a dummy ${as?"job":"destination"} with zero ${mx?"profit":"cost"}).`:`${as?"Requirement":"Demand"} exceeds ${as?"capacity":"supply"} by ${fmt(D_-S_)}, so the ${as?"job":"demand"} rows use ≤ and some ${as?"jobs stay unfilled":"demand stays unmet"} (the textbook alternative adds a dummy ${as?"worker":"source"}).`;
+  const intro=as?`${q.m} workers and ${q.n} jobs. Assignment is a special transportation problem in which every capacity and requirement is (normally) 1.`:`${q.m} sources and ${q.n} destinations${q.hasG?", with wastage or unit conversion on some routes":""}.`;
+  return{title:as?"Assignment problem as an LP":"Transportation problem as an LP",intro,vars,varsNote:blocked.length?`Routes that are not allowed (M) get no variable: ${blocked.join(", ")}.`:`${vars.length} variables: one for every ${as?"worker–job pair":"route"}.`,
+    sense:mx?"Maximize":"Minimize",z:"Z",obj,objNote:`Z is the total ${mx?"profit":"cost"}: ${mx?"profit":"cost"} per unit × units on each ${as?"pair":"route"}.`,
+    groups:[{t:as?"Each worker (capacity)":"Supply (what each source can send)",rows:sup},{t:as?"Each job (requirement)":"Demand (what each destination must receive)",rows:dem,note:q.hasG?"Each shipment is multiplied by (1 − wastage) × conversion, because only what arrives counts toward demand.":bal},{t:"Additional constraints",rows:ext}],
+    domain:`all x<sub>ij</sub> ≥ 0${as||X.rows.length?" and whole numbers":""}`,end:q.hasG?bal:""}}
+/* ---- Transshipment ---- */
+function lpfTs(){const M=tsModel(),{n,s,d,arcs,goal,N}=M,nm=k=>tsNm(k),sym=a=>lpfSym("x",[nm(a.f),nm(a.t)]);if(!arcs.length)return null;
+  const Sx=sum(s),Dx=sum(d),vars=arcs.map(a=>({s:sym(a),d:`units sent from <b>${esc(nm(a.f))}</b> to <b>${esc(nm(a.t))}</b>`+(Math.abs(a.g-1)>1e-12?` <small class="mut">(${fmt(a.g)} arrive per unit sent)</small>`:"")})),rows=[];
+  for(let k=0;k<n;k++){const out=arcs.filter(a=>a.f===k),inn=arcs.filter(a=>a.t===k),net=s[k]-d[k],lab=`${esc(nm(k))} · ${nodeType(s[k],d[k],N[k].ts).toLowerCase()}`;if(!out.length&&!inn.length)continue;
+    if(net>=0){const op=net>0&&Sx>Dx+1e-9?"<=":"==";rows.push(lpfRow([...out.map(a=>({c:1,s:sym(a)})),...inn.map(a=>({c:-a.g,s:sym(a)}))],op,net,lab))}
+    else{const op=Dx>Sx+1e-9?"<=":"==";rows.push(lpfRow([...inn.map(a=>({c:a.g,s:sym(a)})),...out.map(a=>({c:-1,s:sym(a)}))],op,-net,lab))}}
+  const cap=arcs.filter(a=>a.u>0).map(a=>lpfRow([{c:1,s:sym(a)}],"<=",a.u,"capacity")),nts=[];
+  for(let k=0;k<n;k++)if(!N[k].ts){const out=arcs.filter(a=>a.f===k),inn=arcs.filter(a=>a.t===k);if(out.length)nts.push(lpfRow(out.map(a=>({c:1,s:sym(a)})),"<=",Math.max(s[k],0),esc(nm(k))+" ships only its own supply"));if(inn.length)nts.push(lpfRow(inn.map(a=>({c:a.g,s:sym(a)})),"<=",Math.max(d[k],0),esc(nm(k))+" receives only for its own demand"))}
+  const X=(T.exs.ts||"").trim(),xr=X?exParse(X,tsVars()):{rows:[]},ext=xr.rows?lpfExtra(xr.rows,j=>arcs[j]?sym(arcs[j]):null):[];
+  return{title:"Transshipment problem as an LP",intro:`${n} nodes and ${arcs.length} routes. Supply nodes send, demand nodes receive, and nodes allowed to transship may pass goods on.`,vars,
+    sense:goal==="max"?"Maximize":"Minimize",obj:arcs.map(a=>({c:a.c,s:sym(a)})),objNote:`Total ${goal==="max"?"profit":"cost"} of everything sent.`,
+    groups:[{t:"Node balance (out − in = supply − demand)",rows,note:Math.abs(Sx-Dx)<1e-9?"Supply equals demand, so every node balance is an equation.":Sx>Dx?"Supply exceeds demand, so supply nodes may keep goods back (≤).":"Demand exceeds supply, so demand nodes may be short (≤)."},{t:"Route capacities",rows:cap},{t:"Nodes that may not transship",rows:nts},{t:"Additional constraints",rows:ext}],
+    domain:"all x<sub>ij</sub> ≥ 0"}}
+/* ---- Network models ---- */
+function lpfNw(){const sub=NW.sub,E=nwE(),n=NW.n,s=NW.src,t=NW.snk,sym=(a,b)=>lpfSym("x",[nl(a),nl(b)]),X=(NW.exs[sub]||"").trim();
+  if(sub==="mst"){const ed=E.map((e,i)=>({e,i})).filter(o=>o.e.a!==o.e.b),par=[...Array(n).keys()],f=x=>par[x]===x?x:(par[x]=f(par[x]));ed.forEach(o=>{par[f(o.e.a)]=f(o.e.b)});const comps=new Set([...Array(n).keys()].map(f)).size;
+    const V=nwVars(),xr=X?exParse(X,V):{rows:[]},ext=xr.rows?lpfExtra(xr.rows,j=>ed[j]?sym(ed[j].e.a,ed[j].e.b):null):[];
+    const tri=[];for(let a=0;a<ed.length&&tri.length<1;a++)for(let b=a+1;b<ed.length&&tri.length<1;b++)for(let c=b+1;c<ed.length&&tri.length<1;c++){const ns=new Set([ed[a].e.a,ed[a].e.b,ed[b].e.a,ed[b].e.b,ed[c].e.a,ed[c].e.b]);if(ns.size===3)tri.push([ed[a],ed[b],ed[c],[...ns]])}
+    return{title:"Minimum spanning tree as an integer program",intro:`${n} nodes and ${ed.length} possible links. Choose links so that every node is connected, with no loops, at the lowest total length.`,
+      vars:ed.map(o=>({s:sym(o.e.a,o.e.b),d:`1 if the link <b>${esc(nl(o.e.a))}–${esc(nl(o.e.b))}</b> is built, 0 otherwise`})),sense:"Minimize",z:"Z",obj:ed.map(o=>({c:o.e.w,s:sym(o.e.a,o.e.b)})),objNote:"Z is the total length (or cost) of the links built.",
+      groups:[{t:"Exactly enough links to connect every node",rows:[lpfRow(ed.map(o=>({c:1,s:sym(o.e.a,o.e.b)})),"==",n-comps,`n − ${comps>1?comps+" (parts)":"1"}`)]},
+        {t:"No loops (for every group G of nodes)",rows:[`<div class="lpr"><span class="lpe">Σ x<sub>ij</sub> over links inside G ≤ |G| − 1</span></div>`,...tri.map(r=>lpfRow([0,1,2].map(k=>({c:1,s:sym(r[k].e.a,r[k].e.b)})),"<=",2,"example: G = {"+r[3].map(k=>esc(nl(k))).join(", ")+"}"))],note:`There is one such constraint for every group of 2 to ${n-1} nodes (${n>20?"very many":fmt(Math.pow(2,n)-n-2)} groups). Kruskal's method avoids writing them all out; the solver adds them only when a loop appears.`},
+        {t:"Additional constraints",rows:ext}],domain:"every x<sub>ij</sub> ∈ {0, 1}"}}
+  const arcs=[];E.forEach(e=>{if(e.a===e.b)return;arcs.push({a:e.a,b:e.b,w:e.w,g:e.g});if(!e.d)arcs.push({a:e.b,b:e.a,w:e.w,g:e.g})});if(!arcs.length)return null;
+  const V=nwVars(),xr=X?exParse(X,V):{rows:[]},ext=xr.rows?lpfExtra(xr.rows,j=>V.arcs&&V.arcs[j]?sym(V.arcs[j].a,V.arcs[j].b):null):[],und=E.some(e=>!e.d);
+  if(sub==="sp"){const bal=[...Array(n).keys()].map(k=>{const out=arcs.filter(q=>q.a===k),inn=arcs.filter(q=>q.b===k);if(!out.length&&!inn.length)return"";return k===t?lpfRow([...inn.map(q=>({c:1,s:sym(q.a,q.b)})),...out.map(q=>({c:-1,s:sym(q.a,q.b)}))],"==",1,esc(nl(k))+" (end: one trip arrives, in − out)"):lpfRow([...out.map(q=>({c:1,s:sym(q.a,q.b)})),...inn.map(q=>({c:-1,s:sym(q.a,q.b)}))],"==",k===s?1:0,esc(nl(k))+(k===s?" (start: one trip leaves)":" (what comes in goes out)"))}).filter(Boolean);
+    return{title:"Shortest route as an LP",intro:`Think of sending one traveller from <b>${esc(nl(s))}</b> to <b>${esc(nl(t))}</b>.${und?" Every two-way road becomes two one-way arcs.":""}`,
+      vars:arcs.map(q=>({s:sym(q.a,q.b),d:`1 if the route goes from <b>${esc(nl(q.a))}</b> to <b>${esc(nl(q.b))}</b>, 0 otherwise`})),sense:"Minimize",obj:arcs.map(q=>({c:q.w,s:sym(q.a,q.b)})),objNote:"Z is the total distance (or time, or cost) of the arcs used.",
+      groups:[{t:"Flow balance at each node (out − in, except at the end)",rows:bal},{t:"Additional constraints",rows:ext}],domain:"every x<sub>ij</sub> ∈ {0, 1}",end:ext.length?"":"Without extra constraints the LP answer is automatically 0 or 1, so the plain LP (x ≥ 0) gives the same route."}}
+  const gain=arcs.some(q=>Math.abs(q.g-1)>1e-12),cons=[...Array(n).keys()].filter(k=>k!==s&&k!==t).map(k=>{const out=arcs.filter(q=>q.a===k),inn=arcs.filter(q=>q.b===k);if(!out.length&&!inn.length)return"";return lpfRow([...inn.map(q=>({c:q.g,s:sym(q.a,q.b)})),...out.map(q=>({c:-1,s:sym(q.a,q.b)}))],"==",0,esc(nl(k))+": in = out")}).filter(Boolean);
+  const objT=arcs.filter(q=>q.b===t||q.a===t).map(q=>({c:q.b===t?q.g:-1,s:sym(q.a,q.b)}));
+  return{title:"Maximum flow as an LP",intro:`Send as much as possible from <b>${esc(nl(s))}</b> to <b>${esc(nl(t))}</b>.${und?" Every two-way link becomes two one-way arcs sharing the same capacity.":""}`,
+    vars:arcs.map(q=>({s:sym(q.a,q.b),d:`flow from <b>${esc(nl(q.a))}</b> to <b>${esc(nl(q.b))}</b>`+(Math.abs(q.g-1)>1e-12?` <small class="mut">(${fmt(q.g)} arrive per unit sent)</small>`:"")})),sense:"Maximize",z:"f",obj:objT,objNote:`f is the total flow arriving at ${esc(nl(t))}${gain?" after wastage and conversion":""}.`,
+    groups:[{t:"Conservation at every middle node",rows:cons},{t:"Arc capacities",rows:arcs.map(q=>lpfRow([{c:1,s:sym(q.a,q.b)}],"<=",q.w,""))},{t:"Additional constraints",rows:ext}],domain:"all x<sub>ij</sub> ≥ 0"}}
+/* ---- CPM / PERT ---- */
+function lpfPj(){const pert=PJ.mode==="pert",L=PJ.acts.map(x=>{const a=num(x.a),m=num(x.m),b=num(x.b);return{id:x.id.trim(),pred:pjParse(x.pred),d:pert?(a+4*m+b)/6:num(x.d)}}).filter(x=>x.id),sy=id=>lpfSym("S",[id]);if(!L.length)return null;
+  const ids=new Set(L.map(x=>x.id)),succ=new Set();L.forEach(x=>x.pred.forEach(p=>succ.add(p)));const rows=[];
+  L.forEach(x=>x.pred.filter(p=>ids.has(p)).forEach(p=>{const dp=L.find(y=>y.id===p).d;rows.push(lpfRow([{c:1,s:sy(x.id)},{c:-1,s:sy(p)}],">=",dp,`${esc(p)} must finish (${lpfNum(dp)}) before ${esc(x.id)} starts`))}));
+  const fin=L.filter(x=>!succ.has(x.id)).map(x=>lpfRow([{c:1,s:"T"},{c:-1,s:sy(x.id)}],">=",x.d,`project ends after ${esc(x.id)}`));
+  const X=(PJ.ex||"").trim(),V=pjVars(PJ.acts),xr=X?exParse(X,V):{rows:[]},nA=PJ.acts.length,ext=xr.rows?lpfExtra(xr.rows,j=>j<nA?sy(PJ.acts[j].id.trim()):j<2*nA?`F<sub>${esc(PJ.acts[j-nA].id.trim())}</sub>`:"T"):[];
+  return{title:(pert?"PERT":"CPM")+" schedule as an LP",intro:pert?"Durations are the PERT expected times μ = (a + 4m + b) / 6.":"",vars:[...L.map(x=>({s:sy(x.id),d:`start time of activity <b>${esc(x.id)}</b> (duration ${lpfNum(x.d)})`})),{s:"T",d:"finish time of the whole project"}],
+    sense:"Minimize",z:"",objHtml:"T",objNote:"Finish the project as early as possible.",
+    groups:[{t:"Precedence: an activity starts only after each predecessor finishes",rows},{t:"Project finish",rows:fin},{t:"Additional constraints",rows:ext,note:ext.length?"F<sub>x</sub> = S<sub>x</sub> + duration of x.":""}],domain:"all S<sub>i</sub> ≥ 0, T ≥ 0",end:"Its optimal T equals the critical-path length, and the activities whose constraints are tight form the critical path."}}
+/* ---- Game theory ---- */
+function lpfGm(){const A=GM.A.map(r=>r.map(num)),m=A.length,n=A[0].length,P=gmPlayers(),rn=i=>esc((GM.rn&&GM.rn[i])||"R"+(i+1)),cn=j=>esc((GM.cn&&GM.cn[j])||"C"+(j+1)),p=i=>lpfSym("p",[i+1]),q=j=>lpfSym("q",[j+1]);
+  const rowsA=A[0].map((_,j)=>lpfRow([...A.map((r,i)=>({c:r[j],s:p(i)})),{c:-1,s:"v"}],">=",0,`if ${esc(P[1])} plays ${cn(j)}`)),rowsB=A.map((r,i)=>lpfRow([...r.map((a,j)=>({c:a,s:q(j)})),{c:-1,s:"v"}],"<=",0,`if ${esc(P[0])} plays ${rn(i)}`));
+  const F1={title:`${P[0]} (maximizer) as an LP`,intro:`${esc(P[0])} chooses how often to play each strategy so that the <b>worst</b> expected payoff is as high as possible.`,vars:[...A.map((_,i)=>({s:p(i),d:`probability that ${esc(P[0])} plays <b>${rn(i)}</b>`})),{s:"v",d:"the value of the game (guaranteed average payoff)"}],
+    sense:"Maximize",z:"",objHtml:"v",groups:[{t:`Whatever ${esc(P[1])} does, the expected payoff is at least v`,rows:rowsA},{t:"Probabilities add up to 1",rows:[lpfRow(A.map((_,i)=>({c:1,s:p(i)})),"==",1,"")]}],domain:`all p<sub>i</sub> ≥ 0; v is free (may be negative)`};
+  const F2={title:`${P[1]} (minimizer) as an LP`,intro:`${esc(P[1])} chooses a mix that keeps ${esc(P[0])}'s best expected payoff as low as possible.`,vars:[...A[0].map((_,j)=>({s:q(j),d:`probability that ${esc(P[1])} plays <b>${cn(j)}</b>`})),{s:"v",d:"the value of the game"}],
+    sense:"Minimize",z:"",objHtml:"v",groups:[{t:`Whatever ${esc(P[0])} does, the expected payoff is at most v`,rows:rowsB},{t:"Probabilities add up to 1",rows:[lpfRow(A[0].map((_,j)=>({c:1,s:q(j)})),"==",1,"")]}],domain:"all q<sub>j</sub> ≥ 0; v is free",
+    end:"Both LPs give the same v (the duality theorem). The textbook version divides by v: with every payoff made positive, x<sub>i</sub> = p<sub>i</sub>/v and the row player minimizes Σx<sub>i</sub> = 1/v subject to Σ<sub>i</sub> a<sub>ij</sub>x<sub>i</sub> ≥ 1 — the form solved in step 3c."};
+  return[F1,F2]}
+/* ---- inserting the card into each module's results ---- */
+function lpfInsert(root){const el=typeof root==="string"?$(root):root;if(!el||!el.innerHTML.trim())return"";return el}
+function lpfPlace(el,html){if(!el||!html)return;const old=el.querySelector(".lpfwrap");if(old)old.remove();const h=[...el.querySelectorAll("h2")].find(x=>/What this means/.test(x.textContent)),w=document.createElement("div");w.className="lpfwrap";w.innerHTML=html;if(h)h.before(w);else el.appendChild(w)}
+{const _s=showResults;showResults=function(){_s.apply(this,arguments);const el=$("#res");if(lastRes&&el&&el.innerHTML.trim())lpfPlace(el,lpfCardSafe(lpfLP))}}
+{const _n=nwSolve;nwSolve=function(){_n.apply(this,arguments);const el=$("#nwRes");if(el&&el.innerHTML.trim()&&!/CANNOT SOLVE/.test(el.textContent.slice(0,60))){lpfPlace(el,lpfCardSafe(lpfNw));if(NWR[NW.sub])NWR[NW.sub].html=el.innerHTML;nwRedraw(true)}}}
+{const _p=pjSolve;pjSolve=function(){_p.apply(this,arguments);const el=$("#pjRes");if(el&&el.innerHTML.trim()&&!/CANNOT SOLVE/.test(el.textContent.slice(0,40))){lpfPlace(el,lpfCardSafe(lpfPj));PJR[PJ.mode]=el.innerHTML;pjDrawDiagram()}}}
+{const _g=gmRun;gmRun=function(){_g.apply(this,arguments);const el=$("#gmRes");if(el&&el.innerHTML.trim()){let h="";try{h=lpfGm().map(lpfHTML).join("").replace(/<h2>Linear programming model<\/h2>(?=[\s\S]*<h2>Linear programming model<\/h2>)/,"<h2>Linear programming model</h2>").replace(/(<\/details>)<h2>Linear programming model<\/h2>/,"$1")}catch(e){}lpfPlace(el,h);GMR.html=el.innerHTML;gmDraw()}}}
+
+/* ---------- Phase 31: game theory with named players and step-by-step probabilities ---------- */
+function gmPN(h){const P=gmPlayers();return String(h).replace(/\b([Rr]ow|[Cc]olumn) player\b/g,(m,k)=>esc(k.toLowerCase()==="row"?P[0]:P[1]))}
+const gmS=(k,i)=>esc(k==="r"?((GM.rn&&GM.rn[i])||"R"+(i+1)):((GM.cn&&GM.cn[i])||"C"+(i+1)));
+const gF=v=>fmt(Math.round(v*1e6)/1e6),gPar=v=>v<0?`(${gF(v)})`:gF(v),gLin=(c0,c1,x)=>{const a=Math.abs(c1),k=Math.abs(a-1)<1e-12?"":gF(a);return Math.abs(c1)<1e-12?gF(c0):Math.abs(c0)<1e-12?(c1<0?"−":"")+k+x:`${gF(c0)} ${c1<0?"−":"+"} ${k}${x}`};
+function gmFrac(p){for(let d=1;d<=24;d++){const n=Math.round(p*d);if(Math.abs(n/d-p)<1e-7)return n+"/"+d}return null}
+function gmPractice(p,nm){const out=p.map((x,i)=>[x,i]).filter(z=>z[0]>1e-9);if(out.length<2)return"";const rounds=[10,12,20,100].find(N=>out.every(z=>Math.abs(z[0]*N-Math.round(z[0]*N))<1e-6))||100;
+  return`Out of <b>${rounds}</b> plays, that is about ${out.map(z=>`<b>${fmt(Math.round(z[0]*rounds*100)/100)}</b> × ${nm(z[1])}`).join(", ")}. Pick each time <b>at random</b> with these odds (for example with a die, cards or a random-number app), so the opponent cannot predict the next move.`}
+function gmStepsHTML(){const A=GM.A.map(r=>r.map(num)),P=gmPlayers(),pA=esc(P[0]),pB=esc(P[1]),pr=gPure(A),dm=gDom(A),red=dm.R.map(i=>dm.C.map(j=>A[i][j])),rr=dm.R.map(i=>gmS("r",i)),rc=dm.C.map(j=>gmS("c",j)),rpr=gPure(red),S=[];let k=1;
+  const st=(t,b)=>S.push(`<li><b>Step ${k++}. ${t}</b><div class="gsb">${b}</div></li>`);
+  st("Look for a saddle point",`Write each row's smallest payoff (the worst ${pA} can get with that row) and each column's largest payoff (the worst ${pB} can suffer). Maximin = <b>${gF(pr.mm)}</b>, minimax = <b>${gF(pr.MM)}</b>. ${pr.sad.length?"They are equal, so there is a saddle point and no mixing is needed.":"They differ, so no single choice is safe for both sides: each player must mix (play strategies with certain probabilities)."}`);
+  if(pr.sad.length){const[i,j]=pr.sad[0];st("Read off the answer",`${pA} always plays <b>${gmS("r",i)}</b>, ${pB} always plays <b>${gmS("c",j)}</b>, and the value is <b>${gF(pr.mm)}</b>. Probabilities are 1 for these strategies and 0 for the rest.`);return`<ol class="gsteps">${S.join("")}</ol>`}
+  if(dm.log.length)st("Remove dominated strategies",`A strategy that is never better than another can be dropped (it gets probability 0). What is left: rows ${rr.join(", ")} and columns ${rc.join(", ")}.`);
+  if(rpr.sad.length){const[a,b]=rpr.sad[0];st("Saddle point in the reduced game",`After removing dominated strategies, ${rr[a]} and ${rc[b]} form a saddle point with value <b>${gF(rpr.mm)}</b>.`);return`<ol class="gsteps">${S.join("")}</ol>`}
+  const m=red.length,n=red[0].length;
+  if(m===2&&n===2){const[[a,b],[c,d]]=red,r=g22(a,b,c,d);if(!r)return`<ol class="gsteps">${S.join("")}</ol>`;
+    st("Write the 2 × 2 game",`<table class="gmini"><tr><th></th><th>${rc[0]}</th><th>${rc[1]}</th></tr><tr><th>${rr[0]}</th><td>a = ${gF(a)}</td><td>b = ${gF(b)}</td></tr><tr><th>${rr[1]}</th><td>c = ${gF(c)}</td><td>d = ${gF(d)}</td></tr></table>`);
+    st(`Let p = probability that ${pA} plays ${rr[0]}`,`Then ${rr[1]} is played with probability 1 − p. ${pA}'s expected payoff is:<br>• if ${pB} plays ${rc[0]}: ${gF(a)}p + ${gPar(c)}(1 − p) = <b>${gLin(c,a-c,"p")}</b><br>• if ${pB} plays ${rc[1]}: ${gF(b)}p + ${gPar(d)}(1 − p) = <b>${gLin(d,b-d,"p")}</b>`);
+    st("Make the two equal (so the opponent cannot exploit you)",`${gLin(c,a-c,"p")} = ${gLin(d,b-d,"p")} &nbsp;⇒&nbsp; ${gPar(a-c-b+d)}p = ${gPar(d-c)} &nbsp;⇒&nbsp; <b>p = ${gF(d-c)} / ${gF(a-c-b+d)} = ${gF(r.p)}</b>${gmFrac(r.p)?" ("+gmFrac(r.p)+")":""}. So ${rr[0]}: <b>${gF(r.p)}</b>, ${rr[1]}: <b>${gF(1-r.p)}</b>.`);
+    st(`Do the same for ${pB}: let q = probability of ${rc[0]}`,`If ${pA} plays ${rr[0]}: ${gF(a)}q + ${gPar(b)}(1 − q); if ${rr[1]}: ${gF(c)}q + ${gPar(d)}(1 − q). Equal when <b>q = (d − b)/(a + d − b − c) = ${gF(d-b)} / ${gF(r.den)} = ${gF(r.q)}</b>${gmFrac(r.q)?" ("+gmFrac(r.q)+")":""}. So ${rc[0]}: <b>${gF(r.q)}</b>, ${rc[1]}: <b>${gF(1-r.q)}</b>.`);
+    st("Value of the game",`Put p back into either expected payoff: v = ${gF(c)} + ${gPar(a-c)} × ${gF(r.p)} = <b>${gF(r.v)}</b>. Shortcut: v = (ad − bc)/(a + d − b − c) = ${gF(a*d-b*c)} / ${gF(r.den)} = ${gF(r.v)}.`);
+    const oA=[Math.abs(c-d),Math.abs(a-b)],oB=[Math.abs(b-d),Math.abs(a-c)];
+    st("Check with the oddments method (quick classroom shortcut)",`For ${pA}: difference in row ${rr[0]} = |${gF(a)} − ${gPar(b)}| = ${gF(oA[1])}, in row ${rr[1]} = |${gF(c)} − ${gPar(d)}| = ${gF(oA[0])}. Swap them: ${rr[0]} gets ${gF(oA[0])}/${gF(oA[0]+oA[1])} = <b>${gF(oA[0]/(oA[0]+oA[1]))}</b>, ${rr[1]} gets ${gF(oA[1])}/${gF(oA[0]+oA[1])}. For ${pB}: column differences |${gF(a)} − ${gPar(c)}| = ${gF(oB[1])} and |${gF(b)} − ${gPar(d)}| = ${gF(oB[0])}, swapped: ${rc[0]} gets <b>${gF(oB[0]/(oB[0]+oB[1]))}</b>.`);
+    const pf=dm.R.map((_,i)=>i===0?r.p:1-r.p),qf=dm.C.map((_,j)=>j===0?r.q:1-r.q);
+    st("What it means in practice",`${pA}: ${gmPractice(pf,i=>rr[i])}<br>${pB}: ${gmPractice(qf,j=>rc[j])}`);
+    return`<ol class="gsteps">${S.join("")}</ol>`}
+  if(m===2||n===2){const g=gGraph(red),row=g.mode==="row",nm=i=>row?rc[i]:rr[i],me=row?pA:pB,other=row?pB:pA,mine=row?rr:rc,vr=row?"p":"q";
+    st(`Let ${vr} = probability that ${me} plays ${mine[0]}`,`${me} has only two strategies left, so one number ${vr} describes the mix (${mine[1]} gets 1 − ${vr}).`);
+    st(`Write ${pA}'s expected payoff against each of ${other}'s strategies`,g.lines.map((l,i)=>`• ${nm(i)}: E = ${gLin(l.ic,l.sl,vr)}`).join("<br>")+"<br>Each line is drawn on the chart above.");
+    st(row?"Keep the worst case (lower envelope)":"Keep the worst case for the minimizer (upper envelope)",row?`${pA} assumes ${pB} answers with the strategy that hurts most, so for every p only the <b>lowest</b> line counts. ${pA} then picks the p where that lowest line is <b>highest</b>.`:`${pB} assumes ${pA} answers with the strategy that hurts ${pB} most, so for every q only the <b>highest</b> line counts. ${pB} picks the q where that line is <b>lowest</b>.`);
+    if(g.act.length>=2){const[i1,i2]=g.act,l1=g.lines[i1],l2=g.lines[i2],den=l1.sl-l2.sl;
+      st(`The optimum is where ${nm(i1)} and ${nm(i2)} cross`,`${gLin(l1.ic,l1.sl,vr)} = ${gLin(l2.ic,l2.sl,vr)} &nbsp;⇒&nbsp; ${gPar(den)}${vr} = ${gPar(l2.ic-l1.ic)} &nbsp;⇒&nbsp; <b>${vr} = ${gF(g.t)}</b>${gmFrac(g.t)?" ("+gmFrac(g.t)+")":""}; value v = ${gF(l1.ic)} + ${gPar(l1.sl)} × ${gF(g.t)} = <b>${gF(g.v)}</b>.`)}
+    else st("The optimum is at an end point",`${vr} = ${gF(g.t)}, v = ${gF(g.v)}.`);
+    st(`Find ${other}'s mix`,`${other} uses only the strategies whose lines meet at the optimum (${g.act.map(nm).join(", ")}); the others get probability 0. Solve that 2 × 2 sub-game exactly as in the 2 × 2 method (shown under 3b).`);
+    return`<ol class="gsteps">${S.join("")}</ol>`}
+  const lp=gLP(A),sx=lp.x.reduce((a,b)=>a+b,0);
+  st("Make every payoff positive",lp.k?`The smallest payoff is ${gF(Math.min(...A.flat()))}, so add <b>k = ${gF(lp.k)}</b> to every cell. This shifts the value by k but does not change the best mixes.`:"All payoffs are already positive, so no shift is needed (k = 0).");
+  st("Change variables",`Write x<sub>i</sub> = p<sub>i</sub> / v′ for each row (v′ is the shifted value). Because the p<sub>i</sub> add up to 1, Σx<sub>i</sub> = 1/v′, so making v′ as large as possible means making Σx<sub>i</sub> as small as possible.`);
+  st(`Solve the LP for ${pA}`,`Minimize x<sub>1</sub> + … + x<sub>${A.length}</sub> subject to Σ<sub>i</sub> a′<sub>ij</sub>x<sub>i</sub> ≥ 1 for every column, x ≥ 0. Solution: ${lp.x.map((x,i)=>`x<sub>${i+1}</sub> = ${gF(x)}`).join(", ")}; Σx = <b>${gF(sx)}</b>.`);
+  st("Convert back to probabilities and value",`v′ = 1/Σx = 1/${gF(sx)} = <b>${gF(lp.vp)}</b>, so v = v′ − k = <b>${gF(lp.v)}</b>. Probabilities p<sub>i</sub> = x<sub>i</sub> × v′: ${lp.p.map((p,i)=>`${gmS("r",i)} = <b>${gF(p)}</b>`).join(", ")}. The dual LP gives ${pB}'s mix: ${lp.q.map((q,j)=>`${gmS("c",j)} = <b>${gF(q)}</b>`).join(", ")}.`);
+  st("What it means in practice",`${pA}: ${gmPractice(lp.p,i=>gmS("r",i))||"one strategy only."}<br>${pB}: ${gmPractice(lp.q,j=>gmS("c",j))||"one strategy only."}`);
+  return`<ol class="gsteps">${S.join("")}</ol>`}
+{const _g=gmRun;gmRun=function(){_g.apply(this,arguments);const el=$("#gmRes");if(!el||!el.innerHTML.trim())return;let st="";try{st=gmStepsHTML()}catch(e){console.warn(e)}
+  const h=[...el.querySelectorAll("h2")].find(x=>/^1 · Pure strategies/.test(x.textContent));if(st){const w=document.createElement("div");w.innerHTML=`<h2>How the probabilities are found, step by step</h2><div class="card">${st}</div>`;if(h)h.before(...w.childNodes);else el.appendChild(...w.childNodes)}
+  el.innerHTML=gmPN(el.innerHTML);if(GMR.gr){GMR.gr.xl=gmPN(GMR.gr.xl).replace(/&amp;/g,"&")}GMR.html=el.innerHTML;gmDraw()}}
+{const _r=gmRender;gmRender=function(){_r.apply(this,arguments);const b=$("#gmBody");if(!b)return;const P=gmPlayers(),c=b.querySelector(".card:not(.modbar)");
+  const box=document.createElement("div");box.className="card gmpl";box.innerHTML=`<div class="row" style="flex-wrap:wrap;gap:12px"><div class="cell" style="flex:1 1 140px"><label>Row player (maximizer)</label><input class="tx" data-gmp="0" value="${esc(GM.pl&&GM.pl[0]||"")}" placeholder="Player A" maxlength="24" style="width:100%"></div><div class="cell" style="flex:1 1 140px"><label>Column player (minimizer)</label><input class="tx" data-gmp="1" value="${esc(GM.pl&&GM.pl[1]||"")}" placeholder="Player B" maxlength="24" style="width:100%"></div></div><div class="preview" style="font-family:inherit;font-size:12.5px">Name the players (for example <b>Company A</b> and <b>Company B</b>). Strategy names can be edited in the matrix headings.</div>`;
+  const first=b.querySelector(".modbar");if(first)first.after(box);else b.prepend(box);
+  b.querySelectorAll(".preview").forEach(p=>{if(/Enter payoffs to the/.test(p.textContent))p.innerHTML=`Enter payoffs to <b>${esc(P[0])}</b> (the maximizer). <b>${esc(P[1])}</b> minimizes the same numbers.`})}}
+document.addEventListener("input",e=>{const t=e.target;if(!t.dataset||t.dataset.gmp===undefined)return;GM.pl=GM.pl||["",""];GM.pl[+t.dataset.gmp]=t.value;save();GMR.html=null;GMR.gr=null;const r=$("#gmRes");if(r)r.innerHTML="";
+  const P=gmPlayers();$$("#gmBody .preview").forEach(p=>{if(/maximizer\)\. /.test(p.textContent)||/minimizes the same numbers/.test(p.textContent))p.innerHTML=`Enter payoffs to <b>${esc(P[0])}</b> (the maximizer). <b>${esc(P[1])}</b> minimizes the same numbers.`})});
+
+/* ---------- Phase 32: "In practice" — decision-maker interpretations for every module ---------- */
+const pct=v=>(Math.round(v*1000)/10)+"%";
+function pracHTML(L,title){L=L.filter(Boolean);if(!L.length)return"";return`<h2>${title||"In practice"}</h2><div class="card narr prac"><ul class="how">${L.map(x=>"<li>"+x+"</li>").join("")}</ul></div>`}
+/* ---- LP solver ---- */
+function pracLP(){const R=lastRes;if(!R||R.status!=="optimal")return[];const f=fmt,max=S.goal==="max",u=max?"profit":"cost",sn=R.rep&&R.rep.sens,L=[];
+  const used=R.x.map((v,j)=>v>1e-9?`<b>${f(v)}</b> × ${esc(sub(j))}`:null).filter(Boolean);
+  L.push(`<b>Decision:</b> ${used.length?"run "+used.join(", "):"do nothing"} — this gives ${max?"the highest":"the lowest"} ${u} possible, <b>${fmtZ(R.Z)}</b>.`);
+  const util=R.rows.map((w,i)=>({i,w,op:S.cons[i].op})).filter(o=>o.op==="<="&&o.w.b>1e-9).map(o=>({nm:esc(cname(o.i)),p:o.w.l/o.w.b,l:o.w.l,b:o.w.b}));
+  if(util.length)L.push(`<b>How much of each limit is used:</b> `+util.sort((a,b)=>b.p-a.p).map(o=>`${o.nm} ${f(o.l)} of ${f(o.b)} (<b>${pct(o.p)}</b>)`).join("; ")+".");
+  if(sn){const inv=sn.c.map((o,i)=>({o,i})).filter(z=>Math.abs(z.o.sp)>1e-9&&S.cons[z.i].op!=="==").sort((a,b)=>Math.abs(b.o.sp)-Math.abs(a.o.sp));
+    if(inv.length){const t=inv[0].o,up=t.inc>=1e29?null:t.inc;L.push(`<b>Where to act first:</b> ${S.cons[inv[0].i].op==="<="?"extra":"relief on"} <b>${esc(t.name)}</b> is worth the most — <b>${f(Math.abs(t.sp))}</b> of ${u} per unit${up!=null?` for up to ${f(up)} more units (about ${fmtZ(Math.abs(t.sp)*up)} in total)`:""}. ${inv.length>1?`Next: ${inv.slice(1,3).map(z=>`${esc(z.o.name)} (${f(Math.abs(z.o.sp))} per unit)`).join(", ")}.`:""} Don't pay more than this per unit${max?"":" to relax it"}.`)}
+    const loose=sn.c.filter((o,i)=>Math.abs(o.sp)<1e-9&&Math.abs(R.rows[i].val)>1e-7&&S.cons[i].op==="<=");if(loose.length)L.push(`<b>Spare capacity:</b> ${loose.map(o=>`${esc(o.name)} has ${f(R.rows[sn.c.indexOf(o)].val)} unused`).join("; ")}. Buying more of these adds nothing — consider selling or reallocating it.`);
+    const zero=sn.v.filter(o=>!o.basic&&Math.abs(o.rc)>1e-9);if(zero.length)L.push(`<b>Pricing thresholds:</b> `+zero.map(o=>`${esc(o.name)} becomes worth doing only if its ${u} per unit ${max?"rises above":"falls below"} <b>${f(max?o.c+Math.abs(o.rc):o.c-Math.abs(o.rc))}</b> (now ${f(o.c)})`).join("; ")+".");
+    const st=sn.v.filter(o=>o.basic&&o.c);if(st.length)L.push(`<b>How stable the plan is:</b> `+st.map(o=>{const lo=o.dec>=1e29?null:o.c-o.dec,hi=o.inc>=1e29?null:o.c+o.inc;return`${esc(o.name)} (now ${f(o.c)}) stays in the plan while its ${u} per unit stays ${lo!=null&&hi!=null?`between ${f(lo)} and ${f(hi)}`:lo!=null?`above ${f(lo)}`:hi!=null?`below ${f(hi)}`:"anywhere"}`}).join("; ")+". Outside these bands, re-solve.")}
+  if(R.ip)L.push(`Whole-number rules cost ${f(Math.abs(R.gap))} compared with the fractional LP answer — that is the price of not being able to make part of a unit.`);
+  return L}
+{const _s=showResults;showResults=function(){_s.apply(this,arguments);const el=$("#res");if(!lastRes||!el)return;const old=el.querySelector(".pracwrap");if(old)old.remove();let h="";try{h=pracHTML(pracLP())}catch(e){}if(!h)return;
+  const w=document.createElement("div");w.className="pracwrap";w.innerHTML=h;const nar=el.querySelector(".narr");if(nar)nar.after(w);else el.appendChild(w)}}
+/* ---- transportation / assignment ---- */
+function pracMat(k){const R=TLAST[k];if(!R)return[];const q=R.q,mx=R.mx,as=k==="as",u=mx?"profit":"cost",f=fmt,L=[],P=tpModel(k,true),nE=P.nE,base=lpSolve(P);if(!base.ok)return[];
+  const Z0=base.z,x=base.x,at=(i,j)=>i*nE+j;
+  if(as){const pairs=[];for(let i=0;i<q.m;i++)for(let j=0;j<q.n;j++)if(x[at(i,j)]>.5)pairs.push([i,j]);
+    L.push(`<b>Decision:</b> ${pairs.map(([i,j])=>`${esc(q.rl[i])} → ${esc(q.cl[j])}`).join("; ")}. Total ${u}: <b>${fmtZ(Z0)}</b>.`);
+    const rob=pairs.slice(0,25).map(([i,j])=>{const c=P.cons.concat([{a:P.obj.map((_,t)=>+(t===at(i,j))),op:"==",b:0}]),r=lpSolve(Object.assign({},P,{cons:c}));return{i,j,d:r.ok?(mx?Z0-r.z:r.z-Z0):null}});
+    const worst=rob.filter(o=>o.d!=null).sort((a,b)=>b.d-a.d);
+    if(worst.length)L.push(`<b>If someone is unavailable:</b> `+worst.slice(0,4).map(o=>`without ${esc(q.rl[o.i])} on ${esc(q.cl[o.j])}, the best reshuffle ${o.d<1e-9?"costs nothing extra (a backup plan exists)":`${mx?"loses":"adds"} <b>${f(o.d)}</b>`}`).join("; ")+". The pair with the biggest number is the one to protect (train a backup).");
+    rob.filter(o=>o.d==null).forEach(o=>L.push(`Without ${esc(q.rl[o.i])} on ${esc(q.cl[o.j])} there is <b>no</b> complete assignment — this pairing is essential.`));return L}
+  const rows=[];for(let i=0;i<q.m;i++)for(let j=0;j<q.n;j++)if(x[at(i,j)]>1e-9)rows.push(`${f(x[at(i,j)])} from ${esc(q.rl[i])} to ${esc(q.cl[j])}`);
+  L.push(`<b>Shipping plan:</b> ${rows.join("; ")}. Total ${u}: <b>${fmtZ(Z0)}</b>.`);
+  const su=[];for(let i=0;i<q.m;i++){let s=0;for(let j=0;j<nE;j++)if(j<q.n)s+=x[at(i,j)];if(q.s[i]>1e-9)su.push(`${esc(q.rl[i])} ${pct(s/q.s[i])}`)}if(su.length&&q.S>q.D+1e-9)L.push(`<b>Source utilisation:</b> ${su.join(", ")}. Sources below 100% have stock to sell elsewhere or to cut back.`);
+  const unused=[];for(let i=0;i<q.m;i++)for(let j=0;j<q.n;j++)if(!q.blk[i][j]&&x[at(i,j)]<=1e-9)unused.push([i,j]);
+  const opp=unused.slice(0,40).map(([i,j])=>{const c=P.cons.concat([{a:P.obj.map((_,t)=>+(t===at(i,j))),op:">=",b:1}]),r=lpSolve(Object.assign({},P,{cons:c}));return{i,j,d:r.ok?(mx?Z0-r.z:r.z-Z0):null}}).filter(o=>o.d!=null);
+  const tie=opp.filter(o=>o.d<1e-9),gap=opp.filter(o=>o.d>=1e-9).sort((a,b)=>a.d-b.d);
+  if(gap.length)L.push(`<b>Unused routes and what would change that:</b> `+gap.slice(0,5).map(o=>{const tg=mx?q.c[o.i][o.j]+o.d:q.c[o.i][o.j]-o.d;return!mx&&tg<0?`${esc(q.rl[o.i])} → ${esc(q.cl[o.j])} would not be worth using even if it were free`:`${esc(q.rl[o.i])} → ${esc(q.cl[o.j])} needs to become <b>${f(o.d)}</b> ${mx?"more profitable":"cheaper"} per unit (from ${f(q.c[o.i][o.j])} to ${f(tg)})`}).join("; ")+". Use these figures when negotiating with carriers.");
+  if(tie.length)L.push(`<b>Alternative plans exist:</b> ${tie.slice(0,4).map(o=>`${esc(q.rl[o.i])} → ${esc(q.cl[o.j])}`).join(", ")} could be used at no extra ${u}, which gives flexibility if a route is disrupted.`);
+  if(R.z1!=null&&R.z1-Z0>1e-9&&!mx)L.push(`Following the quick Northwest Corner plan instead would waste <b>${fmtZ(R.z1-Z0)}</b> (${pct((R.z1-Z0)/Math.abs(Z0||1))} more).`);
+  return L}
+/* ---- transshipment ---- */
+function pracTs(){const R=TLAST.ts;if(!R||R.shortage>1e-9)return[];const f=fmt,mx=R.mx,u=mx?"profit":"cost",L=[],B=tsBuild(true),base=lpSolve(B);if(!base.ok)return[];const Z0=R.cost;
+  const hubs=R.N.map((x,k)=>({k,x})).filter(o=>o.x.ts&&R.inn[o.k]>1e-9).map(o=>`${esc(tsNm(o.k))} handles ${f(R.inn[o.k])} units`);if(hubs.length)L.push(`<b>Hub workload:</b> ${hubs.join("; ")}. Plan staff and storage at these points accordingly.`);
+  const full=R.arcs.map((a,j)=>({a,j})).filter(o=>o.a.u>0&&R.fl[o.j]>=o.a.u-1e-9);
+  const val=full.slice(0,15).map(o=>{const c=B.cons.map(r=>r.nm==="Capacity "+B.vn[o.j]?Object.assign({},r,{b:r.b+1}):r),r=lpSolve(Object.assign({},B,{cons:c}));return{o,d:r.ok?(mx?r.z-base.z:base.z-r.z):0}});
+  if(val.length)L.push(`<b>Bottleneck routes (full):</b> `+val.map(v=>`${esc(tsNm(v.o.a.f))} → ${esc(tsNm(v.o.a.t))}: one more unit of capacity ${v.d>1e-9?`${mx?"adds":"saves"} <b>${f(v.d)}</b>`:"would not help"}`).join("; ")+". Pay at most these amounts per unit to expand them.");
+  const unused=R.arcs.map((a,j)=>({a,j})).filter(o=>R.fl[o.j]<=1e-9);
+  const opp=unused.slice(0,25).map(o=>{const a=Array(B.nv).fill(0);a[o.j]=1;const r=lpSolve(Object.assign({},B,{cons:B.cons.concat([{a,op:">=",b:1}])}));return{o,d:r.ok?(mx?base.z-r.z:r.z-base.z):null}}).filter(v=>v.d!=null&&v.d>1e-9).sort((a,b)=>a.d-b.d);
+  if(opp.length)L.push(`<b>Unused routes:</b> `+opp.slice(0,5).map(v=>`${esc(tsNm(v.o.a.f))} → ${esc(tsNm(v.o.a.t))} would need to be <b>${f(v.d)}</b> ${mx?"more profitable":"cheaper"} per unit`).join("; ")+".");
+  if(R.leftover>1e-9)L.push(`${f(R.leftover)} units of supply are not needed — reduce production or find another market for them.`);
+  return L}
+/* ---- network ---- */
+function pracNw(){const sub=NW.sub,E=nwE(),n=NW.n,s=NW.src,t=NW.snk,f=fmt,L=[];if((NW.exs[sub]||"").trim())return[];
+  if(sub==="sp"){const d=dijkstra(n,E,s,t);if(d.neg||d.dist===Infinity)return[];L.push(`<b>Route to use:</b> ${d.path.map(k=>esc(nl(k))).join(" → ")}, total <b>${f(d.dist)}</b>.`);
+    const det=d.pe.map(i=>{const E2=E.filter((_,k)=>k!==i),r=dijkstra(n,E2,s,t);return{i,d:r.dist===Infinity?null:r.dist-d.dist,p:r.path}});
+    const crit=det.filter(o=>o.d==null),ex=det.filter(o=>o.d!=null).sort((a,b)=>b.d-a.d);
+    if(crit.length)L.push(`<b>No-detour links:</b> ${crit.map(o=>esc(el_(E,o.i))).join(", ")} — if ${crit.length>1?"any of these closes":"this closes"}, ${esc(nl(t))} cannot be reached at all. Keep a contingency.`);
+    if(ex.length)L.push(`<b>If a link on the route closes:</b> `+ex.slice(0,4).map(o=>`without ${esc(el_(E,o.i))} the best detour (${o.p.map(k=>esc(nl(k))).join(" → ")}) adds <b>${f(o.d)}</b>`).join("; ")+".");return L}
+  if(sub==="mst"){const m=kruskal(n,E);if(m.comps>1)return[`The network is in ${m.comps} separate parts; connect them first before planning the cheapest layout.`];L.push(`<b>Build these ${m.chosen.length} links</b> for a total of <b>${f(m.tot)}</b> — any other set that connects everything costs more.`);
+    const rep=m.chosen.map(i=>{const E2=E.filter((_,k)=>k!==i),r=kruskal(n,E2);return{i,d:r.comps>1?null:r.tot-m.tot}}),must=rep.filter(o=>o.d==null),alt=rep.filter(o=>o.d!=null).sort((a,b)=>b.d-a.d);
+    if(must.length)L.push(`<b>Irreplaceable links:</b> ${must.map(o=>esc(el_(E,o.i).replace("→","–"))).join(", ")} — without ${must.length>1?"them":"it"} some node cannot be connected.`);
+    if(alt.length)L.push(`<b>If a planned link cannot be built:</b> `+alt.slice(0,4).map(o=>`replacing ${esc(el_(E,o.i).replace("→","–"))} raises the total by <b>${f(o.d)}</b>`).join("; ")+".");
+    const ch=m.chosen.slice().sort((a,b)=>E[b].w-E[a].w)[0];if(ch!=null)L.push(`The longest link in the plan is ${esc(el_(E,ch).replace("→","–"))} (${f(E[ch].w)}); a cheaper bid for it lowers the total one-for-one.`);return L}
+  if(E.some(e=>Math.abs(e.g-1)>1e-12))return[];const m=maxflow(n,E,s,t);L.push(`<b>Capacity of the system:</b> at most <b>${f(m.flow)}</b> units can move from ${esc(nl(s))} to ${esc(nl(t))}.`);
+  const busy=E.map((e,i)=>({i,p:e.w>0?Math.abs(m.net[i])/e.w:0})).filter(o=>o.p>1e-9).sort((a,b)=>b.p-a.p);if(busy.length)L.push(`<b>Utilisation:</b> `+busy.slice(0,6).map(o=>`${esc(el_(E,o.i))} ${pct(o.p)}`).join(", ")+".");
+  const up=m.cut.map(i=>{const E1=E.map((e,k)=>k===i?Object.assign({},e,{w:e.w+1}):e),E9=E.map((e,k)=>k===i?Object.assign({},e,{w:e.w+1e6}):e);return{i,one:maxflow(n,E1,s,t).flow-m.flow,all:maxflow(n,E9,s,t).flow-m.flow}});
+  if(up.length)L.push(`<b>Bottleneck (minimum cut):</b> `+up.map(o=>`${esc(el_(E,o.i))}: +1 capacity adds ${f(o.one)}${o.all>o.one+1e-9?`, and expanding it alone can add up to ${f(o.all)}`:""}`).join("; ")+". Only these links limit throughput; expanding any other link is wasted money.");
+  return L}
+/* ---- projects ---- */
+function pracPj(){const pert=PJ.mode==="pert",L0=PJ.acts.map(x=>{const a=num(x.a),m=num(x.m),b=num(x.b);return{id:x.id.trim(),pred:pjParse(x.pred),d:pert?(a+4*m+b)/6:num(x.d)}}),r=cpm(L0),f=fmt,L=[];if(r.err||(PJ.ex||"").trim())return[];
+  L.push(`<b>Commit to:</b> ${f(r.T)} time units${pert?" on average":""}. Manage the critical activities (${L0.filter((_,i)=>r.crit[i]).map(x=>esc(x.id)).join(", ")}) most closely — any slip there moves the end date one-for-one.`);
+  const pos=r.TS.filter(v=>v>1e-9);if(pos.length){const g=Math.min(...pos);L.push(`<b>Speeding up:</b> shortening critical activities saves time only up to <b>${f(g)}</b>; after that another path (now ${f(r.T-g)} long) becomes critical too and must be shortened as well.`)}else L.push(`<b>Speeding up:</b> every activity is critical, so shortening any single one shortens the project.`);
+  if(r.paths.length>1)L.push(`There are ${r.paths.length} critical paths — to finish earlier you must shorten <b>all</b> of them together.`);
+  const fl=L0.map((x,i)=>({x,i})).filter(o=>!r.crit[o.i]).sort((a,b)=>r.TS[b.i]-r.TS[a.i]);if(fl.length)L.push(`<b>Flexible activities</b> (good places to move people or delay purchases): ${fl.slice(0,5).map(o=>`${esc(o.x.id)} can start up to ${f(r.TS[o.i])} late`).join(", ")}.`);
+  if(pert&&PJR.o&&PJR.o.sd>1e-12){const o=PJR.o,ps=[.5,.8,.9,.95,.99].map(p=>`${pct(p)} → ${f(o.mu+o.sd*zInv(p))}`);L.push(`<b>Deadlines to promise</b> (chance of finishing on time → date): ${ps.join("; ")}. Quote the 90–95% date to a client; plan internally on the expected ${f(o.mu)}.`)}
+  return L}
+/* ---- games ---- */
+function pracGm(){const A=GM.A.map(r=>r.map(num)),P=gmPlayers(),pA=esc(P[0]),pB=esc(P[1]),pr=gPure(A),lp=gLP(A),f=fmt,L=[];let v,p,q;
+  if(pr.sad.length){const[i,j]=pr.sad[0];v=pr.mm;p=A.map((_,t)=>+(t===i));q=A[0].map((_,t)=>+(t===j))}else{v=lp.v;p=lp.p;q=lp.q}
+  L.push(`<b>Expected result:</b> ${pA} gains <b>${f(v)}</b> per play on average (about ${f(v*100)} over 100 plays) — ${v>1e-9?`${pA} has the advantage`:v<-1e-9?`${pB} has the advantage`:"neither side has an advantage"}, as long as both play their best mix.`);
+  const nr=p.map((x,i)=>x<=1e-9?gmS("r",i):null).filter(Boolean),nc=q.map((x,j)=>x<=1e-9?gmS("c",j):null).filter(Boolean);
+  if(nr.length||nc.length)L.push(`<b>Strategies to drop:</b> ${[nr.length?`${pA}: ${nr.join(", ")}`:"",nc.length?`${pB}: ${nc.join(", ")}`:""].filter(Boolean).join("; ")} — they never help against a well-informed opponent.`);
+  const br=A[0].map((_,j)=>{let bi=0;A.forEach((r,i)=>{if(r[j]>A[bi][j])bi=i});return{j,bi,val:A[bi][j]}});
+  const ex=br.filter(o=>o.val>v+1e-9).slice(0,4);if(ex.length)L.push(`<b>If ${pB} becomes predictable:</b> `+ex.map(o=>`if ${pB} always plays ${gmS("c",o.j)}, ${pA} should switch to ${gmS("r",o.bi)} and earn ${f(o.val)} per play (instead of ${f(v)})`).join("; ")+". Watch the opponent's actual choices and exploit any pattern.");
+  if(!pr.sad.length)L.push(`<b>Keep it unpredictable:</b> the mix only protects you if the choice each round is genuinely random; a visible pattern lets the opponent push your result below ${f(v)}.`);
+  return L}
+{const _m=modInterpHTML;modInterpHTML=function(kind){let h=_m.apply(this,arguments);let L=[];try{L=kind==="tp"||kind==="as"?pracMat(kind):kind==="ts"?pracTs():(kind==="mst"||kind==="sp"||kind==="mf")?pracNw():kind==="pj"?pracPj():kind==="gm"?pracGm():[]}catch(e){console.warn("practice",e)}
+  if(kind==="gm")L=L.map(gmPN);return h+pracHTML(L)}}
+
+/* ---------- Phase 33: more arrangements, refresh buttons, PERT diagram tabs ---------- */
+{const _L=vgLayout;vgLayout=function(kind,N,E,stored,o){o=o||{};if(N<=0)return[];
+  const adj=Array.from({length:N},()=>new Set());E.forEach(e=>{if(e.a===e.b||e.a<0||e.b<0||e.a>=N||e.b>=N)return;adj[e.a].add(e.b);adj[e.b].add(e.a)});
+  const root=o.root!=null&&o.root>=0&&o.root<N?o.root:0,bfs=()=>{const lv=Array(N).fill(-1),order=[],par=Array(N).fill(-1);const go=r=>{lv[r]=Math.max(0,lv[r]);const q=[r];order.push(r);for(let i=0;i<q.length;i++){const u=q[i];[...adj[u]].sort((a,b)=>a-b).forEach(v=>{if(lv[v]<0){lv[v]=lv[u]+1;par[v]=u;q.push(v);order.push(v)}})}};lv[root]=0;go(root);
+    for(let k=0;k<N;k++)if(lv[k]<0){const mx=Math.max(...lv);lv[k]=0;go(k)}return{lv,order,par}};
+  if(kind==="tree"){const P=_L("layer",N,E,stored,o);return P.map(p=>[p[1],p[0]])}
+  if(kind==="radial"){const{lv,par}=bfs(),L=Math.max(...lv),ring={},ang=Array(N).fill(0),P=Array(N);for(let k=0;k<N;k++)(ring[lv[k]]=ring[lv[k]]||[]).push(k);
+    for(let l=0;l<=L;l++){const r=ring[l]||[];if(l>0)r.sort((a,b)=>(par[a]<0?9:ang[par[a]])-(par[b]<0?9:ang[par[b]])||a-b);r.forEach((k,i)=>{ang[k]=-Math.PI/2+2*Math.PI*(i+(l%2?.5:0))/Math.max(1,r.length);const rad=L?.45*l/L:0;P[k]=l===0&&r.length===1?[.5,.5]:[.5+rad*Math.cos(ang[k]),.5+rad*Math.sin(ang[k])]})}
+    return P}
+  if(kind==="star"){const P=Array(N),oth=[...Array(N).keys()].filter(k=>k!==root);P[root]=[.5,.5];oth.forEach((k,i)=>{const a=-Math.PI/2+2*Math.PI*i/Math.max(1,oth.length);P[k]=[.5+.43*Math.cos(a),.5+.43*Math.sin(a)]});return P}
+  if(kind==="force"){let P=Array.from({length:N},(_,k)=>N===1?[.5,.5]:[.5+.4*Math.cos(2*Math.PI*k/N)+.001*k,.5+.4*Math.sin(2*Math.PI*k/N)]);const K=Math.sqrt(1/N)*.9;let tmp=.12;
+    for(let it=0;it<300;it++){const D=P.map(()=>[0,0]);for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){let dx=P[i][0]-P[j][0],dy=P[i][1]-P[j][1],d=Math.hypot(dx,dy)||.001;const f=K*K/d;dx/=d;dy/=d;D[i][0]+=dx*f;D[i][1]+=dy*f;D[j][0]-=dx*f;D[j][1]-=dy*f}
+      for(let i=0;i<N;i++)adj[i].forEach(j=>{if(j<=i)return;let dx=P[i][0]-P[j][0],dy=P[i][1]-P[j][1],d=Math.hypot(dx,dy)||.001;const f=d*d/K;dx/=d;dy/=d;D[i][0]-=dx*f;D[i][1]-=dy*f;D[j][0]+=dx*f;D[j][1]+=dy*f});
+      for(let i=0;i<N;i++){const l=Math.hypot(D[i][0],D[i][1])||1;P[i][0]+=D[i][0]/l*Math.min(l,tmp);P[i][1]+=D[i][1]/l*Math.min(l,tmp)}tmp*=.985}
+    const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);return P.map(p=>[x1-x0<1e-9?.5:.05+.9*(p[0]-x0)/(x1-x0),y1-y0<1e-9?.5:.05+.9*(p[1]-y0)/(y1-y0)])}
+  return _L(kind,N,E,stored,o)}}
+window.__t=window.__t||{};window.__t.vgLayout=vgLayout;
+VGLAY.splice(0,VGLAY.length,["free","Free"],["circle","Circle"],["line","Line"],["layer","Layers →"],["tree","Tree ↓"],["radial","Radial"],["star","Star"],["force","Spring"],["grid","Grid"]);
+PJLAY.splice(0,PJLAY.length,["layer","Layers →"],["tree","Tree ↓"],["free","Free"],["line","Line"],["force","Spring"],["circle","Circle"],["grid","Grid"]);
+if(TLAYS&&TLAYS.ts)TLAYS.ts=VGLAY;
+/* refresh buttons: redraw pictures, recompute automatic layouts and fit the editor */
+function refreshPics(which){try{if(!which||which==="nw"){nwRedraw(true)}if(!which||which==="tr")trDrawPicture();if(!which||which==="pj")pjDrawDiagram();if(!which||which==="gm")gmDraw();vgRefresh()}catch(e){}toast("Refreshed")}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-refresh]");if(!b)return;const k=b.dataset.refresh;
+  if(k==="nw"&&NW.lay==="free"&&b.dataset.tidy){NW.lay="force";NW.pos=[];save()}
+  refreshPics(k)});
+{const _b=vgBuild;vgBuild=function(key){const box=_b(key),lay=box.querySelector(".vglay");if(lay&&!lay.querySelector("[data-vgref]")){const r=document.createElement("button");r.type="button";r.className="chip vgref";r.dataset.vgref=key;r.title="Redraw and fit";r.textContent="↻ Refresh";lay.appendChild(r)}return box}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-vgref]");if(!b)return;const I=VGI[b.dataset.vgref];if(I){I.sel=null;I.from=null;vgRepaint(I)}toast("Refreshed")});
+/* the result-picture chip rows gain a refresh button */
+const refBtn=k=>`<button type="button" class="chip" data-refresh="${k}" title="Redraw the picture">↻ Refresh</button>`;
+/* PERT / CPM: two diagram tabs */
+PJ.dgv=PJ.dgv||"grid";
+{const _d=pjDiagramHTML;pjDiagramHTML=function(r,L){let h=_d(r,L);h=h.replace('<div class="chips noprint">',`<div class="seg noprint pjtabs" style="margin-bottom:8px"><button type="button" data-pjdg="grid" class="${PJ.dgv==="grid"?"on":""}">Time grid</button><button type="button" data-pjdg="plain" class="${PJ.dgv==="plain"?"on":""}">Plain network</button></div><div class="chips noprint">`).replace('</div><div class="scroll" id="pjcvw">',refBtn("pj")+'</div><div class="scroll" id="pjcvw">');
+  const leg=PJ.dgv==="grid"?null:"Each circle is an activity with its duration underneath; arrows show what must finish first. Red = critical path.";
+  return h.replace(/<div class="preview" style="font-family:inherit;font-size:12.5px">(Each box:[\s\S]*?)<\/div><\/div>$/,(m,t)=>`<div class="preview pjleg" style="font-family:inherit;font-size:12.5px">${leg||t}</div></div>`)}}
+{const _p=pjDrawDiagram;pjDrawDiagram=function(){if((PJ.dgv||"grid")==="grid")return _p();const cv=$("#pjcv");if(!cv||!PJR.last)return;const{r,L}=PJR.last,n=L.length,E=[];
+  (r.pr||[]).forEach((row,i)=>row.forEach(p=>E.push({a:p,b:i,dir:true})));const lay=PJ.lay||"layer",pos=vgLayout(lay,n,E,PJ.pos,{longest:true}),W=(($("#pjcvw")||{}).clientWidth)||cv.parentNode.clientWidth||320;
+  const cols=new Set(pos.map(p=>p[0].toFixed(3))).size;cv.style.width=Math.max(W,lay==="layer"||lay==="line"?cols*80+40:W)+"px";
+  const nodes=L.map((x,i)=>({label:x.id,x:pos[i][0],y:pos[i][1],c:r.crit[i]?"bad":"pri",fill:!!r.crit[i],sub:fmt(Math.round(x.d*100)/100)})),edges=E.map(e=>({a:e.a,b:e.b,dir:true,style:r.crit[e.a]&&r.crit[e.b]&&Math.abs(r.EF[e.a]-r.ES[e.b])<1e-9?{c:"bad",w:3}:{}}));
+  vgPaint(cv,{h:Math.max(220,Math.round(Math.max(...Object.values(pos.reduce((o,p)=>{const k=p[0].toFixed(3);o[k]=(o[k]||0)+1;return o},{})),1)*62+70)),nodes,edges,layout:lay,r:20})}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-pjdg]");if(!b)return;PJ.dgv=b.dataset.pjdg;save();document.querySelectorAll("[data-pjdg]").forEach(x=>x.classList.toggle("on",x.dataset.pjdg===PJ.dgv));
+  const lg=$(".pjleg");if(lg)lg.innerHTML=PJ.dgv==="grid"?"Each box: <b>name</b>, then <b>ES · EF</b> (earliest start and finish), then <b>LS · LF</b> (latest). Red = critical path (zero slack).":"Each circle is an activity with its duration underneath; arrows show what must finish first. Red = critical path.";
+  pjDrawDiagram();const st=$("#pjRes");if(st&&PJR[PJ.mode])PJR[PJ.mode]=st.innerHTML});
 
 /* ---------- Phase 8: offline, install, connectivity ---------- */
 let dip=null;
